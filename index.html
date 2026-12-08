@@ -1267,26 +1267,6 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 </style>
 
 
-<style id="music-mobile-list-only">
-@media (max-width: 768px) {
-  #musicPanel > .feature-intro,
-  #musicPanel > #musicForm,
-  #musicPanel > .feature-toolbar,
-  #musicPanel > p.notice { display: none !important; }
-  #musicPanel #musicList { display: block !important; width: 100% !important; }
-  #musicPanel #musicList .feature-card { margin: 8px 0 !important; padding: 12px !important; }
-  #musicPanel #musicList [data-music-delete] { display: none !important; }
-  #musicPanel #musicList audio { width: 100% !important; max-width: 100% !important; }
-}
-</style>
-<style id="music-single-song">
-#musicPanel > #musicForm,
-#musicPanel > .feature-toolbar,
-#musicPanel > p.notice { display:none !important; }
-#musicPanel #musicList { display:block !important; width:100% !important; }
-#musicPanel #musicList .feature-card { margin:10px 0 !important; }
-</style>
-
 <style id="v27-mobile-sticky-nav-and-two-column-filters">
 /* V27: keep the primary navigation pinned while scrolling on phones. */
 @media screen and (max-width: 768px) {
@@ -1431,22 +1411,32 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
   <p class="notice">Địa điểm chỉ xuất hiện nếu đã có dữ liệu trong hồ sơ. Chọn “Mở bản đồ” để xem vị trí hoặc tìm địa chỉ trên Google Maps. Chưa có bản đồ ghim tương tác nhúng và không tự xác định tọa độ.</p>
 </section>
 <section id="musicPanel" class="feature-panel" hidden>
-  <h2>🎵 KHO ÂM NHẠC DÒNG HỌ NGUYỄN ĐÌNH</h2>
-  <p class="feature-intro">Bài hát duy nhất ca ngợi tổ tiên, truyền thống và tình đoàn kết của dòng họ Nguyễn Đình.</p>
-  <form id="musicForm" class="feature-card">
-    <div class="feature-grid">
-      <label>Tên bài hát<input id="musicTitle" required placeholder="Ví dụ: Nguyễn Đình – Một dòng họ, một cội nguồn"></label>
-      <label>Ca sĩ / Người thể hiện<input id="musicArtist" placeholder="Tên ca sĩ, tốp ca hoặc người thể hiện"></label>
-      <label>Chủ đề<select id="musicCategory"><option>Ca ngợi tổ tiên</option><option>Truyền thống dòng họ</option><option>Ngày hội họp họ</option><option>Nhà thờ tổ – quê hương</option><option>Khác</option></select></label>
-      <label>Tệp âm thanh<input id="musicFile" type="file" accept="audio/*"></label>
-      <label>Đường dẫn nghe trực tuyến<input id="musicUrl" type="url" placeholder="https://..."></label>
-    </div>
-    <label style="display:block;margin-top:10px">Lời bài hát / Ghi chú<textarea id="musicNotes" rows="3" placeholder="Ghi lời bài hát, tác giả, hoàn cảnh sáng tác hoặc lời giới thiệu..."></textarea></label>
-    <div class="feature-toolbar"><button class="btn" type="submit">＋ Lưu bài hát</button><button class="btn gray" type="reset">Làm mới</button><span id="musicStatus" class="notice">Tệp nhạc được lưu trong bộ nhớ trình duyệt trên thiết bị này.</span></div>
-  </form>
-  <div class="feature-toolbar"><input id="musicSearch" type="search" placeholder="Tìm tên bài hát, ca sĩ, chủ đề..." style="min-width:260px"><span id="musicCount"></span></div>
-  <div id="musicList"></div>
-  <p class="notice">Lưu ý: nhạc tải lên được lưu trong IndexedDB của trình duyệt, không tự đồng bộ giữa các máy. Nên giữ bản gốc để sao lưu. Với đường dẫn trực tuyến, hãy dùng liên kết hợp pháp mà gia đình có quyền chia sẻ.</p>
+<h2>🎵 KHO ÂM NHẠC DÒNG HỌ NGUYỄN ĐÌNH</h2>
+<p class="feature-intro">Những bài hát ca ngợi tổ tiên, truyền thống và tình đoàn kết của dòng họ Nguyễn Đình.</p>
+<div class="feature-card" style="padding:18px;margin:12px 0">
+<h3>🎼 Danh sách bài hát dòng họ</h3>
+<div class="feature-toolbar" style="align-items:center;gap:10px;flex-wrap:wrap">
+<label class="btn" for="musicFile" style="cursor:pointer;margin:0">＋ Tải nhạc lên</label>
+<input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden" aria-label="Chọn tệp nhạc">
+<button class="btn" id="musicAddBtn" type="button">💾 Lưu vào kho</button>
+<input id="musicSearch" type="search" placeholder="Tìm bài hát..." style="flex:1;min-width:170px">
+<span id="musicCount" class="notice"></span>
+</div>
+<div id="musicStatus" class="notice" role="status" style="margin:9px 0">Chọn tệp MP3, WAV hoặc M4A rồi bấm Lưu vào kho.</div>
+<div id="musicList"></div>
+</div>
+<div class="feature-card" style="padding:16px;margin:12px 0">
+<h3>▶ Nghe nhạc</h3>
+<div id="musicNowPlaying" style="margin:8px 0">Chưa chọn bài hát</div>
+<audio id="musicPlayer" controls preload="metadata" style="width:100%"></audio>
+<div class="feature-toolbar" style="gap:8px"><button class="btn gray" id="musicPrev" type="button">⏮ Bài trước</button><button class="btn gray" id="musicNext" type="button">Bài tiếp ⏭</button></div>
+</div>
+<div style="display:none" aria-hidden="true">
+<input id="musicTitle"><input id="musicArtist"><input id="musicNotes"><select id="musicCategory"><option>Ca ngợi tổ tiên</option></select>
+<select id="musicFilter"><option value="">Tất cả chủ đề</option></select>
+<button id="musicResetBtn" type="button">Làm mới</button><button id="musicShuffle" type="button">Ngẫu nhiên</button><button id="musicRepeat" type="button">Lặp lại</button>
+</div>
+<p class="notice">Nhạc được lưu trên trình duyệt của thiết bị này. Nếu xóa dữ liệu trình duyệt hoặc đổi thiết bị, nhạc không tự chuyển theo. Hãy giữ bản gốc.</p>
 </section>
 <section id="anomaliesPanel" class="feature-panel" hidden>
   <h2>⚠ KIỂM TRA CHẤT LƯỢNG DỮ LIỆU</h2><p class="feature-intro">Quét hồ sơ để phát hiện thông tin thiếu, nghi trùng hoặc ngày tháng/quan hệ cần kiểm tra. Công cụ chỉ cảnh báo, không tự ý sửa hoặc xóa dữ liệu.</p>
@@ -1707,7 +1697,7 @@ function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 // Xuất CSV bám đúng các cột đang có trên bảng chính; không xuất trường ẩn như Giới tính, Đời thứ.
 document.getElementById('csvBtn').onclick=()=>{let data=filtered();if(!data.length)return alert('Không có dữ liệu phù hợp để xuất.');const heads=['STT','Họ và tên','Danh xưng','Đời thứ','Thuộc về / Chi nhánh','Tháng','Thứ','Dương lịch','Âm lịch','Can chi sinh','Dương lịch (năm mất)','Âm lịch (năm mất)','Can chi mất','Tuổi','Trạng thái'];const rows=data.map((m,i)=>[i+1,m.name||'',m.relation||'',(m.generation?(/^đời\s*thứ/i.test(String(m.generation).trim())?String(m.generation).trim():`Đời thứ ${String(m.generation).trim()}`):''),m.branch||'',birthMonth(m.birthSolar),birthWeekday(m.birthSolar),formatSolar(m.birthSolar),m.birthLunar||'',m.birthCanChi||'',yearOnly(m.deathSolar),yearOnly(m.deathLunar),deathCanChi(m),calcAgeText(m)||'',calcStatus(m)]);let csv='\ufeff'+[heads,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');download('Gia_pha_Nguyen_Dinh_theo_bang_hien_thi.csv',csv,'text/csv;charset=utf-8')};
 function parseCSV(text){let rows=[],row=[],s='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){s+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(s);s=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(s);if(row.some(v=>v.trim()))rows.push(row);row=[];s=''}else s+=c}row.push(s);if(row.some(v=>v.trim()))rows.push(row);return rows}
-document.getElementById('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let txt=await f.text();if(e.target.dataset.mode==='json'){let obj=JSON.parse(txt),arr=Array.isArray(obj)?obj:obj.members;if(!Array.isArray(arr))throw Error('Không tìm thấy danh sách thành viên trong file JSON.');if(confirm(`Khôi phục ${arr.length} hồ sơ thành viên? Dữ liệu thành viên hiện tại sẽ được thay thế. Nếu file có sổ mộ và công việc, các mục đó cũng sẽ được thay thế.`)){members=arr.map((m,i)=>syncDeathCanChi(normalizeMember({...m,id:m.id||'restored_'+Date.now()+'_'+i})));if(!Array.isArray(obj)){if(Array.isArray(obj.cemeteries))cemeteries=obj.cemeteries;if(Array.isArray(obj.tasks))tasks=obj.tasks;if(Array.isArray(obj.familyEvents))familyEventsWrite(obj.familyEvents)}selected.clear();save();saveCemeteries();saveTasks();familyEventsRender();alert('Đã khôi phục dữ liệu.')}}else{let rows=parseCSV(txt),head=rows.shift().map(s=>s.trim().replace(/^\\ufeff/,'').toLocaleLowerCase('vi')),mapping={};const aliases={name:['họ và tên','họ tên'],relation:['danh xưng','mối quan hệ','quan hệ'],generation:['đời thứ','thế hệ'],branch:['thuộc về / chi nhánh','thuộc về','chi nhánh'],birthSolar:['ngày sinh dương lịch','dương lịch'],birthLunar:['ngày sinh âm lịch','âm lịch'],birthCanChi:['can chi năm sinh','can chi sinh'],deathSolar:['ngày mất dương lịch','dương lịch (năm mất)','năm mất dương lịch'],deathLunar:['ngày mất âm lịch','âm lịch (năm mất)','năm mất âm lịch'],deathCanChi:['can chi năm mất','can chi mất'],age:['tuổi / hưởng thọ','tuổi'],status:['trạng thái'],hometown:['quê quán'],notes:['ghi chú']};fields.forEach(([k,l])=>{const opts=[l.toLocaleLowerCase('vi'),...(aliases[k]||[])];let i=head.findIndex(h=>opts.includes(h));if(i>=0)mapping[k]=i});if(!Object.keys(mapping).length)throw Error('Không nhận diện được tiêu đề cột CSV. Hãy dùng file CSV xuất từ ứng dụng.');let incoming=rows.map((r,i)=>{let m={};Object.entries(mapping).forEach(([k,j])=>{let v=(r[j]||'').trim();if(k==='birthSolar'&&/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}$/.test(v)){const a=v.split(/[\/.-]/);v=`${a[2]}-${String(a[1]).padStart(2,'0')}-${String(a[0]).padStart(2,'0')}`}m[k]=v});return m}).filter(m=>m.name);const normName=v=>String(v||'').trim().normalize('NFC').replace(/\s+/g,' ').toLocaleLowerCase('vi');const existingByName=new Map();members.forEach(m=>{const key=normName(m.name);if(!key)return;if(!existingByName.has(key))existingByName.set(key,[]);existingByName.get(key).push(m)});let updated=0,added=0,ambiguous=0;const additions=[];incoming.forEach((row,i)=>{const matches=existingByName.get(normName(row.name))||[];if(matches.length===1){const target=matches[0];Object.entries(row).forEach(([k,v])=>{target[k]=v});syncDeathCanChi(target);updated++}else if(matches.length>1){ambiguous++;}else{additions.push({...row,id:'csv_'+Date.now()+'_'+i});added++}});if(confirm(`Đồng bộ ${incoming.length} hồ sơ từ CSV?\n\n• Cập nhật hồ sơ đã có: ${updated}\n• Thêm hồ sơ mới: ${added}\n• Bỏ qua tên bị trùng trong dữ liệu phần mềm: ${ambiguous}\n\nCác hồ sơ khớp theo họ tên sẽ được cập nhật, bao gồm cột “Danh xưng” và “Đời thứ”. Dữ liệu không có trong CSV sẽ được giữ nguyên.`)){members.push(...additions.map(syncDeathCanChi));save();alert(`Đã đồng bộ CSV.\nCập nhật: ${updated}\nThêm mới: ${added}\nBỏ qua tên trùng: ${ambiguous}`)}}}catch(err){alert('Không thể nhập file: '+err.message)}finally{e.target.value=''}};
+document.getElementById('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let txt=(await f.text()).replace(/^\uFEFF/,'');const isJson=e.target.dataset.mode==='json'||/\.json$/i.test(f.name)||/^\s*[\[{]/.test(txt);if(isJson){let obj=JSON.parse(txt),arr=Array.isArray(obj)?obj:obj.members;if(!Array.isArray(arr))throw Error('Không tìm thấy danh sách thành viên trong file JSON.');if(confirm(`Khôi phục ${arr.length} hồ sơ thành viên? Dữ liệu thành viên hiện tại sẽ được thay thế. Nếu file có sổ mộ và công việc, các mục đó cũng sẽ được thay thế.`)){members=arr.map((m,i)=>syncDeathCanChi(normalizeMember({...m,id:m.id||'restored_'+Date.now()+'_'+i})));if(!Array.isArray(obj)){if(Array.isArray(obj.cemeteries))cemeteries=obj.cemeteries;if(Array.isArray(obj.tasks))tasks=obj.tasks;if(Array.isArray(obj.familyEvents))familyEventsWrite(obj.familyEvents)}selected.clear();save();const cemeterySaved=saveCemeteries();saveTasks();familyEventsRender();alert('Đã khôi phục dữ liệu thành viên và các mục có thể lưu. '+(cemeterySaved?'Sổ mộ phần đã được lưu.':'Lưu ý: sổ mộ phần chưa ghi được do bộ nhớ trình duyệt đầy; hãy giải phóng dung lượng rồi nhập lại JSON để khôi phục mục này.'))}}else{let rows=parseCSV(txt),head=rows.shift().map(s=>s.trim().replace(/^\\ufeff/,'').toLocaleLowerCase('vi')),mapping={};const aliases={name:['họ và tên','họ tên'],relation:['danh xưng','mối quan hệ','quan hệ'],generation:['đời thứ','thế hệ'],branch:['thuộc về / chi nhánh','thuộc về','chi nhánh'],birthSolar:['ngày sinh dương lịch','dương lịch'],birthLunar:['ngày sinh âm lịch','âm lịch'],birthCanChi:['can chi năm sinh','can chi sinh'],deathSolar:['ngày mất dương lịch','dương lịch (năm mất)','năm mất dương lịch'],deathLunar:['ngày mất âm lịch','âm lịch (năm mất)','năm mất âm lịch'],deathCanChi:['can chi năm mất','can chi mất'],age:['tuổi / hưởng thọ','tuổi'],status:['trạng thái'],hometown:['quê quán'],notes:['ghi chú']};fields.forEach(([k,l])=>{const opts=[l.toLocaleLowerCase('vi'),...(aliases[k]||[])];let i=head.findIndex(h=>opts.includes(h));if(i>=0)mapping[k]=i});if(!Object.keys(mapping).length)throw Error('Không nhận diện được tiêu đề cột CSV. Hãy dùng file CSV xuất từ ứng dụng.');let incoming=rows.map((r,i)=>{let m={};Object.entries(mapping).forEach(([k,j])=>{let v=(r[j]||'').trim();if(k==='birthSolar'&&/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}$/.test(v)){const a=v.split(/[\/.-]/);v=`${a[2]}-${String(a[1]).padStart(2,'0')}-${String(a[0]).padStart(2,'0')}`}m[k]=v});return m}).filter(m=>m.name);const normName=v=>String(v||'').trim().normalize('NFC').replace(/\s+/g,' ').toLocaleLowerCase('vi');const existingByName=new Map();members.forEach(m=>{const key=normName(m.name);if(!key)return;if(!existingByName.has(key))existingByName.set(key,[]);existingByName.get(key).push(m)});let updated=0,added=0,ambiguous=0;const additions=[];incoming.forEach((row,i)=>{const matches=existingByName.get(normName(row.name))||[];if(matches.length===1){const target=matches[0];Object.entries(row).forEach(([k,v])=>{target[k]=v});syncDeathCanChi(target);updated++}else if(matches.length>1){ambiguous++;}else{additions.push({...row,id:'csv_'+Date.now()+'_'+i});added++}});if(confirm(`Đồng bộ ${incoming.length} hồ sơ từ CSV?\n\n• Cập nhật hồ sơ đã có: ${updated}\n• Thêm hồ sơ mới: ${added}\n• Bỏ qua tên bị trùng trong dữ liệu phần mềm: ${ambiguous}\n\nCác hồ sơ khớp theo họ tên sẽ được cập nhật, bao gồm cột “Danh xưng” và “Đời thứ”. Dữ liệu không có trong CSV sẽ được giữ nguyên.`)){members.push(...additions.map(syncDeathCanChi));save();alert(`Đã đồng bộ CSV.\nCập nhật: ${updated}\nThêm mới: ${added}\nBỏ qua tên trùng: ${ambiguous}`)}}}catch(err){alert('Không thể nhập file: '+err.message)}finally{e.target.value='';e.target.dataset.mode=''}};
 
 function renderFamilyTree(){
  const root=document.getElementById('familyTree'), summary=document.getElementById('treeSummary'), branchSelect=document.getElementById('treeBranch');
@@ -2079,7 +2069,23 @@ renderFamilyReminder();setInterval(checkFamilyReminders,60000);
 // Sự kiện gia đình: lưu cục bộ trên trình duyệt
 const FAMILY_EVENTS_KEY='nguyenDinhFamilyEvents_v1';
 function familyEventsRead(){try{return JSON.parse(localStorage.getItem(FAMILY_EVENTS_KEY)||'[]')}catch(e){return []}}
-function familyEventsWrite(a){localStorage.setItem(FAMILY_EVENTS_KEY,JSON.stringify(a))}
+function familyEventsWrite(a){
+ const payload=Array.isArray(a)?a:[];
+ try{localStorage.setItem(FAMILY_EVENTS_KEY,JSON.stringify(payload));return true}
+ catch(err){
+  // Khi localStorage gần đầy, ưu tiên giữ nội dung sự kiện; bỏ dữ liệu ảnh nhúng để tránh chặn toàn bộ lần nhập JSON.
+  const compact=payload.map(e=>({...e,images:[],image:''}));
+  try{
+   localStorage.setItem(FAMILY_EVENTS_KEY,JSON.stringify(compact));
+   alert('Đã lưu nội dung sự kiện gia đình. Do bộ nhớ trình duyệt gần đầy, ảnh đính kèm trong sự kiện không được nhập; các hồ sơ thành viên vẫn tiếp tục được khôi phục.');
+   return true;
+  }catch(err2){
+   console.warn('Không đủ dung lượng lưu sự kiện gia đình:',err2);
+   alert('Bộ nhớ trình duyệt không đủ để lưu mục Sự kiện gia đình. Phần mềm sẽ giữ sự kiện đang có và tiếp tục khôi phục các dữ liệu khác.');
+   return false;
+  }
+ }
+}
 function familyEventsRender(){
  const el=document.getElementById('familyEventsList');if(!el)return;
  const all=familyEventsRead().sort((x,y)=>x.date.localeCompare(y.date));
@@ -2215,14 +2221,31 @@ showView("stats");
 
 window.addEventListener('DOMContentLoaded',()=>{try{renderFamilyTree()}catch(e){console.error(e)}});
 
-// Kho âm nhạc dòng họ: lưu tệp âm thanh bằng IndexedDB (không nhồi tệp lớn vào localStorage).
-const MUSIC_DB='nguyen_dinh_music_db_v1',MUSIC_STORE='songs';let musicDbPromise=null,musicObjectUrls=[];
-function openMusicDb(){if(musicDbPromise)return musicDbPromise;musicDbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(MUSIC_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(MUSIC_STORE))db.createObjectStore(MUSIC_STORE,{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return musicDbPromise}
-async function musicAll(){const db=await openMusicDb();return new Promise((resolve,reject)=>{const r=db.transaction(MUSIC_STORE).objectStore(MUSIC_STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
-async function musicPut(item){const db=await openMusicDb();return new Promise((resolve,reject)=>{const tx=db.transaction(MUSIC_STORE,'readwrite');const r=tx.objectStore(MUSIC_STORE).put(item);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function musicDelete(id){const db=await openMusicDb();return new Promise((resolve,reject)=>{const tx=db.transaction(MUSIC_STORE,'readwrite');tx.objectStore(MUSIC_STORE).delete(Number(id));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-function renderMusic(){const list=document.getElementById('musicList');if(!list)return;list.innerHTML=`<article class="feature-card" style="margin:10px 0;padding:18px"><h3 style="margin:0 0 8px;color:var(--red)">🎵 Ca khúc ca ngợi dòng họ Nguyễn Đình</h3><p class="notice" style="margin:0 0 14px">Bài hát chính thức của dòng họ · Nghe trực tuyến</p><a class="btn" href="https://suno.com/song/85ced43a-cbf5-4945-8d95-75df873079f7?sh=nWEP4pe9h7LzjY4v" target="_blank" rel="noopener noreferrer" style="display:inline-flex;text-decoration:none">▶ Nghe bài hát trên Suno ↗</a></article>`;const count=document.getElementById('musicCount');if(count)count.textContent='01 bài hát';}
-
+// Kho âm nhạc offline: tệp được lưu trong IndexedDB.
+const MUSIC_DB='nguyen_dinh_music_db_v1',MUSIC_STORE='songs';let musicDbPromise=null,musicRows=[],musicCurrentId=null,musicUrls=new Map(),musicShuffle=false,musicRepeat=false;
+function openMusicDb(){if(musicDbPromise)return musicDbPromise;musicDbPromise=new Promise((ok,no)=>{let r=indexedDB.open(MUSIC_DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(MUSIC_STORE))r.result.createObjectStore(MUSIC_STORE,{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return musicDbPromise}
+async function musicAll(){let d=await openMusicDb();return new Promise((ok,no)=>{let r=d.transaction(MUSIC_STORE).objectStore(MUSIC_STORE).getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error)})}
+async function musicPut(x){let d=await openMusicDb();return new Promise((ok,no)=>{let t=d.transaction(MUSIC_STORE,'readwrite'),r=t.objectStore(MUSIC_STORE).add(x);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function musicUpdate(x){let d=await openMusicDb();return new Promise((ok,no)=>{let t=d.transaction(MUSIC_STORE,'readwrite');t.objectStore(MUSIC_STORE).put(x);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function musicDelete(id){let d=await openMusicDb();return new Promise((ok,no)=>{let t=d.transaction(MUSIC_STORE,'readwrite');t.objectStore(MUSIC_STORE).delete(Number(id));t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+function musicEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function musicStatus(s){let e=document.getElementById('musicStatus');if(e)e.textContent=s}
+function musicVisible(){let q=(document.getElementById('musicSearch')?.value||'').toLocaleLowerCase('vi'),c=document.getElementById('musicFilter')?.value||'';return musicRows.filter(x=>(!c||x.category===c)&&(!q||[x.title,x.artist,x.category,x.fileName].join(' ').toLocaleLowerCase('vi').includes(q)))}
+function renderMusic(){let l=document.getElementById('musicList');if(!l)return;let rows=musicVisible();document.getElementById('musicCount').textContent=`${rows.length}/${musicRows.length} bài hát`;l.innerHTML=rows.length?rows.map(x=>`<article class="feature-card" style="margin:9px 0;padding:12px;display:flex;justify-content:space-between;gap:10px"><div><b>${musicEsc(x.title||x.fileName)}</b><div class="notice">${musicEsc(x.artist||'Chưa ghi ca sĩ')} · ${musicEsc(x.category)} · ${musicEsc(x.fileName)}</div>${x.notes?`<p>${musicEsc(x.notes)}</p>`:''}<button class="btn" data-music-play="${x.id}" type="button">▶ Phát bài này</button></div><div style="display:flex;gap:6px;align-items:center"><button class="btn gray" data-music-edit="${x.id}" type="button" title="Đổi tên bài hát">✏️</button><button class="btn gray" data-music-delete="${x.id}" type="button" title="Xóa bài hát">🗑</button></div></article>`).join(''):'<div class="feature-card" style="padding:18px">Kho nhạc chưa có bài hát. Hãy chọn tệp nhạc ở phía trên.</div>'}
+async function musicReload(){musicRows=await musicAll();musicRows.sort((a,b)=>(a.title||'').localeCompare(b.title||'','vi'));renderMusic()}
+async function musicPlay(id){let x=musicRows.find(r=>Number(r.id)===Number(id));if(!x)return;let p=document.getElementById('musicPlayer');musicCurrentId=x.id;if(!musicUrls.has(x.id))musicUrls.set(x.id,URL.createObjectURL(x.blob));p.src=musicUrls.get(x.id);document.getElementById('musicNowPlaying').textContent='Đang chọn: '+(x.title||x.fileName)+(x.artist?' — '+x.artist:'');try{await p.play()}catch(e){musicStatus('Đã tải bài hát. Nhấn nút phát trên trình nghe nhạc.')}}
+function musicStep(dir){if(!musicRows.length)return;let i=musicRows.findIndex(x=>Number(x.id)===Number(musicCurrentId));if(musicShuffle&&musicRows.length>1){let n=i;while(n===i)n=Math.floor(Math.random()*musicRows.length);musicPlay(musicRows[n].id);return}i=i<0?0:(i+dir+musicRows.length)%musicRows.length;musicPlay(musicRows[i].id)}
+async function musicAddFiles(){let input=document.getElementById('musicFile'),files=[...input.files];if(!files.length){musicStatus('Vui lòng chọn tệp âm thanh.');return}let title=document.getElementById('musicTitle').value.trim(),artist=document.getElementById('musicArtist').value.trim(),category=document.getElementById('musicCategory').value,notes=document.getElementById('musicNotes').value.trim(),n=0,btn=document.getElementById('musicAddBtn');btn.disabled=true;try{for(let f of files){if(!f.type.startsWith('audio/')&&!/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name))continue;await musicPut({title:title&&files.length===1?title:f.name.replace(/\.[^.]+$/,''),artist,category,notes,fileName:f.name,size:f.size,blob:f});n++}await musicReload();musicStatus(`Đã lưu ${n} tệp vào kho nhạc trên thiết bị này.`);input.value='';document.getElementById('musicTitle').value='';document.getElementById('musicArtist').value='';document.getElementById('musicNotes').value=''}catch(e){console.error(e);musicStatus('Không lưu được. Bộ nhớ trình duyệt có thể đã đầy.')}finally{btn.disabled=false}}
+document.getElementById('musicAddBtn')?.addEventListener('click',musicAddFiles);
+document.getElementById('musicResetBtn')?.addEventListener('click',()=>{['musicTitle','musicArtist','musicNotes','musicFile'].forEach(id=>document.getElementById(id).value='');musicStatus('Đã làm mới biểu mẫu.')});
+document.getElementById('musicSearch')?.addEventListener('input',renderMusic);document.getElementById('musicFilter')?.addEventListener('change',renderMusic);
+document.getElementById('musicList')?.addEventListener('click',async e=>{let p=e.target.closest('[data-music-play]');if(p){musicPlay(p.dataset.musicPlay);return}let edit=e.target.closest('[data-music-edit]');if(edit){let id=Number(edit.dataset.musicEdit),x=musicRows.find(r=>r.id===id);if(!x)return;let name=prompt('Đổi tên bài hát:',x.title||x.fileName);if(name===null)return;name=name.trim();if(!name){musicStatus('Tên bài hát không được để trống.');return}await musicUpdate({...x,title:name});await musicReload();musicStatus('Đã đổi tên bài hát.');return}let d=e.target.closest('[data-music-delete]');if(d){let id=Number(d.dataset.musicDelete),x=musicRows.find(r=>r.id===id);if(!confirm(`Xóa "${x?.title||x?.fileName}" khỏi kho nhạc?`))return;await musicDelete(id);if(musicUrls.has(id)){URL.revokeObjectURL(musicUrls.get(id));musicUrls.delete(id)}if(musicCurrentId===id){let a=document.getElementById('musicPlayer');a.pause();a.removeAttribute('src');a.load();musicCurrentId=null;document.getElementById('musicNowPlaying').textContent='Chưa chọn bài hát'}await musicReload();musicStatus('Đã xóa bài hát.') }});
+document.getElementById('musicPrev')?.addEventListener('click',()=>musicStep(-1));document.getElementById('musicNext')?.addEventListener('click',()=>musicStep(1));
+document.getElementById('musicShuffle')?.addEventListener('click',e=>{musicShuffle=!musicShuffle;e.currentTarget.textContent='🔀 Phát ngẫu nhiên: '+(musicShuffle?'Bật':'Tắt')});
+document.getElementById('musicRepeat')?.addEventListener('click',e=>{musicRepeat=!musicRepeat;e.currentTarget.textContent='🔁 Lặp lại: '+(musicRepeat?'Bật':'Tắt')});
+document.getElementById('musicPlayer')?.addEventListener('ended',()=>{if(musicRepeat){let p=document.getElementById('musicPlayer');p.currentTime=0;p.play()}else musicStep(1)});
+window.addEventListener('beforeunload',()=>musicUrls.forEach(u=>URL.revokeObjectURL(u)));
+musicReload().catch(console.error);
 
 </script>
 <script id="v28-mobile-fixed-nav">
