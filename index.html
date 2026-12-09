@@ -1814,6 +1814,48 @@ audio, video[ autoplay ] { display:none!important; }
 }
 </style>
 
+
+<style id="v63-mobile-altar-photo-taller-button-compact">
+@media(max-width:650px){
+  /* Ảnh bàn thờ cao hơn trên điện thoại, vẫn phủ kín khung và lấy tâm bàn thờ làm trọng tâm */
+  #altarDeceasedList .altar-photo-wrap{
+    width:100%!important;
+    height:clamp(230px,62vw,300px)!important;
+    overflow:hidden!important;
+    position:relative!important;
+  }
+  #altarDeceasedList .altar-photo-wrap .altar-full-room-image{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:none!important;
+    object-fit:cover!important;
+    object-position:center 54%!important;
+  }
+  /* Nút gọn hơn trên màn hình nhỏ, giữ nguyên vị trí cân giữa bàn thờ */
+  #altarDeceasedList .altar-incense-overlay{
+    left:47.5%!important;
+    top:81%!important;
+    bottom:auto!important;
+    transform:translate(-50%,-50%)!important;
+    min-height:34px!important;
+    padding:5px 10px!important;
+    font-size:clamp(10px,2.8vw,12px)!important;
+    line-height:1.15!important;
+    max-width:84%!important;
+    box-sizing:border-box!important;
+  }
+}
+@media(max-width:380px){
+  #altarDeceasedList .altar-photo-wrap{height:clamp(220px,64vw,260px)!important}
+  #altarDeceasedList .altar-incense-overlay{
+    min-height:32px!important;
+    padding:4px 8px!important;
+    font-size:10px!important;
+  }
+}
+</style>
+
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
