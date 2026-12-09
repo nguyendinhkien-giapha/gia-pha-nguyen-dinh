@@ -2961,7 +2961,7 @@ function musicStatus(s){let e=document.getElementById('musicStatus');if(e)e.text
 function musicVisible(){let q=(document.getElementById('musicSearch')?.value||'').toLocaleLowerCase('vi'),c=document.getElementById('musicFilter')?.value||'';return musicRows.filter(x=>(!c||x.category===c)&&(!q||[x.title,x.artist,x.category,x.fileName].join(' ').toLocaleLowerCase('vi').includes(q)))}
 function renderMusic(){let l=document.getElementById('musicList');if(!l)return;let rows=musicVisible();document.getElementById('musicCount').textContent=`${rows.length+1}/${musicRows.length+1} bài hát`;let builtin='<article class="feature-card" style="margin:9px 0;padding:12px;display:flex;justify-content:space-between;gap:10px"><div><b>Nhạc phòng thờ – bản MP3 mới</b><div class="notice">Bài nhạc mặc định · Đã tích hợp sẵn trong phần mềm</div><button class="btn gold" data-music-play="builtin" type="button">▶ Phát nhạc phòng thờ</button></div><span>♫</span></article>';l.innerHTML=builtin+(rows.length?rows.map(x=>`<article class="feature-card" style="margin:9px 0;padding:12px;display:flex;justify-content:space-between;gap:10px"><div><b>${musicEsc(x.title||x.fileName)}</b><div class="notice">${musicEsc(x.artist||'Chưa ghi ca sĩ')} · ${musicEsc(x.category)} · ${musicEsc(x.fileName)}</div>${x.notes?`<p>${musicEsc(x.notes)}</p>`:''}<button class="btn" data-music-play="${x.id}" type="button">▶ Phát bài này</button></div><div style="display:flex;gap:6px;align-items:center"><button class="btn gray" data-music-edit="${x.id}" type="button" title="Đổi tên bài hát">✏️</button><button class="btn gray" data-music-delete="${x.id}" type="button" title="Xóa bài hát">🗑</button></div></article>`).join(''):'<div class="feature-card" style="padding:18px">Chưa có bài hát tải thêm. Nhạc phòng thờ mặc định ở phía trên đã sẵn sàng.</div>')}
 async function musicReload(){musicRows=await musicAll();musicRows.sort((a,b)=>(a.title||'').localeCompare(b.title||'','vi'));renderMusic()}
-async function musicPlay(id){let p=document.getElementById('musicPlayer');if(String(id)==='builtin'){p.src=p.dataset.defaultSrc||p.src;document.getElementById('musicNowPlaying').textContent='Đang phát: Nhạc phòng thờ – bản MP3 mới';try{await p.play();musicStatus('Đang phát nhạc phòng thờ.')}catch(e){musicStatus('Không phát được nhạc: '+(e.message||e.name||'hãy nhấn nút ▶ trên trình nghe nhạc.'))}return}let x=musicRows.find(r=>Number(r.id)===Number(id));if(!x)return;musicCurrentId=x.id;if(!musicUrls.has(x.id))musicUrls.set(x.id,URL.createObjectURL(x.blob));p.src=musicUrls.get(x.id);document.getElementById('musicNowPlaying').textContent='Đang chọn: '+(x.title||x.fileName)+(x.artist?' — '+x.artist:'');try{await p.play()}catch(e){musicStatus('Đã tải bài hát. Nhấn nút phát trên trình nghe nhạc.')}}
+async function musicPlay(id){let p=document.getElementById('musicPlayer');window.__altarLoopMode=false;if(String(id)==='builtin'){p.src=p.dataset.defaultSrc||p.src;document.getElementById('musicNowPlaying').textContent='Đang phát: Nhạc phòng thờ – bản MP3 mới';try{await p.play();musicStatus('Đang phát nhạc phòng thờ.')}catch(e){musicStatus('Không phát được nhạc: '+(e.message||e.name||'hãy nhấn nút ▶ trên trình nghe nhạc.'))}return}let x=musicRows.find(r=>Number(r.id)===Number(id));if(!x)return;musicCurrentId=x.id;if(!musicUrls.has(x.id))musicUrls.set(x.id,URL.createObjectURL(x.blob));p.src=musicUrls.get(x.id);document.getElementById('musicNowPlaying').textContent='Đang chọn: '+(x.title||x.fileName)+(x.artist?' — '+x.artist:'');try{await p.play()}catch(e){musicStatus('Đã tải bài hát. Nhấn nút phát trên trình nghe nhạc.')}}
 function musicStep(dir){if(!musicRows.length)return;let i=musicRows.findIndex(x=>Number(x.id)===Number(musicCurrentId));if(musicShuffle&&musicRows.length>1){let n=i;while(n===i)n=Math.floor(Math.random()*musicRows.length);musicPlay(musicRows[n].id);return}i=i<0?0:(i+dir+musicRows.length)%musicRows.length;musicPlay(musicRows[i].id)}
 async function musicAddFiles(){let input=document.getElementById('musicFile'),files=[...input.files];if(!files.length){musicStatus('Vui lòng chọn tệp âm thanh.');return}let title=document.getElementById('musicTitle').value.trim(),artist=document.getElementById('musicArtist').value.trim(),category=document.getElementById('musicCategory').value,notes=document.getElementById('musicNotes').value.trim(),n=0,btn=document.getElementById('musicAddBtn');btn.disabled=true;try{for(let f of files){if(!f.type.startsWith('audio/')&&!/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name))continue;await musicPut({title:title&&files.length===1?title:f.name.replace(/\.[^.]+$/,''),artist,category,notes,fileName:f.name,size:f.size,blob:f});n++}await musicReload();musicStatus(`Đã lưu ${n} tệp vào kho nhạc trên thiết bị này.`);input.value='';document.getElementById('musicTitle').value='';document.getElementById('musicArtist').value='';document.getElementById('musicNotes').value=''}catch(e){console.error(e);musicStatus('Không lưu được. Bộ nhớ trình duyệt có thể đã đầy.')}finally{btn.disabled=false}}
 document.getElementById('musicAddBtn')?.addEventListener('click',musicAddFiles);
@@ -2971,7 +2971,16 @@ document.getElementById('musicList')?.addEventListener('click',async e=>{let p=e
 document.getElementById('musicPrev')?.addEventListener('click',()=>musicStep(-1));document.getElementById('musicNext')?.addEventListener('click',()=>musicStep(1));
 document.getElementById('musicShuffle')?.addEventListener('click',e=>{musicShuffle=!musicShuffle;e.currentTarget.textContent='🔀 Phát ngẫu nhiên: '+(musicShuffle?'Bật':'Tắt')});
 document.getElementById('musicRepeat')?.addEventListener('click',e=>{musicRepeat=!musicRepeat;e.currentTarget.textContent='🔁 Lặp lại: '+(musicRepeat?'Bật':'Tắt')});
-document.getElementById('musicPlayer')?.addEventListener('ended',()=>{if(musicRepeat){let p=document.getElementById('musicPlayer');p.currentTime=0;p.play()}else musicStep(1)});
+document.getElementById('musicPlayer')?.addEventListener('ended',()=>{
+ let p=document.getElementById('musicPlayer');
+ if(window.__altarLoopMode){
+  p.currentTime=0;
+  const again=p.play();
+  if(again&&typeof again.catch==='function')again.catch(e=>console.warn('Không thể lặp nhạc bàn thờ:',e));
+  return;
+ }
+ if(musicRepeat){p.currentTime=0;p.play()}else musicStep(1)
+});
 window.addEventListener('beforeunload',()=>musicUrls.forEach(u=>URL.revokeObjectURL(u)));
 musicReload().catch(console.error);
 
@@ -3015,7 +3024,7 @@ musicReload().catch(console.error);
  if(ritualAudio){
   ritualAudio.preload='auto';
   ritualAudio.addEventListener('playing',()=>{if(ritualStatus())ritualStatus().textContent='♪ Đang phát nhạc tưởng niệm tổ tiên';});
-  ritualAudio.addEventListener('ended',()=>{if(ritualStatus())ritualStatus().textContent='Nhạc tưởng niệm đã phát xong';});
+  ritualAudio.addEventListener('ended',()=>{if(ritualStatus())ritualStatus().textContent=window.__altarLoopMode?'♪ Đang lặp lại nhạc tưởng niệm tổ tiên':'Nhạc tưởng niệm đã phát xong';});
   ritualAudio.addEventListener('error',()=>{if(ritualStatus())ritualStatus().textContent='Không đọc được dữ liệu MP3 nhúng trong phần mềm.';});
  }
  document.querySelectorAll('#altarIncense').forEach(button=>button.addEventListener('click',()=>{
@@ -3193,7 +3202,7 @@ window.addEventListener('pagehide',function(){
 #memorialPanel .memorial-filter-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;margin:8px 0 0;border:1px solid #c9a96b;border-radius:12px;background:#fffaf0;color:#674321;width:100%;box-sizing:border-box}
 #memorialPanel .memorial-filter-bar label{font-weight:700;white-space:nowrap}
 #memorialPanel #memorialDeceasedSelect{flex:1;width:100%;min-width:220px;max-width:100%;min-height:42px;background:#fff;border:1px solid #d8c69e;border-radius:9px;padding:8px 12px;color:#3d2a18}
-@media(max-width:600px){#memorialPanel .memorial-one-box{padding:9px;border-radius:13px}#memorialPanel .memorial-photo-viewport{height:52vh;min-height:250px;border-width:3px;border-radius:10px}#memorialPanel .memorial-filter-bar{align-items:stretch;gap:7px;padding:9px}#memorialPanel .memorial-filter-bar label{white-space:normal}#memorialPanel #memorialDeceasedSelect{min-width:0;width:100%}#memorialPanel .memorial-selected-person h3{font-size:17px}#memorialPanel .memorial-incense-button{min-width:220px}}
+@media(max-width:600px){#memorialPanel .memorial-one-box{padding:9px;border-radius:13px}#memorialPanel .memorial-photo-viewport{height:52vh;min-height:250px;border-width:3px;border-radius:10px}#memorialPanel .memorial-filter-bar{align-items:stretch;gap:7px;padding:9px}#memorialPanel .memorial-filter-bar label{white-space:normal}#memorialPanel #memorialDeceasedSelect{min-width:0;width:100%}#memorialPanel .memorial-selected-person h3{font-size:17px}#memorialPanel .memorial-incense-button{min-width:0;width:auto;max-width:88%;padding:9px 16px;font-size:14px;line-height:1.2}}
 </style>
 <script id="memorial-single-altar-script">
 (()=>{
@@ -3768,12 +3777,15 @@ window.addEventListener('pagehide',function(){
  const status=document.getElementById('altarMusicStatus');
  if(!player)return;
  function toggleRoomMusic(sourceLabel){
-  if(!player.paused && !player.ended){
+  if(!player.paused && !player.ended && window.__altarLoopMode){
+   window.__altarLoopMode=false;
    player.pause();
    player.currentTime=0;
    if(status)status.textContent='Nhạc phòng thờ đã tắt.';
    return;
   }
+  // Chế độ bàn thờ: chỉ lặp lại đúng một bản nhạc phòng thờ, không chuyển sang kho nhạc.
+  window.__altarLoopMode=true;
   try{
    player.currentTime=0;
    const promise=player.play();
@@ -3809,7 +3821,7 @@ window.addEventListener('pagehide',function(){
   },0);
  });
  player.addEventListener('ended',function(){
-  if(status)status.textContent='Nhạc phòng thờ đã phát xong.';
+  if(status)status.textContent=window.__altarLoopMode?'♪ Đang lặp lại nhạc phòng thờ.':'Nhạc phòng thờ đã phát xong.';
  });
 })();
 </script>
@@ -3832,3 +3844,71 @@ window.addEventListener('pagehide',function(){
  .altar-owner-caption-v90{font-size:14px!important;padding:8px 4px!important}
 }
 </style>
+
+<style id="altar-owner-death-date-v99">
+.altar-owner-death-date-v99{
+ display:block;
+ margin:-1px 0 8px;
+ color:#76583a;
+ text-align:center;
+ font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif!important;
+ font-size:14px;
+ font-weight:600;
+ line-height:1.4;
+}
+.altar-owner-death-date-v99[hidden]{display:none!important}
+@media(max-width:620px){
+ .altar-owner-death-date-v99{font-size:12px;margin-bottom:6px}
+}
+</style>
+<script id="altar-owner-death-date-controller-v99">
+(function(){
+ const slots=[1,2,3,4,5,6];
+ function solarDisplay(value){
+  if(!value)return '';
+  const s=String(value).trim();
+  const iso=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(iso)return `${String(+iso[3]).padStart(2,'0')}/${String(+iso[2]).padStart(2,'0')}/${iso[1]}`;
+  return s;
+ }
+ function getMembers(){
+  try{
+   if(typeof members!=='undefined' && Array.isArray(members))return members;
+  }catch(e){}
+  return [];
+ }
+ function update(slot){
+  const caption=document.getElementById('altarOwnerCaption'+slot);
+  const dateEl=document.getElementById('altarOwnerDeathDate'+slot);
+  if(!caption||!dateEl)return;
+  const owner=(caption.textContent||'').trim()
+   .replace(/^Dâng\s+hương(?:\s+tưởng\s+niệm)?\s*/i,'')
+   .replace(/^ông\s+/i,'')
+   .trim();
+  const person=getMembers().find(m=>String(m.name||'').trim().toLocaleLowerCase('vi')===owner.toLocaleLowerCase('vi'));
+  if(!person || !person.deathLunar){
+   dateEl.textContent='';
+   dateEl.hidden=true;
+   return;
+  }
+  dateEl.textContent='Ngày mất: '+solarDisplay(person.deathLunar)+' (Âm lịch)';
+  dateEl.hidden=caption.hidden;
+ }
+ slots.forEach(slot=>{
+  const caption=document.getElementById('altarOwnerCaption'+slot);
+  const button=document.getElementById('altarToggleControls'+slot);
+  if(!caption||!button)return;
+  let dateEl=document.getElementById('altarOwnerDeathDate'+slot);
+  if(!dateEl){
+   dateEl=document.createElement('div');
+   dateEl.className='altar-owner-death-date-v99';
+   dateEl.id='altarOwnerDeathDate'+slot;
+   caption.insertAdjacentElement('afterend',dateEl);
+  }
+  update(slot);
+  button.addEventListener('click',()=>setTimeout(()=>update(slot),0));
+  const observer=new MutationObserver(()=>update(slot));
+  observer.observe(caption,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
+ });
+})();
+</script>
