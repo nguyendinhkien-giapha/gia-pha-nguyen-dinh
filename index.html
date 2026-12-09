@@ -3733,6 +3733,10 @@ window.addEventListener('pagehide',function(){
    activeCaption=caption;
    caption.setAttribute('aria-pressed','true');
    try{
+    // Luôn lấy đúng bản nhạc phòng thờ mặc định, không dùng nguồn đang phát từ Kho âm nhạc.
+    const altarSrc=new URL('nhac-phong-tho-ban-full.mp3',document.baseURI).href;
+    if(player.src!==altarSrc){player.pause();player.src=altarSrc;player.load();}
+    window.__altarLoopMode=true;
     player.pause();
     player.currentTime=0;
     const result=player.play();
@@ -3784,9 +3788,11 @@ window.addEventListener('pagehide',function(){
    if(status)status.textContent='Nhạc phòng thờ đã tắt.';
    return;
   }
-  // Chế độ bàn thờ: chỉ lặp lại đúng một bản nhạc phòng thờ, không chuyển sang kho nhạc.
+  // Chế độ bàn thờ: luôn nạp MP3 phòng thờ mặc định, tuyệt đối không dùng bài đang chọn trong Kho âm nhạc.
   window.__altarLoopMode=true;
   try{
+   const altarSrc=new URL('nhac-phong-tho-ban-full.mp3',document.baseURI).href;
+   if(player.src!==altarSrc){player.pause();player.src=altarSrc;player.load();}
    player.currentTime=0;
    const promise=player.play();
    if(promise&&typeof promise.catch==='function'){
