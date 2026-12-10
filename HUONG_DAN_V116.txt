@@ -1,0 +1,8 @@
+GIA PHA NGUYEN DINH V116
+- Ban nay duoc tao tu goi V113 ban da gui.
+- Sua rieng hien thi anh ban tho to tien tren dien thoai: anh hien thi tron khung theo ty le anh goc, object-fit: contain, khong cat hai ben.
+- Anh ban tho goc co kich thuoc 2048 x 947, bao gom day du hai ben loc binh (doi lo binh gom cap lo gom xanh va cap binh go hai ben).
+- Nut Dang huong duoc dua xuong duoi anh tren dien thoai, khong che anh.
+- Giao dien may tinh khong bi thay doi boi CSS moi.
+- Du lieu gia pha JSON: 134 thanh vien.
+Cap nhat GitHub: giai nen, tai len toan bo noi dung trong ZIP vao thu muc goc repository, commit changes.

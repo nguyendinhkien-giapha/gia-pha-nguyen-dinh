@@ -1956,6 +1956,79 @@ video[ autoplay ] { display:none!important; }
   margin:0 auto!important;
 }
 </style>
+
+<style id="v116-mobile-altar-fit-full-width">
+/* V116: Điện thoại hiển thị trọn ảnh bàn thờ gốc, không crop; giữ đủ hai đôi lộc bình.
+   Nút dâng hương đặt bên dưới ảnh, không che khuất đồ thờ. */
+@media (max-width: 650px) {
+  #altarPanel #altarDeceasedList .altar-photo-wrap {
+    position: relative !important;
+    left: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    border: 1px solid #c6a76d !important;
+    border-radius: 12px !important;
+    background: #eadcc2 !important;
+    line-height: normal !important;
+  }
+  #altarPanel #altarDeceasedList .altar-photo-wrap > .altar-full-room-image {
+    display: block !important;
+    position: static !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    background: #eadcc2 !important;
+  }
+  #altarPanel #altarDeceasedList .altar-incense-overlay {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    align-self: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    max-width: 94% !important;
+    margin: 0 auto !important;
+    padding: 8px 15px !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    text-align: center !important;
+    font-size: clamp(12px, 3.5vw, 14px) !important;
+    line-height: 1.25 !important;
+    z-index: 20 !important;
+  }
+  #altarPanel #altarDeceasedList .ancestor-room-smoke-v108 {
+    left: 48.5% !important;
+    bottom: clamp(78px, 24vw, 112px) !important;
+    max-height: 115px !important;
+  }
+}
+</style>
+
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
