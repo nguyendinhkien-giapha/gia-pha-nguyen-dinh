@@ -1,8 +1,14 @@
-GIA PHA NGUYEN DINH V116
-- Ban nay duoc tao tu goi V113 ban da gui.
-- Sua rieng hien thi anh ban tho to tien tren dien thoai: anh hien thi tron khung theo ty le anh goc, object-fit: contain, khong cat hai ben.
-- Anh ban tho goc co kich thuoc 2048 x 947, bao gom day du hai ben loc binh (doi lo binh gom cap lo gom xanh va cap binh go hai ben).
-- Nut Dang huong duoc dua xuong duoi anh tren dien thoai, khong che anh.
-- Giao dien may tinh khong bi thay doi boi CSS moi.
-- Du lieu gia pha JSON: 134 thanh vien.
-Cap nhat GitHub: giai nen, tai len toan bo noi dung trong ZIP vao thu muc goc repository, commit changes.
+GIA PHA NGUYEN DINH V116 - HUONG DAN CAP NHAT GITHUB
+
+1. Giai nen goi ZIP va tai TOAN BO noi dung vao thu muc goc repository GitHub (noi co index.html).
+2. Khi thay doi thanh vien, gia dinh tuong niem hoac anh ban tho 6 o: mo website bang may quan tri, cap nhat anh va bam Luu tai tung o.
+3. Vao muc Quan ly du lieu, bam nut “Xuat du lieu GitHub”. Tep gia-pha.json duoc tai xuong va DA BAO GOM ca anh cua 6 o ban tho, danh sach gia dinh tuong niem va du lieu gia pha.
+4. Tren GitHub, mo thu muc data/, thay the tep data/gia-pha.json bang tep vua tai xuong, sau do Commit changes.
+5. Cho GitHub Pages deploy xong. Tat ca dien thoai/may tinh mo cung link se nhan anh va du lieu da cong bo khi tai lai trang hoac mo lai website. Neu van thay ban cu, dong tab va mo lai; co the can doi vai phut de Pages cap nhat.
+
+LUU Y QUAN TRONG
+- GitHub Pages la website tinh: thay doi trong trinh duyet khong tu dong ghi nguoc len GitHub.
+- De moi thiet bi cung thay thay doi, bat buoc xuat lai gia-pha.json, thay tep trong data/ tren GitHub va Commit changes.
+- Anh ban tho 6 o truoc day chi nam trong IndexedDB rieng tung may; ban V116 da bo sung dong goi cac anh nay vao gia-pha.json khi bam “Xuat du lieu GitHub”, va tu nap lai anh da cong bo tren cac thiet bi khac.
+- Khong xoa cac tep sao luu cu truoc khi kiem tra ban moi.
+- GitHub Pages khong dong bo tuc thoi theo thoi gian thuc; cac thiet bi cap nhat sau khi ban moi da duoc commit/deploy va nguoi xem tai lai trang.
