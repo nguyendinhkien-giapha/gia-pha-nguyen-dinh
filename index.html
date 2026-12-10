@@ -2367,14 +2367,20 @@ video[ autoplay ] { display:none!important; }
 <div class="copyright-screen">Quyền tác giả © 2026 Nguyễn Đình Kiên</div>
 <dialog id="memberDialog"><form id="memberForm"><div class="modal-head" id="modalTitle">Thêm thành viên</div><div class="modal-body" id="formFields"></div><div class="modal-foot"><button type="button" class="btn gray" id="cancelModal">Hủy</button><button type="submit" class="btn green">Lưu thành viên</button></div></form></dialog>
 
-<script src="data/gia-pha.js?v=V116-ALTAR-PHOTOS-3"></script>
+<script>
+/* Chi nap bo du lieu JS nang khi mo website truc tiep tu may (offline).
+   Khi chay tren GitHub Pages, gia-pha.json la nguon chinh, tranh tai va parse trung 7MB. */
+if (location.protocol === 'file:') {
+  document.write('<script src="data/gia-pha.js?v=V116-PERF-1"><\\/script>');
+}
+</script>
 <script id="github-pages-shared-data-bootstrap">
 /* GitHub Pages: gia-pha.json la nguon du lieu chung; gia-pha.js la ban du phong khi mo offline. */
 let EMBEDDED_BACKUP = window.EMBEDDED_BACKUP || {};
 try {
   if (location.protocol === 'http:' || location.protocol === 'https:') {
     try {
-      const candidates = ['gia-pha.json', 'data/gia-pha.json'];
+      const candidates = ['gia-pha.json'];
       for (const candidate of candidates) {
         const request = new XMLHttpRequest();
         const sharedDataUrl = new URL(candidate + '?ts=' + Date.now(), document.baseURI).href;
