@@ -6,3 +6,6 @@ GIA PHA NGUYEN DINH - V103
 4. Bam "Hien thong tin chinh anh" de mo cac truong doi ten, chon anh va can chinh; bam lai de khoa.
 5. Khi bam ten tren tung ban tho de dang huong, nhac phong tho phat va hieu ung khoi trang nhieu lop bay tu bat huong.
 6. Khong xoa cac tep JSON, MP3 hoac tep du phong cua cac phien ban cu.
+
+
+V108: Khi mở mục Bàn thờ tổ tiên, thông tin chỉnh sửa mặc định được ẩn trên máy tính và điện thoại; chỉ mở khi nhấn “Hiện thông tin chỉnh ảnh”. Khói hương của bàn thờ tổ tiên chính xuất phát từ vị trí bát hương trong ảnh và chạy đồng bộ với nhạc phòng thờ.
