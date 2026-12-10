@@ -2167,6 +2167,7 @@ video[ autoplay ] { display:none!important; }
           <label for="altarUpload1">Chọn ảnh bàn thờ</label>
           <input id="altarUpload1" type="file" accept="image/*">
           <button type="button" class="altar-save-v84" data-save-slot="1">Lưu ô 1</button>
+          <button type="button" class="altar-delete-v91" data-delete-slot="1">Xóa ảnh ô 1</button>
         </div>
       </article>
       <article class="altar-card-v84" data-altar-slot="2">
@@ -2188,6 +2189,7 @@ video[ autoplay ] { display:none!important; }
           <label for="altarUpload2">Chọn ảnh bàn thờ</label>
           <input id="altarUpload2" type="file" accept="image/*">
           <button type="button" class="altar-save-v84" data-save-slot="2">Lưu ô 2</button>
+          <button type="button" class="altar-delete-v91" data-delete-slot="2">Xóa ảnh ô 2</button>
         </div>
       </article>
       <article class="altar-card-v84" data-altar-slot="3">
@@ -2209,6 +2211,7 @@ video[ autoplay ] { display:none!important; }
           <label for="altarUpload3">Chọn ảnh bàn thờ</label>
           <input id="altarUpload3" type="file" accept="image/*">
           <button type="button" class="altar-save-v84" data-save-slot="3">Lưu ô 3</button>
+          <button type="button" class="altar-delete-v91" data-delete-slot="3">Xóa ảnh ô 3</button>
         </div>
       </article>
       <article class="altar-card-v84" data-altar-slot="4">
@@ -2230,6 +2233,7 @@ video[ autoplay ] { display:none!important; }
           <label for="altarUpload4">Chọn ảnh bàn thờ</label>
           <input id="altarUpload4" type="file" accept="image/*">
           <button type="button" class="altar-save-v84" data-save-slot="4">Lưu ô 4</button>
+          <button type="button" class="altar-delete-v91" data-delete-slot="4">Xóa ảnh ô 4</button>
         </div>
       </article>
       <article class="altar-card-v84" data-altar-slot="5">
@@ -2251,6 +2255,7 @@ video[ autoplay ] { display:none!important; }
           <label for="altarUpload5">Chọn ảnh bàn thờ</label>
           <input id="altarUpload5" type="file" accept="image/*">
           <button type="button" class="altar-save-v84" data-save-slot="5">Lưu ô 5</button>
+          <button type="button" class="altar-delete-v91" data-delete-slot="5">Xóa ảnh ô 5</button>
         </div>
       </article>
       <article class="altar-card-v84" data-altar-slot="6">
@@ -2272,6 +2277,7 @@ video[ autoplay ] { display:none!important; }
           <label for="altarUpload6">Chọn ảnh bàn thờ</label>
           <input id="altarUpload6" type="file" accept="image/*">
           <button type="button" class="altar-save-v84" data-save-slot="6">Lưu ô 6</button>
+          <button type="button" class="altar-delete-v91" data-delete-slot="6">Xóa ảnh ô 6</button>
         </div>
       </article>
     </div>
@@ -2682,9 +2688,11 @@ document.getElementById('githubDataBtn')?.addEventListener('click',async()=>{
  try{
   const revision=new Date().toISOString();
   const altarPhotos={};
+  let deletedSlots=[];try{const v=JSON.parse(localStorage.getItem('nguyenDinhDeletedAltarSlotsV1')||'[]');deletedSlots=Array.isArray(v)?v.map(String):[]}catch(e){}
   if(window.indexedDB){
    const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('NguyenDinhAltarPhotosV84',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('photos'))req.result.createObjectStore('photos')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Không mở được kho ảnh bàn thờ.'))});
    for(let slot=1;slot<=6;slot++){
+    if(deletedSlots.includes(String(slot)))continue;
     const record=await new Promise((resolve,reject)=>{const req=db.transaction('photos','readonly').objectStore('photos').get(String(slot));req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error||new Error('Không đọc được ảnh ô '+slot))});
     if(record){const data=typeof record==='string'?record:record.data;if(data)altarPhotos[String(slot)]=typeof record==='string'?{data,zoom:1,x:0,y:0}:record;}
    }
@@ -3824,9 +3832,21 @@ window.addEventListener('pagehide',function(){
  .altar-photo-frame-v84{height:clamp(260px,72vw,420px);min-height:clamp(260px,72vw,420px)}
 }
 </style>
+
+<style id="altar-delete-button-v91">
+.altar-delete-v91{align-self:center;min-width:130px;border:1px solid #a94332;border-radius:10px;padding:10px 20px;background:#fff;color:#963a2a;font-size:15px;font-weight:700;cursor:pointer}
+.altar-delete-v91:hover{background:#fff1ed}
+.altar-delete-v91:disabled{opacity:.5;cursor:not-allowed}
+.altar-upload-v84{gap:9px}
+</style>
 <script id="altar-six-upload-controller-v87">
 (function(){
  const DB_NAME='NguyenDinhAltarPhotosV84', STORE='photos';
+ const DELETED_KEY='nguyenDinhDeletedAltarSlotsV1';
+ function readDeletedSlots(){try{const v=JSON.parse(localStorage.getItem(DELETED_KEY)||'[]');return Array.isArray(v)?v.map(String):[];}catch(e){return [];}}
+ function writeDeletedSlots(slots){try{localStorage.setItem(DELETED_KEY,JSON.stringify([...new Set(slots.map(String))]));}catch(e){console.warn('Không ghi được trạng thái xóa ảnh',e);}}
+ function markSlotDeleted(slot){writeDeletedSlots([...readDeletedSlots(),String(slot)]);}
+ function clearSlotDeleted(slot){writeDeletedSlots(readDeletedSlots().filter(x=>x!==String(slot)));}
  let dbPromise;
  function openDB(){
   if(dbPromise)return dbPromise;
@@ -3866,6 +3886,16 @@ window.addEventListener('pagehide',function(){
    req.onerror=()=>reject(req.error||new Error('Không đọc được ảnh đã lưu.'));
   });
  }
+ async function deletePhoto(slot){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,'readwrite');
+   tx.objectStore(STORE).delete(String(slot));
+   tx.oncomplete=()=>resolve();
+   tx.onerror=()=>reject(tx.error||new Error('Không xóa được ảnh.'));
+   tx.onabort=()=>reject(tx.error||new Error('Đã hủy xóa ảnh.'));
+  });
+ }
  for(let slot=1;slot<=6;slot++){
   const input=document.getElementById('altarUpload'+slot);
   const card=input&&input.closest('.altar-card-v84');
@@ -3875,6 +3905,7 @@ window.addEventListener('pagehide',function(){
   const controls=document.getElementById('altarPositionControls'+slot);
   const zoomInput=document.getElementById('altarZoom'+slot);
   const saveButton=document.querySelector('[data-save-slot="'+slot+'"]');
+  const deleteButton=document.querySelector('[data-delete-slot="'+slot+'"]');
   const resetButton=document.querySelector('[data-reset-position="'+slot+'"]');
   let currentData=null, zoom=1, x=0, y=0, drag=null;
 
@@ -3955,11 +3986,24 @@ window.addEventListener('pagehide',function(){
    if(!currentData){alert('Vui lòng chọn ảnh bàn thờ trước khi lưu.');return;}
    try{
     await putPhoto(slot,{data:currentData,zoom:zoom,x:x,y:y});
+    clearSlotDeleted(slot);
     input.value='';
     alert('Đã lưu ảnh và vị trí căn chỉnh ô '+slot+'.');
    }catch(err){alert(err.message||'Không lưu được ảnh.');}
   });
-  const publishedRecord=window.__PUBLISHED_ALTAR_PHOTOS&&window.__PUBLISHED_ALTAR_PHOTOS[String(slot)];
+  if(deleteButton)deleteButton.addEventListener('click',async()=>{
+   if(!currentData){alert('Ô '+slot+' hiện không có ảnh để xóa.');return;}
+   if(!confirm('Bạn chắc chắn muốn xóa ảnh bàn thờ ô '+slot+'? Ảnh sẽ bị xóa khỏi thiết bị này và bị loại khỏi file gia-pha.json khi xuất dữ liệu.'))return;
+   try{
+    await deletePhoto(slot);
+    markSlotDeleted(slot);
+    input.value='';
+    setImage(null,1,0,0);
+    alert('Đã xóa ảnh bàn thờ ô '+slot+'. Khi xuất gia-pha.json và cập nhật GitHub, ảnh này cũng sẽ được gỡ khỏi các thiết bị khác.');
+   }catch(err){alert(err.message||'Không xóa được ảnh.');}
+  });
+  const isDeleted=readDeletedSlots().includes(String(slot));
+  const publishedRecord=!isDeleted&&window.__PUBLISHED_ALTAR_PHOTOS&&window.__PUBLISHED_ALTAR_PHOTOS[String(slot)];
   if(publishedRecord&&(publishedRecord.data||typeof publishedRecord==='string')){
    const publishedData=typeof publishedRecord==='string'?publishedRecord:publishedRecord.data;
    setImage(publishedData,publishedRecord.zoom||1,publishedRecord.x||0,publishedRecord.y||0);
