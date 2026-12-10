@@ -1,10 +1,8 @@
-DONG HO NGUYEN DINH - V42
+GIA PHA NGUYEN DINH - V103
 
-1. Giai nen toan bo ZIP vao mot thu muc moi.
-2. Mo thu muc giapha_v18.
-3. Nhan dup index.html de mo bang Chrome.
-4. Vao menu Dao hieu - Ban tho to tien. Danh sach 16 nguoi da mat duoc sap theo doi 1 den doi 6 tren cac tang ban tho.
-5. Bam nut Thap huong tren tung bai vi de phat chuong, go mo va doc Nam mo A Di Da Phat. Nut Thu am thanh nghi le dung de nghe thu.
-6. Trinh duyet can cho phep am thanh; giong doc su dung TTS tieng Viet neu he thong co giong vi-VN.
-
-Du lieu 134 ho so duoc giu trong HTML va file Sao_luu_gia_pha_Nguyen_Dinh.json.
+1. Giai nen toan bo thu muc, mo index.html bang Chrome hoac Edge.
+2. V103 giu nguyen du lieu JSON 134 thanh vien va cac tep anh/nhac kem theo.
+3. Tren ca may tinh, dien thoai va may tinh bang: khi vao muc Ban tho to tien, thong tin chinh sua mac dinh duoc an va anh bi khoa.
+4. Bam "Hien thong tin chinh anh" de mo cac truong doi ten, chon anh va can chinh; bam lai de khoa.
+5. Khi bam ten tren tung ban tho de dang huong, nhac phong tho phat va hieu ung khoi trang nhieu lop bay tu bat huong.
+6. Khong xoa cac tep JSON, MP3 hoac tep du phong cua cac phien ban cu.

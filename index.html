@@ -3232,6 +3232,61 @@ window.addEventListener('pagehide',function(){
 
 
 
+
+<style id="altar-incense-smoke-v103">
+/* V103: tăng mật độ khói nhiều lớp, cuộn mềm và bay cao hơn; ảnh gốc không bị sửa. */
+.altar-photo-frame-v84{position:relative!important;isolation:isolate;overflow:hidden!important}
+.altar-incense-smoke-v100{display:none;position:absolute;z-index:5;left:50%;bottom:25%;width:clamp(86px,19%,150px);height:clamp(145px,43%,220px);transform:translateX(-50%);pointer-events:none;overflow:visible;filter:drop-shadow(0 0 5px rgba(235,239,239,.24))}
+.altar-card-v84.is-incense-burning .altar-incense-smoke-v100{display:block}
+.altar-incense-smoke-v100:before,.altar-incense-smoke-v100:after{content:"";position:absolute;bottom:0;left:35%;width:34%;height:86%;border-left:5px solid rgba(247,248,244,.48);border-radius:50%;filter:blur(5px);animation:altarSmokeRiseV103 4.4s ease-out infinite}
+.altar-incense-smoke-v100:after{left:52%;height:72%;border-left-width:4px;animation-duration:5.1s;animation-delay:1.3s;transform:rotate(12deg)}
+.altar-incense-smoke-v100 i{position:absolute;bottom:0;left:50%;display:block;width:25%;height:74%;border-left:4px solid rgba(250,250,246,.78);border-radius:50%;filter:blur(3.5px);opacity:0;animation:altarSmokeRiseV103 3.7s ease-out infinite}
+.altar-incense-smoke-v100 i:nth-child(1){left:17%;height:68%;animation-delay:.1s}
+.altar-incense-smoke-v100 i:nth-child(2){left:34%;height:92%;border-left-width:5px;animation-delay:.8s;animation-duration:4.4s}
+.altar-incense-smoke-v100 i:nth-child(3){left:55%;height:78%;border-left-width:3px;animation-delay:1.5s;animation-duration:3.9s}
+.altar-incense-smoke-v100 i:nth-child(4){left:70%;height:62%;animation-delay:2.1s}
+.altar-incense-smoke-v100 i:nth-child(5){left:5%;height:84%;border-left-width:3px;animation-delay:2.7s;animation-duration:4.8s}
+.altar-incense-smoke-v100 i:nth-child(6){left:43%;height:100%;border-left-width:5px;animation-delay:3.2s;animation-duration:5s}
+.altar-incense-smoke-v100 i:nth-child(7){left:82%;height:72%;animation-delay:1.9s;animation-duration:4.5s}
+.altar-incense-smoke-v100 i:nth-child(8){left:26%;height:58%;animation-delay:3.7s;animation-duration:3.5s}
+.altar-incense-smoke-v100 i:nth-child(9){left:61%;height:88%;border-left-width:4px;animation-delay:4.1s;animation-duration:4.7s}
+.altar-incense-smoke-v100 i:nth-child(10){left:47%;height:66%;animation-delay:2.4s;animation-duration:3.6s}
+@keyframes altarSmokeRiseV103{0%{transform:translate(0,15px) scale(.45) rotate(-12deg);opacity:0}16%{opacity:.68}42%{transform:translate(12px,-35px) scale(.9) rotate(9deg);opacity:.56}72%{transform:translate(-10px,-95px) scale(1.3) rotate(-8deg);opacity:.3}100%{transform:translate(13px,-155px) scale(1.75) rotate(12deg);opacity:0}}
+@media(max-width:620px){
+ .altar-incense-smoke-v100{width:clamp(72px,24%,118px);height:clamp(125px,43%,190px);bottom:25%}
+ .altar-incense-smoke-v100 i{border-left-width:3px;filter:blur(3px)}
+ .altar-incense-smoke-v100:before,.altar-incense-smoke-v100:after{filter:blur(4px)}
+}
+@media(prefers-reduced-motion:reduce){.altar-incense-smoke-v100 i,.altar-incense-smoke-v100:before,.altar-incense-smoke-v100:after{animation-duration:6s}}
+</style>
+<script id="altar-incense-smoke-controller-v103">
+(function(){
+ const cards=[...document.querySelectorAll('.altar-card-v84')];
+ if(!cards.length)return;
+ cards.forEach(card=>{
+   const frame=card.querySelector('.altar-photo-frame-v84');
+   if(frame&&!frame.querySelector('.altar-incense-smoke-v100')){
+     const smoke=document.createElement('span');
+     smoke.className='altar-incense-smoke-v100';smoke.setAttribute('aria-hidden','true');
+     smoke.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';
+     frame.appendChild(smoke);
+   }
+ });
+ function stopAll(){cards.forEach(card=>card.classList.remove('is-incense-burning'));}
+ document.addEventListener('click',function(event){
+   const caption=event.target.closest('.altar-owner-caption-v90');
+   if(!caption)return;
+   const card=caption.closest('.altar-card-v84');
+   if(!card)return;
+   const wasBurning=card.classList.contains('is-incense-burning');
+   stopAll();
+   if(!wasBurning)card.classList.add('is-incense-burning');
+ },false);
+ const player=document.getElementById('musicPlayer');
+ if(player){player.addEventListener('ended',stopAll);}
+ document.addEventListener('visibilitychange',function(){if(document.hidden)stopAll()});
+})();
+</script>
 </body>
 
 </html>
@@ -3416,7 +3471,9 @@ window.addEventListener('pagehide',function(){
    empty.textContent='Không đọc được ảnh – vui lòng chọn lại ảnh';
   });
   function pointerDown(e){
-   if(!currentData||image.hidden)return;
+   // Ảnh chỉ được kéo/chỉnh vị trí khi người dùng chủ động mở chế độ chỉnh ảnh.
+   // Trên điện thoại, trạng thái mặc định luôn khóa ảnh để thao tác vuốt là cuộn trang.
+   if(!currentData||image.hidden||image.dataset.editable!=='true')return;
    drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,originX:x,originY:y};
    if(image.setPointerCapture)image.setPointerCapture(e.pointerId);
    image.style.cursor='grabbing';
@@ -3476,7 +3533,10 @@ window.addEventListener('pagehide',function(){
 
 <style id="altar-drag-position-style-v85">
 .altar-photo-frame-v84{position:relative!important;touch-action:pan-y}
-.altar-photo-v84{touch-action:none;user-select:none;-webkit-user-drag:none;will-change:transform;max-width:none!important;max-height:none!important}
+/* Ảnh khóa mặc định; cuộn dọc trang vẫn hoạt động trên điện thoại. */
+.altar-photo-v84{touch-action:pan-y;user-select:none;-webkit-user-drag:none;will-change:transform;max-width:none!important;max-height:none!important}
+.altar-photo-v84[data-editable="false"]{pointer-events:auto;touch-action:pan-y!important}
+.altar-photo-v84[data-editable="true"]{touch-action:none!important;cursor:grab!important}
 .altar-position-controls-v85{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border:1px solid #dfd3b7;border-radius:9px;background:#fffaf0}
 .altar-position-controls-v85[hidden]{display:none!important}
 .altar-position-controls-v85 label{font-size:13px;font-weight:700;color:#684326}
@@ -3564,36 +3624,48 @@ window.addEventListener('pagehide',function(){
    button.textContent=hidden?'Hiện thông tin chỉnh ảnh':'Ẩn thông tin chỉnh ảnh';
    button.setAttribute('aria-expanded',hidden?'false':'true');
   }
-  // Keep the image-dependent hidden state of the zoom panel separate from the user toggle.
-  const userHidden=!!hiddenState[slot];
-  if(userHidden){
-   zoom.hidden=true;
-   upload.hidden=true;
-   button.textContent='Hiện thông tin chỉnh ảnh';
-   button.setAttribute('aria-expanded','false');
-  }else{
-   upload.hidden=false;
-   button.textContent='Ẩn thông tin chỉnh ảnh';
-   button.setAttribute('aria-expanded','true');
+  const photo=document.getElementById('altarPhoto'+slot);
+  const mobile=()=>window.matchMedia('(max-width: 650px)').matches;
+  // V103: mọi thiết bị (máy tính, điện thoại, máy tính bảng) đều mặc định ẩn/khóa.
+  // Trạng thái chỉnh sửa chỉ mở khi người dùng chủ động nhấn nút.
+  const userHidden=true;
+  function setEditMode(editable){
+   if(photo)photo.dataset.editable=editable?'true':'false';
+   zoom.hidden=!editable || !(photo&&!photo.hidden&&photo.naturalWidth>0);
+   upload.hidden=!editable;
+   button.textContent=editable?'Ẩn thông tin chỉnh ảnh':'Hiện thông tin chỉnh ảnh';
+   button.setAttribute('aria-expanded',editable?'true':'false');
   }
+  setEditMode(!userHidden);
   button.addEventListener('click',()=>{
-   const next=button.getAttribute('aria-expanded')==='true';
-   hiddenState[slot]=next;
+   const currentlyOpen=button.getAttribute('aria-expanded')==='true';
+   const editable=!currentlyOpen;
+   hiddenState[slot]=!editable;
    try{localStorage.setItem(KEY,JSON.stringify(hiddenState));}catch(e){}
-   if(next){
-    zoom.hidden=true;
-    upload.hidden=true;
-    button.textContent='Hiện thông tin chỉnh ảnh';
-    button.setAttribute('aria-expanded','false');
-   }else{
-    upload.hidden=false;
-    const photo=document.getElementById('altarPhoto'+slot);
-    zoom.hidden=!(photo&&!photo.hidden&&photo.naturalWidth>0);
-    button.textContent='Ẩn thông tin chỉnh ảnh';
-    button.setAttribute('aria-expanded','true');
-   }
+   setEditMode(editable);
   });
+  // Mỗi lần quay lại menu Bàn thờ tổ tiên trên điện thoại: tự ẩn và khóa ảnh.
+  if(mobile())setEditMode(false);
  }
+})();
+</script>
+<script id="altar-reset-on-menu-entry-v103">
+(function(){
+ const navButton=document.querySelector('#nav [data-view="altar"]');
+ function resetAltar(){
+  for(let slot=1;slot<=6;slot++){
+   const button=document.getElementById('altarToggleControls'+slot);
+   const photo=document.getElementById('altarPhoto'+slot);
+   const zoom=document.getElementById('altarPositionControls'+slot);
+   const upload=document.getElementById('altarUpload'+slot)?.closest('.altar-upload-v84');
+   if(photo)photo.dataset.editable='false';
+   if(zoom)zoom.hidden=true;
+   if(upload)upload.hidden=true;
+   if(button){button.textContent='Hiện thông tin chỉnh ảnh';button.setAttribute('aria-expanded','false');}
+  }
+ }
+ if(navButton)navButton.addEventListener('click',()=>resetAltar());
+ resetAltar();
 })();
 </script>
 
