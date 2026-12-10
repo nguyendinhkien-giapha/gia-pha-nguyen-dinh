@@ -3396,6 +3396,37 @@ window.addEventListener('pagehide',function(){
 })();
 </script>
 
+
+<style id="v109-mobile-ancestral-room-photo-larger">
+/* Điện thoại: phóng lớn ảnh bàn thờ tổ tiên, ưu tiên phần bàn thờ ở trung tâm.
+   Tràn sát chiều ngang màn hình; không thay đổi ảnh gốc hoặc ảnh bàn thờ con cháu. */
+@media (max-width: 650px) {
+  #altarDeceasedList .altar-photo-wrap {
+    width: calc(100% + 32px) !important;
+    max-width: none !important;
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+  #altarDeceasedList .altar-photo-wrap .altar-full-room-image {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(220px, 56vw, 480px) !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center 54% !important;
+    border-radius: 0 !important;
+  }
+}
+@media (max-width: 380px) {
+  #altarDeceasedList .altar-photo-wrap .altar-full-room-image {
+    height: 230px !important;
+    object-position: center 54% !important;
+  }
+}
+</style>
+
 </body>
 
 </html>
