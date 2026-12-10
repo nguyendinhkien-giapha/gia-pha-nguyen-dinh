@@ -1,8 +1,7 @@
 {
   "app": "Gia phả dòng họ Nguyễn Đình",
   "version": 3,
-  "exportedAt": "2026-12-10T07:58:30.281Z",
-  "publishedRevision": "2026-12-10T07:58:30.281Z",
+  "exportedAt": "2026-11-23T08:04:09.258Z",
   "members": [
     {
       "name": "Nguyễn Đình Cung",
@@ -2524,5 +2523,6 @@
       ]
     }
   ],
+  "publishedRevision": "V112-initial-2026-12-10",
   "memorialFamilies": []
 }

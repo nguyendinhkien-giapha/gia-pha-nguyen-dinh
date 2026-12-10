@@ -2368,14 +2368,18 @@ let EMBEDDED_BACKUP = window.EMBEDDED_BACKUP || {};
 try {
   if (location.protocol === 'http:' || location.protocol === 'https:') {
     try {
-      const request = new XMLHttpRequest();
-      const sharedDataUrl = new URL('data/gia-pha.json?ts=' + Date.now(), document.baseURI).href;
-      request.open('GET', sharedDataUrl, false);
-      request.send(null);
-      if (request.status >= 200 && request.status < 300) {
-        const remoteData = JSON.parse(request.responseText);
-        if (remoteData && Array.isArray(remoteData.members) && remoteData.members.length) {
-          EMBEDDED_BACKUP = remoteData;
+      const candidates = ['gia-pha.json', 'data/gia-pha.json'];
+      for (const candidate of candidates) {
+        const request = new XMLHttpRequest();
+        const sharedDataUrl = new URL(candidate + '?ts=' + Date.now(), document.baseURI).href;
+        request.open('GET', sharedDataUrl, false);
+        request.send(null);
+        if (request.status >= 200 && request.status < 300) {
+          const remoteData = JSON.parse(request.responseText);
+          if (remoteData && Array.isArray(remoteData.members) && remoteData.members.length) {
+            EMBEDDED_BACKUP = remoteData;
+            break;
+          }
         }
       }
     } catch (networkError) {
@@ -2385,6 +2389,7 @@ try {
 } catch (loadError) {
   console.warn('Không thể đọc dữ liệu dùng chung; sử dụng dữ liệu dự phòng.', loadError);
 }
+window.__PUBLISHED_ALTAR_PHOTOS = (EMBEDDED_BACKUP && EMBEDDED_BACKUP.altarPhotos && typeof EMBEDDED_BACKUP.altarPhotos === 'object') ? EMBEDDED_BACKUP.altarPhotos : {};
 try {
   const mk = 'nguyen_dinh_genealogy_v1';
   const ck = 'nguyen_dinh_cemetery_v1';
@@ -2673,11 +2678,23 @@ document.getElementById('memberForm').onsubmit=e=>{e.preventDefault();let m={};f
 document.getElementById('printBranchBtn').onclick=()=>{const branch=document.getElementById('branch').value;if(!branch)return alert('Hãy chọn Gia đình trước khi in đại gia đình.');const data=branch==='__LIEM__'?members.filter(belongsToLiemFamily):members.filter(m=>m.branch===branch);if(!data.length)return alert('Không có thành viên thuộc gia đình này.');const cell=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const cards=data.map((m,i)=>'<article><b>'+String(i+1)+'. '+cell(m.name)+'</b><div>'+cell(m.relation||'Thành viên')+' · Đời '+cell(m.generation||'')+'</div><div>Ngày sinh: '+cell(m.birthSolar||m.birthLunar||'—')+' · Ngày mất: '+cell(m.deathSolar||m.deathLunar||'—')+'</div></article>').join('');const w=window.open('','_blank');if(!w)return alert('Trình duyệt đang chặn cửa sổ in.');w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình '+cell(branch)+'</h1><p>'+data.length+' thành viên</p>'+cards+'</body></html>');w.document.close()};
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 document.getElementById('jsonBtn').onclick=()=>download('Sao_luu_gia_pha_Nguyen_Dinh.json',JSON.stringify({app:'Gia phả dòng họ Nguyễn Đình',version:3,exportedAt:new Date().toISOString(),members:members.map(normalizeMember),cemeteries,tasks,familyEvents:familyEventsRead(),memorialFamilies:(()=>{try{const a=JSON.parse(localStorage.getItem('nguyenDinhCreatedMemorialFamilies')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})()},null,2),'application/json;charset=utf-8');
-document.getElementById('githubDataBtn')?.addEventListener('click',()=>{
- const revision=new Date().toISOString();
- const payload={app:'Gia phả dòng họ Nguyễn Đình',version:3,exportedAt:revision,publishedRevision:revision,members:members.map(normalizeMember),cemeteries,tasks,familyEvents:familyEventsRead(),memorialFamilies:(()=>{try{const a=JSON.parse(localStorage.getItem('nguyenDinhCreatedMemorialFamilies')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})()};
- download('gia-pha.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
- alert('Đã xuất gia-pha.json. Hãy tải tệp này lên data/gia-pha.json trong GitHub, thay thế tệp cũ. Khi mọi người mở lại website, dữ liệu chung sẽ được cập nhật.');
+document.getElementById('githubDataBtn')?.addEventListener('click',async()=>{
+ try{
+  const revision=new Date().toISOString();
+  const altarPhotos={};
+  if(window.indexedDB){
+   const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('NguyenDinhAltarPhotosV84',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('photos'))req.result.createObjectStore('photos')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Không mở được kho ảnh bàn thờ.'))});
+   for(let slot=1;slot<=6;slot++){
+    const record=await new Promise((resolve,reject)=>{const req=db.transaction('photos','readonly').objectStore('photos').get(String(slot));req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error||new Error('Không đọc được ảnh ô '+slot))});
+    if(record){const data=typeof record==='string'?record:record.data;if(data)altarPhotos[String(slot)]=typeof record==='string'?{data,zoom:1,x:0,y:0}:record;}
+   }
+   db.close();
+  }
+  const payload={app:'Gia phả dòng họ Nguyễn Đình',version:4,exportedAt:revision,publishedRevision:revision,members:members.map(normalizeMember),cemeteries,tasks,familyEvents:familyEventsRead(),memorialFamilies:(()=>{try{const a=JSON.parse(localStorage.getItem('nguyenDinhCreatedMemorialFamilies')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})(),altarPhotos};
+  download('gia-pha.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
+  const photoCount=Object.keys(altarPhotos).length;
+  alert('Đã xuất gia-pha.json kèm '+photoCount+'/6 ảnh bàn thờ. Hãy tải file này lên THƯ MỤC GỐC của repository GitHub (cùng cấp với index.html), thay thế gia-pha.json cũ rồi Commit changes. Các điện thoại mở lại website sẽ nhận ảnh đã công bố.');
+ }catch(err){alert('Không xuất được dữ liệu/ảnh bàn thờ: '+(err.message||err));}
 });
 document.getElementById('restoreBtn').onclick=()=>{document.getElementById('fileInput').dataset.mode='json';document.getElementById('fileInput').click()};document.getElementById('importBtn').onclick=()=>{document.getElementById('fileInput').dataset.mode='csv';document.getElementById('fileInput').click()};
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
@@ -3942,15 +3959,22 @@ window.addEventListener('pagehide',function(){
     alert('Đã lưu ảnh và vị trí căn chỉnh ô '+slot+'.');
    }catch(err){alert(err.message||'Không lưu được ảnh.');}
   });
-  getPhoto(slot).then(record=>{
-   if(!record)return;
-   const data=typeof record==='string'?record:record.data;
-   if(!data)return;
-   setImage(data,record.zoom||1,record.x||0,record.y||0);
-  }).catch(err=>{
-   empty.textContent='Chưa đọc được ảnh đã lưu – hãy chọn ảnh lại';
-   console.warn('Không tải được ảnh ô '+slot,err);
-  });
+  const publishedRecord=window.__PUBLISHED_ALTAR_PHOTOS&&window.__PUBLISHED_ALTAR_PHOTOS[String(slot)];
+  if(publishedRecord&&(publishedRecord.data||typeof publishedRecord==='string')){
+   const publishedData=typeof publishedRecord==='string'?publishedRecord:publishedRecord.data;
+   setImage(publishedData,publishedRecord.zoom||1,publishedRecord.x||0,publishedRecord.y||0);
+   putPhoto(slot,publishedRecord).catch(err=>console.warn('Không lưu bản ảnh GitHub vào bộ nhớ máy ô '+slot,err));
+  }else{
+   getPhoto(slot).then(record=>{
+    if(!record)return;
+    const data=typeof record==='string'?record:record.data;
+    if(!data)return;
+    setImage(data,record.zoom||1,record.x||0,record.y||0);
+   }).catch(err=>{
+    empty.textContent='Chưa đọc được ảnh đã lưu – hãy chọn ảnh lại';
+    console.warn('Không tải được ảnh ô '+slot,err);
+   });
+  }
   render();
  }
 })();

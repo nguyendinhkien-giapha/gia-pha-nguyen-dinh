@@ -12,3 +12,12 @@ LUU Y QUAN TRONG
 - Anh ban tho 6 o truoc day chi nam trong IndexedDB rieng tung may; ban V116 da bo sung dong goi cac anh nay vao gia-pha.json khi bam “Xuat du lieu GitHub”, va tu nap lai anh da cong bo tren cac thiet bi khac.
 - Khong xoa cac tep sao luu cu truoc khi kiem tra ban moi.
 - GitHub Pages khong dong bo tuc thoi theo thoi gian thuc; cac thiet bi cap nhat sau khi ban moi da duoc commit/deploy va nguoi xem tai lai trang.
+
+
+HUONG DAN DONG BO ANH BAN THO LEN GITHUB (BAN SUA LAN 2)
+1. Giai nen va tai cac tep len repository, de index.html va gia-pha.json nam cung cap o thu muc goc.
+2. Mo website bang may/duyet trinh quan tri dang co du 6 anh ban tho.
+3. Bam nut 'Xuat du lieu GitHub'. File gia-pha.json tai ve se kem cac anh ban tho da luu trong 6 o.
+4. Tai file gia-pha.json vua xuat len repository, ghi de file gia-pha.json o thu muc goc, sau do Commit changes.
+5. Dien thoai khac mo lai website (neu van thay cu, dong tab va mo lai hoac tai lai trang).
+Luu y: GitHub Pages la noi phat hanh ban du lieu; thao tac tai file JSON va Commit la buoc cong bo. Khong co dong bo tu dong neu chua Commit file JSON.
