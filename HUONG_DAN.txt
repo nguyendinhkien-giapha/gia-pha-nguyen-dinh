@@ -1,11 +1,6 @@
-GIA PHA NGUYEN DINH - V103
+GIA PHA NGUYEN DINH V112 - BAN GITHUB PAGES
 
-1. Giai nen toan bo thu muc, mo index.html bang Chrome hoac Edge.
-2. V103 giu nguyen du lieu JSON 134 thanh vien va cac tep anh/nhac kem theo.
-3. Tren ca may tinh, dien thoai va may tinh bang: khi vao muc Ban tho to tien, thong tin chinh sua mac dinh duoc an va anh bi khoa.
-4. Bam "Hien thong tin chinh anh" de mo cac truong doi ten, chon anh va can chinh; bam lai de khoa.
-5. Khi bam ten tren tung ban tho de dang huong, nhac phong tho phat va hieu ung khoi trang nhieu lop bay tu bat huong.
-6. Khong xoa cac tep JSON, MP3 hoac tep du phong cua cac phien ban cu.
-
-
-V108: Khi mở mục Bàn thờ tổ tiên, thông tin chỉnh sửa mặc định được ẩn trên máy tính và điện thoại; chỉ mở khi nhấn “Hiện thông tin chỉnh ảnh”. Khói hương của bàn thờ tổ tiên chính xuất phát từ vị trí bát hương trong ảnh và chạy đồng bộ với nhạc phòng thờ.
+Mo offline: mo index.html bang Chrome/Edge. Khi mo offline, phan mem dung data/gia-pha.js lam du lieu du phong.
+Dang GitHub Pages: xem HUONG_DAN_GITHUB_PAGES.txt.
+Du lieu chung: tren website, bam 'Xuat du lieu GitHub', sau do thay tep data/gia-pha.json tren GitHub va commit.
+Goi nay giu lai ban sao luu JSON goc co 134 thanh vien, MP3 phong tho va cac anh can thiet.

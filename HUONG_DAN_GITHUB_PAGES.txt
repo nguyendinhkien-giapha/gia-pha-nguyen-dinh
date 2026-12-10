@@ -1,0 +1,47 @@
+GIA PHA NGUYEN DINH V112 - HUONG DAN DANG LEN GITHUB PAGES
+
+A. CAU TRUC GOI
+- index.html
+- data/gia-pha.json       (du lieu dung chung, GitHub Pages se doc tep nay moi lan mo website)
+- data/gia-pha.js         (du lieu du phong khi mo index.html truc tiep bang file://)
+- assets/images/          (logo, banner, anh ban tho to tien, anh mau ban tho con chau, anh bia)
+- nhac-phong-tho-ban-full.mp3
+- Sao_luu_gia_pha_Nguyen_Dinh.json (ban sao luu rieng)
+
+B. DANG LEN GITHUB
+1. Giai nen file ZIP.
+2. Mo repository GitHub dang dung cho website Gia pha Nguyen Dinh.
+3. Tai len TOAN BO NOI DUNG ben trong goi nay vao THU MUC GOC cua repository (noi co index.html).
+   Luu y: khong tai ca thu muc giapha_v18 long vao repository; index.html phai nam ngay o thu muc goc.
+4. Chon commit changes de luu thay doi.
+5. Vao Settings > Pages:
+   - Build and deployment: Deploy from a branch
+   - Branch: main
+   - Folder: / (root)
+   Neu repository dang cau hinh Pages bang nhanh/thu muc khac, giu dung cau hinh dang hoat dong cua repository.
+6. Cho GitHub Pages deploy xong, sau do mo lai dia chi website.
+
+C. CAP NHAT DU LIEU CHUNG SAU NAY
+1. Tren may quan tri, mo website va cap nhat thanh vien / mo phan / gia dinh tuong niem.
+2. Bam nut "Xuat du lieu GitHub" trong muc quan ly du lieu.
+3. May se tai xuong tep gia-pha.json.
+4. Tren GitHub, mo thu muc data/ va thay the tep gia-pha.json bang tep vua tai.
+5. Commit changes. Khi moi nguoi tai lai website, phan mem se doc gia-pha.json moi va cap nhat du lieu tren thiet bi.
+   - Cac ho so co ID trung voi ban cong bo se lay noi dung moi tu GitHub.
+   - Ho so rieng chi co tren mot thiet bi, khong co trong tep cong bo, se duoc giu lai tren thiet bi do.
+6. Nut "Sao luu JSON" van dung de tao ban sao luu ca nhan.
+
+D. CAP NHAT ANH / NHAC
+- Anh ban tho to tien chinh: thay tep assets/images/ban-tho-to-tien-nguyen-dinh.webp bang anh moi, giu nguyen ten tep.
+- Anh mau ban tho con chau: assets/images/ban-tho-con-chau-mau.webp.
+- Banner: assets/images/banner-gia-pha.webp.
+- Nhac phong tho mac dinh: nhac-phong-tho-ban-full.mp3.
+- Neu thay tep, giu nguyen ten va duong dan, sau do commit len GitHub.
+
+E. LUU Y QUAN TRONG
+- GitHub Pages la noi PHAT HANH website tinh. Cac thay doi tren trinh duyet cua mot nguoi khong tu dong ghi nguoc len GitHub.
+- Muon tat ca moi nguoi cung nhin thay thay doi, quan tri vien phai bam "Xuat du lieu GitHub", thay tep data/gia-pha.json tren GitHub va commit.
+- Anh / nhac / HTML / CSS / JavaScript phai duoc tai len GitHub cung voi dung cau truc thu muc.
+- Neu dien thoai van hien ban cu, dong tab website, mo lai; co the tai lai trang. Tep JSON duoc them tham so chong cache moi lan tai.
+- Khong xoa cac ban sao luu cu truoc khi kiem tra ban moi.
+- Du lieu dong goi ban nay co 134 thanh vien trong ban sao luu goc.
