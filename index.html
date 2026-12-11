@@ -4219,6 +4219,42 @@ window.addEventListener('pagehide',function(){
   let n=0;const timer=setInterval(()=>{apply();if(++n>=8)clearInterval(timer);},700);
 })();
 </script>
+
+<style id="v166-mobile-altar-layout">
+/* Dịch cụm hoa sen và nến nhẹ sang trái để cân với bát hương */
+#altarDeceasedList .altar-incense-overlay.v162-artwork-active{left:47%!important}
+@media(max-width:650px){
+  #altarDeceasedList .memorial-person-row .altar-incense-overlay{
+    position:static!important;left:auto!important;top:auto!important;bottom:auto!important;
+    transform:none!important;display:flex!important;width:100%!important;max-width:100%!important;
+    min-height:42px!important;margin:8px auto 2px!important;box-sizing:border-box!important
+  }
+  #altarDeceasedList .memorial-person-row .altar-incense-overlay.v162-artwork-active{
+    width:100%!important;max-width:100%!important;background:transparent!important;border:0!important
+  }
+  #altarDeceasedList .altar-incense-overlay.v162-artwork-active .v162-incense-overlay-art{
+    width:min(88%,560px)!important;margin:0 auto!important
+  }
+  #altarDeceasedList .altar-music-status,#altarPanel #altarMusicStatus{display:none!important}
+}
+</style>
+<script id="v166-mobile-move-incense-button">
+(function(){
+  function relocate(){
+    if(!window.matchMedia('(max-width:650px)').matches)return;
+    document.querySelectorAll('#altarDeceasedList .memorial-person-row').forEach(function(row){
+      var btn=row.querySelector('.altar-incense-overlay');
+      var status=row.querySelector('.altar-music-status');
+      if(btn && status && btn.previousElementSibling!==status) status.insertAdjacentElement('afterend',btn);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',relocate);else relocate();
+  var root=document.getElementById('altarDeceasedList');
+  if(root)new MutationObserver(relocate).observe(root,{childList:true,subtree:true});
+  window.addEventListener('resize',relocate);
+})();
+</script>
+
 </body>
 
 </html>
