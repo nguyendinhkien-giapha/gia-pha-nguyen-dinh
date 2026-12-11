@@ -2899,9 +2899,7 @@ document.getElementById('printBranchBtn').onclick=()=>{
  const cards=data.map((m,i)=>'<article><b>'+String(i+1)+'. '+cell(m.name)+'</b><div>'+cell(m.relation||'Thành viên')+' · Đời '+cell(m.generation||'')+'</div><div>Ngày sinh: '+cell(m.birthSolar||m.birthLunar||'—')+' · Ngày mất: '+cell(m.deathSolar||m.deathLunar||'—')+'</div></article>').join('');
  const w=window.open('','_blank');
  if(!w)return alert('Trình duyệt đang chặn cửa sổ in.');
- w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình '+cell(branch)+'</h1><p>'+data.length+' thành viên</p>'+cards+'
-
-</body></html>');
+ w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình '+cell(branch)+'</h1><p>'+data.length+' thành viên</p>'+cards+'</body></html>');
  w.document.close();
 };
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
