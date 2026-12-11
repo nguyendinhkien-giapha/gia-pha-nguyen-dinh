@@ -1,7 +1,7 @@
 {
   "app": "Gia phả dòng họ Nguyễn Đình",
   "version": 3,
-  "exportedAt": "2026-12-10T19:18:34.096Z",
+  "exportedAt": "2026-12-11T04:32:05.728Z",
   "members": [
     {
       "name": "Nguyễn Đình Cung",
@@ -1757,6 +1757,8 @@
     },
     {
       "name": "Nguyễn Hoàng Minh",
+      "gender": "Nam",
+      "generation": "7",
       "relation": "Cháu trai",
       "branch": "Nguyễn Đình Hảo",
       "birthSolar": "2023-05-27",
@@ -1765,12 +1767,13 @@
       "deathSolar": "",
       "deathLunar": "",
       "deathCanChi": "",
-      "age": "3 tuổi",
+      "age": "4 tuổi",
       "status": "Living",
-      "id": "csv_1793419822866_94",
       "hometown": "",
       "currentLocation": "Số 10, ngõ 96, Đ. Ba Đình, Thôn Na Đâu, xã Hữu Lũng, tỉnh Lạng Sơn",
-      "generation": "7"
+      "burialPlace": "",
+      "notes": "",
+      "id": "csv_1793419822866_94"
     },
     {
       "name": "Nguyễn Đình Đức",
