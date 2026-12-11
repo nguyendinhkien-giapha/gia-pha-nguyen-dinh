@@ -1801,7 +1801,7 @@ video[ autoplay ] { display:none!important; }
  #altarDeceasedList .altar-incense-overlay{
   left:47.5%!important;top:81%!important;bottom:auto!important;
   transform:translate(-50%,-50%)!important;
-  max-width:88%!important;min-height:40px!important;
+  max-width:76%!important;min-height:40px!important;
   padding:7px 12px!important;font-size:clamp(11px,3.2vw,14px)!important;
   line-height:1.2!important;letter-spacing:0!important;white-space:nowrap!important;
   box-sizing:border-box!important
@@ -2183,6 +2183,53 @@ video[ autoplay ] { display:none!important; }
   }
 }
 </style>
+
+<style id="v162-main-altar-lotus-candle-overlay">
+/* Khi nhấn Dâng hương ở ảnh phòng thờ chính: thay biểu tượng cũ bằng hai hoa sen và ba nến. */
+#altarDeceasedList .altar-incense-overlay.v162-artwork-active{
+  left:49%!important;
+  top:78%!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(50%,560px)!important;
+  max-width:calc(100% - 18px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  line-height:0!important;
+  overflow:visible!important;
+}
+#altarDeceasedList .altar-incense-overlay.v162-artwork-active .v162-incense-overlay-art{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+@media(max-width:650px){
+  #altarDeceasedList .altar-incense-overlay.v162-artwork-active{
+    top:79%!important;
+    width:88%!important;
+    max-width:calc(100% - 14px)!important;
+  }
+}
+</style>
+
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
@@ -4748,7 +4795,17 @@ window.addEventListener('pagehide',function(){
    const name=el.querySelector('.memorial-person-info strong')?.textContent?.trim()||'tổ tiên';
    if(b){b.textContent=on?'🪷 🕯️ 🕯️ 🕯️ 🪷':'Dâng hương ông '+name;b.setAttribute('aria-pressed',on?'true':'false');}
   }
-  if(el.matches('.altar-photo-wrap'))el.querySelectorAll('.altar-incense-overlay').forEach(b=>{b.textContent=on?'🪷 🕯️ 🕯️ 🕯️ 🪷':'🪷 Dâng hương tổ tiên 🪷';b.setAttribute('aria-pressed',on?'true':'false');});
+  if(el.matches('.altar-photo-wrap'))el.querySelectorAll('.altar-incense-overlay').forEach(b=>{
+   if(!b.dataset.v162Label)b.dataset.v162Label='🪷 Dâng hương tổ tiên 🪷';
+   if(on){
+    b.innerHTML='<img class="v162-incense-overlay-art" src="./dang-huong-hoa-cuc-nen.webp" alt="Hai bông sen và ba ngọn nến vàng">';
+    b.classList.add('v162-artwork-active');
+   }else{
+    b.textContent=b.dataset.v162Label;
+    b.classList.remove('v162-artwork-active');
+   }
+   b.setAttribute('aria-pressed',on?'true':'false');
+  });
   if(el.matches('.altar-card-v84')){
    const c=el.querySelector('.altar-owner-caption-v90');
    const slot=el.getAttribute('data-altar-slot');
