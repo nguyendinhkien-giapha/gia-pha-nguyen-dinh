@@ -4229,11 +4229,16 @@ window.addEventListener('pagehide',function(){
     transform:none!important;display:flex!important;width:100%!important;max-width:100%!important;
     min-height:42px!important;margin:8px auto 2px!important;box-sizing:border-box!important
   }
+  /* Đồng bộ kích thước hoa/nến bàn thờ tổ tiên với ảnh hoa/nến trên bàn thờ con cháu (V142). */
   #altarDeceasedList .memorial-person-row .altar-incense-overlay.v162-artwork-active{
-    width:100%!important;max-width:100%!important;background:transparent!important;border:0!important
+    width:100%!important;max-width:100%!important;min-height:0!important;
+    padding:0!important;margin:8px auto 2px!important;
+    background:transparent!important;border:0!important;box-shadow:none!important
   }
   #altarDeceasedList .altar-incense-overlay.v162-artwork-active .v162-incense-overlay-art{
-    width:min(88%,560px)!important;margin:0 auto!important
+    display:block!important;width:min(100%,420px)!important;max-width:420px!important;
+    height:auto!important;max-height:145px!important;object-fit:contain!important;
+    margin:0 auto!important;padding:0!important
   }
   #altarDeceasedList .altar-music-status,#altarPanel #altarMusicStatus{display:none!important}
 }
