@@ -2899,7 +2899,9 @@ document.getElementById('printBranchBtn').onclick=()=>{
  const cards=data.map((m,i)=>'<article><b>'+String(i+1)+'. '+cell(m.name)+'</b><div>'+cell(m.relation||'Thành viên')+' · Đời '+cell(m.generation||'')+'</div><div>Ngày sinh: '+cell(m.birthSolar||m.birthLunar||'—')+' · Ngày mất: '+cell(m.deathSolar||m.deathLunar||'—')+'</div></article>').join('');
  const w=window.open('','_blank');
  if(!w)return alert('Trình duyệt đang chặn cửa sổ in.');
- w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình '+cell(branch)+'</h1><p>'+data.length+' thành viên</p>'+cards+'</body></html>');
+ w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình '+cell(branch)+'</h1><p>'+data.length+' thành viên</p>'+cards+'
+
+</body></html>');
  w.document.close();
 };
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -3251,7 +3253,9 @@ document.getElementById('exportBookBtn').addEventListener('click',()=>{
   <section class="page"><h1>DANH SÁCH CÁC CHI HỌ</h1><table><thead><tr><th>STT</th><th>Tên chi họ</th><th>Số thành viên</th></tr></thead><tbody>${branchRows}</tbody></table></section>
   <section class="section"><h1>DANH SÁCH THÀNH VIÊN</h1><p class="note">Sắp xếp theo thứ tự thành viên trong phần mềm</p><table><thead><tr><th>STT</th><th>Họ và tên</th><th>Quan hệ</th><th>Chi họ</th><th>Ngày sinh DL</th><th>Ngày sinh AL</th><th>Can chi sinh</th><th>Ngày mất DL</th><th>Ngày mất AL</th><th>Can chi mất</th><th>Tuổi</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></section>
   ${cemeteryRows?`<section class="section"><h1>SỔ QUẢN LÝ MỘ PHẦN</h1><table><thead><tr><th>STT</th><th>Họ tên</th><th>Năm mất</th><th>Vị trí mộ</th><th>Ghi chú</th></tr></thead><tbody>${cemeteryRows}</tbody></table></section>`:''}
-  <p class="footer">Bản lưu truyền nội bộ dòng họ Nguyễn Đình</p><script>window.onload=()=>setTimeout(()=>window.print(),500);<\/script></body>
+  <p class="footer">Bản lưu truyền nội bộ dòng họ Nguyễn Đình</p><script>window.onload=()=>setTimeout(()=>window.print(),500);<\/script>
+
+</body>
 
 </html>`);
   w.document.close();
@@ -4110,6 +4114,41 @@ window.addEventListener('pagehide',function(){
 }
 </style>
 
+
+
+<!-- V154: force-publish corrected altar slot 2 and remove stale device-local photo/name overrides. -->
+<script id="v154-fix-thai-son-thach-binh">
+(function(){
+  const corrected={7:'Dâng hương Nguyễn Ngọc Thạch',8:'Dâng hương Nguyễn Thị Bình'};
+  const key='nguyenDinhAltarOwnerNames_v90';
+  function fixNames(){
+    let names={};try{names=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
+    Object.assign(names,corrected);
+    try{localStorage.setItem(key,JSON.stringify(names));}catch(e){}
+    Object.entries(corrected).forEach(([slot,value])=>{
+      const input=document.getElementById('altarOwnerName'+slot);
+      const caption=document.getElementById('altarOwnerCaption'+slot);
+      if(input)input.value=value;
+      if(caption){caption.textContent=value;caption.hidden=false;}
+    });
+  }
+  function clearSlot2(){
+    const image=document.getElementById('altarPhoto2');
+    if(image){image.removeAttribute('src');image.hidden=true;}
+    if(window.__PUBLISHED_ALTAR_PHOTOS)delete window.__PUBLISHED_ALTAR_PHOTOS['2'];
+    window.__PUBLISHED_DELETED_ALTAR_SLOTS=Array.from(new Set([...(window.__PUBLISHED_DELETED_ALTAR_SLOTS||[]).map(String),'2']));
+    try{
+      const req=indexedDB.open('NguyenDinhAltarPhotosV84',1);
+      req.onsuccess=()=>{const db=req.result;if(db.objectStoreNames.contains('photos')){const tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete('2');tx.oncomplete=()=>db.close();tx.onerror=()=>db.close();}else db.close();};
+    }catch(e){}
+    try{const deleted=JSON.parse(localStorage.getItem('nguyenDinhDeletedAltarSlotsV1')||'[]');if(!deleted.map(String).includes('2'))deleted.push('2');localStorage.setItem('nguyenDinhDeletedAltarSlotsV1',JSON.stringify(deleted));}catch(e){}
+    try{const restored=JSON.parse(localStorage.getItem('nguyenDinhRestoredAltarSlotsV151')||'[]').map(String).filter(x=>x!=='2');localStorage.setItem('nguyenDinhRestoredAltarSlotsV151',JSON.stringify(restored));}catch(e){}
+  }
+  function apply(){fixNames();clearSlot2();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
+  let n=0;const timer=setInterval(()=>{apply();if(++n>=8)clearInterval(timer);},700);
+})();
+</script>
 </body>
 
 </html>
