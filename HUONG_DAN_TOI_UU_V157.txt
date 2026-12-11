@@ -1,0 +1,8 @@
+GIA PHA NGUYEN DINH - BAN TOI UU V157
+
+1. Giai nen toan bo ZIP.
+2. Upload/ghi de TOAN BO noi dung trong thu muc len GitHub Pages, giu nguyen cau truc thu muc.
+3. Khong chi upload index.html: ban nay tach anh lon ra assets/images va toi uu gia-pha.json, data/gia-pha.js.
+4. Lan dau mo van vao menu Ban tho to tien. Sau khi chon menu khac, neu trang tai lai trong cung tab thi se nho menu vua chon.
+5. Du lieu 134 thanh vien duoc giu nguyen. Khong xoa cache, IndexedDB hay localStorage cua nguoi dung.
+6. Neu GitHub Pages dang cache ban cu, nhan Ctrl+F5 tren PC; tren dien thoai dong tab va mo lai trang.
