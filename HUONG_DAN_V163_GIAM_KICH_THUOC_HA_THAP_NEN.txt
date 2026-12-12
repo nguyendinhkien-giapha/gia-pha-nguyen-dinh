@@ -1,7 +1,0 @@
-V163 - DIEU CHINH BO NEN HOA SEN VA 3 NGON NEN
-- Thu nho hinh trang tri tren anh ban tho chinh de khong che cac do tho.
-- Ha hinh xuong thap hon tren anh.
-- PC: rong toi da 50% khung anh (toi da 560px), tam hinh o vi tri 78%.
-- Dien thoai: rong 76% khung anh, vi tri 79%, tu co gian theo man hinh.
-- Giu nguyen anh goc, nen trong suot, khoi huong, nhac va du lieu.
-Cap nhat GitHub: giai nen va upload/ghi de toan bo noi dung, giu nguyen cau truc thu muc.
