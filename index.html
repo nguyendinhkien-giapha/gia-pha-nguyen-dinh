@@ -2275,6 +2275,25 @@ video[ autoplay ] { display:none!important; }
 }
 </style>
 
+
+<style id="v172-nav-flush-with-hero">
+/* V172: banner is 3:1 on mobile; place fixed navigation exactly at its lower edge. */
+@media screen and (max-width: 768px) {
+  body::before {
+    height: calc(100vw / 3 + 70px) !important;
+  }
+  body > header.hero {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 3 / 1 !important;
+    background-size: 100% 100% !important;
+  }
+  body > #nav {
+    top: calc(100vw / 3) !important;
+  }
+}
+</style>
+
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
