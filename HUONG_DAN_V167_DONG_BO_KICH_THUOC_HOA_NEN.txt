@@ -1,0 +1,7 @@
+V167 - ĐỒNG BỘ KÍCH THƯỚC HOA VÀ NẾN TRÊN ĐIỆN THOẠI
+
+- Chỉ chỉnh CSS hiển thị trên điện thoại của cụm hoa/nến tại bàn thờ tổ tiên.
+- Đồng bộ giới hạn kích thước với cụm hoa/nến tại bàn thờ con cháu: rộng tối đa 420px, cao tối đa 145px, giữ nguyên tỷ lệ ảnh.
+- Không thay đổi ảnh, dữ liệu gia phả, nhạc, nội dung hay bố cục máy tính.
+
+Cập nhật: giải nén và tải toàn bộ nội dung thư mục V167 lên GitHub, ghi đè bản cũ.

@@ -1,0 +1,11 @@
+CAP NHAT ANH BAN THO O 8 - NGUYEN THI BINH
+
+- Anh moi da duoc chen vao dung o 8, ten hien thi: Dang huong Nguyen Thi Binh.
+- Da cap nhat ca gia-pha.json, data/gia-pha.js va du lieu du phong trong index.html.
+- Da bo danh dau xoa anh cho o 8; cac o 1, 2, 4 van giu nguyen trang thai cu.
+- Khong thay doi 134 thanh vien hay cac du lieu khac.
+
+Cach cap nhat:
+1. Giai nen ZIP.
+2. Upload/ghi de TOAN BO noi dung len GitHub Pages, giu nguyen thu muc.
+3. Tren dien thoai/PC dong tab cu va mo lai; neu van hien anh cu, lam moi trang.

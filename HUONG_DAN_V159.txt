@@ -1,0 +1,9 @@
+GIA PHA NGUYEN DINH - V159 FIX ANH
+
+Ban V159 duoc tao truc tiep tu V156 goc.
+- Giu nguyen toan bo du lieu va anh nhung trong index.html, gia-pha.json, data/gia-pha.js.
+- Khong doi data:image thanh duong dan assets, tranh loi mat anh khi trien khai.
+- Chi them CSS de banner nha tho to tren dien thoai hien thi tron theo ty le goc 3:1.
+- Khong xoa localStorage, IndexedDB hay du lieu thanh vien.
+
+Cap nhat: giai nen va upload TOAN BO noi dung len GitHub, giu nguyen cau truc thu muc.

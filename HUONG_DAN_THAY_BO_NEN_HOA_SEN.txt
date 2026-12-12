@@ -1,0 +1,9 @@
+DA CAP NHAT BO NEN HOA SEN VA CUC VANG MOI
+
+- Thay hinh cu dang-huong-hoa-cuc-nen.webp bang hinh moi ban gui.
+- Cap nhat ca tep o thu muc goc va assets/images de tranh trinh duyet lay nham ban cu.
+- Giu nguyen anh nen trong suot, khong cat/chinh sua anh.
+- Giu nguyen cac du lieu va chuc nang khac cua ban V160.
+
+De xem: mo index.html trong thu muc sau khi giai nen.
+De cap nhat GitHub: upload/ghi de toan bo noi dung, giu nguyen cau truc thu muc.

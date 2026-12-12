@@ -1,0 +1,23 @@
+GIA PHA NGUYEN DINH V116 - HUONG DAN CAP NHAT GITHUB
+
+1. Giai nen goi ZIP va tai TOAN BO noi dung vao thu muc goc repository GitHub (noi co index.html).
+2. Khi thay doi thanh vien, gia dinh tuong niem hoac anh ban tho 6 o: mo website bang may quan tri, cap nhat anh va bam Luu tai tung o.
+3. Vao muc Quan ly du lieu, bam nut “Xuat du lieu GitHub”. Tep gia-pha.json duoc tai xuong va DA BAO GOM ca anh cua 6 o ban tho, danh sach gia dinh tuong niem va du lieu gia pha.
+4. Tren GitHub, mo thu muc data/, thay the tep data/gia-pha.json bang tep vua tai xuong, sau do Commit changes.
+5. Cho GitHub Pages deploy xong. Tat ca dien thoai/may tinh mo cung link se nhan anh va du lieu da cong bo khi tai lai trang hoac mo lai website. Neu van thay ban cu, dong tab va mo lai; co the can doi vai phut de Pages cap nhat.
+
+LUU Y QUAN TRONG
+- GitHub Pages la website tinh: thay doi trong trinh duyet khong tu dong ghi nguoc len GitHub.
+- De moi thiet bi cung thay thay doi, bat buoc xuat lai gia-pha.json, thay tep trong data/ tren GitHub va Commit changes.
+- Anh ban tho 6 o truoc day chi nam trong IndexedDB rieng tung may; ban V116 da bo sung dong goi cac anh nay vao gia-pha.json khi bam “Xuat du lieu GitHub”, va tu nap lai anh da cong bo tren cac thiet bi khac.
+- Khong xoa cac tep sao luu cu truoc khi kiem tra ban moi.
+- GitHub Pages khong dong bo tuc thoi theo thoi gian thuc; cac thiet bi cap nhat sau khi ban moi da duoc commit/deploy va nguoi xem tai lai trang.
+
+
+HUONG DAN DONG BO ANH BAN THO LEN GITHUB (BAN SUA LAN 2)
+1. Giai nen va tai cac tep len repository, de index.html va gia-pha.json nam cung cap o thu muc goc.
+2. Mo website bang may/duyet trinh quan tri dang co du 6 anh ban tho.
+3. Bam nut 'Xuat du lieu GitHub'. File gia-pha.json tai ve se kem cac anh ban tho da luu trong 6 o.
+4. Tai file gia-pha.json vua xuat len repository, ghi de file gia-pha.json o thu muc goc, sau do Commit changes.
+5. Dien thoai khac mo lai website (neu van thay cu, dong tab va mo lai hoac tai lai trang).
+Luu y: GitHub Pages la noi phat hanh ban du lieu; thao tac tai file JSON va Commit la buoc cong bo. Khong co dong bo tu dong neu chua Commit file JSON.
