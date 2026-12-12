@@ -4952,6 +4952,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 
+
+<style id="pc-display-80-v221">
+/* PC: cố định tỷ lệ hiển thị 80%, không ảnh hưởng điện thoại */
+@media screen and (min-width: 900px) { html { zoom: 0.8 !important; } }
+@media screen and (max-width: 899px) { html { zoom: 1 !important; } }
+</style>
 </body>
 
 </html>
