@@ -3223,7 +3223,16 @@ document.getElementById('treePrint')?.addEventListener('click',printFamilyTree);
 
 
 function showView(v){if(v!=='altar'){const a=window.__altarRitualAudio;if(a&&!a.paused){a.pause();a.currentTime=0;}const s=document.getElementById('altarMusicStatus');if(s)s.textContent='Nhạc đã dừng khi rời bàn thờ';}const panels={calendar:['upcomingPanel','familyReminderPanel'],map:['mapPanel'],music:['musicPanel'],altar:['altarPanel'],memorial:['memorialPanel'],anomalies:['anomaliesPanel'],cemetery:['cemeteryPanel'],portal:['portalPanel'],guide:['guidePanel'],tree:['treePanel']};document.querySelector('.layout').hidden=v!=='members';document.querySelector('.toolbar').hidden=v!=='members';document.getElementById('statsCards').hidden=v!=='stats';Object.values(panels).flat().forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true});(panels[v]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=false});if(v==='memorial')renderOnlineMemorials();if(v==='tree')renderFamilyTree();if(v==='calendar')renderUpcoming();if(v==='map')renderMap();if(v==='music')renderMusic();if(v==='anomalies')runAudit();if(v==='cemetery')renderCemeteries();if(v==='portal')renderTasks();if(v==='backup'){document.getElementById('jsonBtn').click();return}const target=(panels[v]&&document.getElementById(panels[v][0]))||(v==='stats'?document.getElementById('statsCards'):document.querySelector('.layout'));if(window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches){target.scrollIntoView({behavior:'smooth',block:'start'})}}
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');showView(b.dataset.view)});
+window.__userSelectedView = false;
+document.querySelectorAll('#nav button[data-view]').forEach(b=>{
+  b.type='button';
+  b.addEventListener('click',()=>{
+    window.__userSelectedView = true;
+    const view=b.dataset.view;
+    document.querySelectorAll('#nav button[data-view]').forEach(x=>x.classList.toggle('active',x===b));
+    showView(view);
+  },{passive:true});
+});
 document.getElementById("upcomingRange").addEventListener("change",renderUpcoming);
 document.getElementById("upcomingBranch").addEventListener("change",renderUpcoming);
 document.getElementById("upcomingStatus").addEventListener("change",renderUpcoming);
@@ -3315,6 +3324,33 @@ document.getElementById('exportBookBtn').addEventListener('click',()=>{
 @media(max-width:600px){.ancestor-deceased-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.memorial-tablet-frame{min-height:285px;padding:24px 10px 16px}.memorial-tablet-name{font-size:16px}.memorial-tablet-rank{font-size:12px}.memorial-tablet-dates{font-size:9px}}
 @media(max-width:370px){.ancestor-deceased-grid{grid-template-columns:1fr}.memorial-tablet-frame{width:min(100%,230px)}}
 
+</style>
+
+<style id="v169-no-flash-sticky-ancestor-header">
+/* V169: dùng sticky thuần CSS ngay từ lần vẽ đầu tiên; bỏ JS đo chiều cao/toggle fixed gây nháy trang. */
+@media screen and (max-width: 768px) {
+  body > header.hero {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10030 !important;
+    flex: none !important;
+    margin-top: 0 !important;
+  }
+  body > #nav {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 220px !important;
+    z-index: 10029 !important;
+    margin-top: 0 !important;
+    isolation: isolate !important;
+    background: linear-gradient(#941e0e,#650e05) !important;
+  }
+}
+@media screen and (max-width: 650px) {
+  body > header.hero { height: 160px !important; }
+  body > #nav { top: 160px !important; }
+}
 </style>
 </head><body>
   <section class="cover"><div class="small">DÒNG HỌ</div><h1>NGUYỄN ĐÌNH</h1><h2>GIA PHẢ</h2><div>❦ LƯU GIỮ CỘI NGUỒN – KẾT NỐI CON CHÁU ❦</div><div class="motto">“Uống nước nhớ nguồn – Tôn kính tổ tiên”</div><div class="year">NĂM 2026</div></section>
@@ -3548,8 +3584,13 @@ document.getElementById('feClearFilters')?.addEventListener('click',()=>{documen
   }
 })();
 
-// Mở phần mềm mặc định tại Bàn thờ tổ tiên, không làm thay đổi dữ liệu đã lưu.
-showView("altar");
+// Chỉ mở mặc định ở Bàn thờ tổ tiên nếu người dùng chưa chủ động chọn mục khác.
+ // Tránh lệnh khởi tạo muộn ghi đè thao tác Thành viên trên điện thoại.
+if (!window.__userSelectedView) {
+  const altarButton=document.querySelector('#nav button[data-view="altar"]');
+  document.querySelectorAll('#nav button[data-view]').forEach(x=>x.classList.toggle('active',x===altarButton));
+  showView("altar");
+}
 
 window.addEventListener('DOMContentLoaded',()=>{try{renderFamilyTree()}catch(e){console.error(e)}});
 
@@ -3759,26 +3800,7 @@ musicReload().catch(console.error);
 </style>
 
 
-<script id="v28-mobile-fixed-nav">
-(function(){
- const nav=document.getElementById('nav'); if(!nav)return;
- const mobile=()=>window.matchMedia('(max-width: 768px)').matches;
- const spacer=document.createElement('div'); spacer.className='v28-nav-spacer'; spacer.setAttribute('aria-hidden','true');
- nav.parentNode.insertBefore(spacer,nav);
- let threshold=0;
- function measure(){
-   nav.classList.remove('v28-nav-fixed'); spacer.style.height='0px';
-   if(!mobile())return;
-   const h=nav.offsetHeight; threshold=nav.getBoundingClientRect().top+window.scrollY; spacer.dataset.height=String(h); update();
- }
- function update(){ if(!mobile()){nav.classList.remove('v28-nav-fixed');spacer.style.height='0px';return;} const fixed=window.scrollY>=threshold; nav.classList.toggle('v28-nav-fixed',fixed); spacer.style.height=fixed?(spacer.dataset.height||nav.offsetHeight)+'px':'0px'; }
- window.addEventListener('scroll',update,{passive:true});
- window.addEventListener('resize',measure);
- window.addEventListener('orientationchange',()=>setTimeout(measure,250));
- window.addEventListener('load',()=>setTimeout(measure,150));
- setTimeout(measure,0);
-})();
-</script>
+
 <script id="ancestor-altar-script">
 (()=>{
  const KEY='nguyen_dinh_ancestor_altar_v1';
@@ -5033,5 +5055,7 @@ window.addEventListener('pagehide',function(){
 </style>
 
 <!-- V150: removed obsolete Hợp-only countdown; the all-family countdown handles slot 3. -->
+
+
 
 
