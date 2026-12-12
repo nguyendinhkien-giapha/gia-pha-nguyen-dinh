@@ -4408,8 +4408,8 @@ window.addEventListener('pagehide',function(){
   <div class="wf-kicker">DÒNG HỌ</div>
   <div class="wf-name">Nguyễn Đình</div>
   <div class="wf-rule"></div>
-  <div class="wf-wish">Nhớ ơn nguồn cội – Gìn giữ gia phong</div>
-  <div class="wf-blessing">Kính chúc con cháu nội ngoại, dâu rể<br><span class="wf-blessing-detail">Gia đình an khang – Cuộc sống bình an – Tình thân bền chặt</span></div>
+  <div class="wf-couplet"><span>Ơn tiên tổ sáng soi đường hậu thế</span><span>Nghĩa cháu con tiếp nối nghiệp tiền nhân</span></div>
+  <div class="wf-blessing">Kính chúc con cháu nội ngoại, dâu rể<br><span class="wf-blessing-detail">Tổ tiên phù hộ – Con cháu đồng lòng – Gia phong rạng rỡ</span></div>
  </div>
  <button class="wf-enter" type="button">VÀO GIA PHẢ</button>`;
 
@@ -4553,6 +4553,127 @@ window.addEventListener('pagehide',function(){
    }
  }
  `;
+
+ /* V207: thư pháp truyền thống + câu đối đã chọn */
+ style.textContent += `
+ #welcomeFireworks .wf-kicker,
+ #welcomeFireworks .wf-name,
+ #welcomeFireworks .wf-couplet{
+   font-family:"STXingkai","KaiTi","DFKai-SB","Segoe Script","Brush Script MT",cursive,serif!important;
+ }
+ #welcomeFireworks .wf-name{
+   font-weight:600!important;
+   letter-spacing:.025em!important;
+ }
+ #welcomeFireworks .wf-couplet{
+   display:flex!important;
+   flex-direction:column!important;
+   align-items:center!important;
+   gap:5px!important;
+   margin:0 auto 13px!important;
+   width:min(88vw,1000px)!important;
+   color:#f7dfad!important;
+   font-family:"STXingkai","KaiTi","DFKai-SB","Segoe Script","Brush Script MT",cursive,serif!important;
+   font-size:clamp(19px,2.05vw,30px)!important;
+   font-weight:600!important;
+   line-height:1.5!important;
+   letter-spacing:.025em!important;
+   text-shadow:0 2px 5px #2b0c06,0 0 12px #d9a54d55!important;
+ }
+ #welcomeFireworks .wf-wish{
+   font-size:clamp(16px,1.55vw,23px)!important;
+   margin-top:0!important;
+   margin-bottom:3px!important;
+ }
+ #welcomeFireworks .wf-blessing{margin-top:10px!important}
+ @media(max-width:767px){
+   #welcomeFireworks .wf-copy{top:45%!important}
+   #welcomeFireworks .wf-couplet{
+     width:calc(100vw - 28px)!important;
+     gap:3px!important;
+     margin-bottom:9px!important;
+     font-size:clamp(15px,4vw,19px)!important;
+     line-height:1.55!important;
+     letter-spacing:0!important;
+   }
+   #welcomeFireworks .wf-wish{
+     font-size:clamp(13px,3.5vw,16px)!important;
+     line-height:1.45!important;
+   }
+   #welcomeFireworks .wf-blessing{
+     font-size:clamp(11px,3vw,13px)!important;
+     line-height:1.5!important;
+     margin-top:7px!important;
+   }
+ }
+ `;
+
+
+ /* V208: giảm cỡ chữ thư pháp, bỏ dòng khẩu hiệu bị lặp */
+ style.textContent += `
+ #welcomeFireworks .wf-copy{
+   top:47%!important;
+   width:min(76vw,1050px)!important;
+ }
+ #welcomeFireworks .wf-kicker{
+   font-size:clamp(15px,1.55vw,22px)!important;
+   letter-spacing:.34em!important;
+   margin-bottom:7px!important;
+ }
+ #welcomeFireworks .wf-name{
+   font-size:clamp(52px,6.2vw,104px)!important;
+   line-height:1.08!important;
+   letter-spacing:.015em!important;
+ }
+ #welcomeFireworks .wf-couplet{
+   font-size:clamp(18px,1.55vw,24px)!important;
+   line-height:1.45!important;
+   gap:3px!important;
+   margin-bottom:8px!important;
+   width:min(82vw,900px)!important;
+ }
+ #welcomeFireworks .wf-blessing{
+   font-size:clamp(14px,1.05vw,17px)!important;
+   line-height:1.55!important;
+   margin-top:7px!important;
+ }
+ #welcomeFireworks .wf-blessing-detail{
+   font-size:clamp(13px,.98vw,16px)!important;
+   margin-top:3px!important;
+ }
+ @media(max-width:767px){
+   #welcomeFireworks .wf-copy{
+     top:45%!important;
+     width:calc(100vw - 28px)!important;
+   }
+   #welcomeFireworks .wf-kicker{
+     font-size:clamp(13px,3.5vw,16px)!important;
+     letter-spacing:.22em!important;
+     margin-bottom:5px!important;
+   }
+   #welcomeFireworks .wf-name{
+     font-size:clamp(36px,8.8vw,54px)!important;
+     line-height:1.1!important;
+   }
+   #welcomeFireworks .wf-couplet{
+     width:calc(100vw - 34px)!important;
+     font-size:clamp(14px,3.55vw,17px)!important;
+     line-height:1.45!important;
+     gap:2px!important;
+     margin-bottom:6px!important;
+   }
+   #welcomeFireworks .wf-blessing{
+     font-size:clamp(11px,2.9vw,13px)!important;
+     line-height:1.45!important;
+     margin-top:5px!important;
+   }
+   #welcomeFireworks .wf-blessing-detail{
+     font-size:inherit!important;
+     margin-top:2px!important;
+   }
+ }
+ `;
+
 document.head.appendChild(style);document.body.appendChild(layer);
  try{layer.showModal()}catch(e){layer.setAttribute('open','')}
  const canvas=layer.querySelector('.wf-fx'),ctx=canvas.getContext('2d');
