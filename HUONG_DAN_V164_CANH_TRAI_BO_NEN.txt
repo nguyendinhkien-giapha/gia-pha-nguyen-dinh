@@ -1,5 +1,0 @@
-V164 - CANH TRAI BO NEN HOA SEN VA BA NGON NEN
-- Dich bo nen sang trai rat nhe (1% chieu rong khung anh) de can voi bat huong.
-- Giu nguyen kich thuoc, do cao, hieu ung khoi, nhac va cac noi dung khac.
-- Ap dung ca PC va dien thoai.
-Cap nhat GitHub: giai nen va upload/ghi de toan bo noi dung, giu nguyen cau truc thu muc.
