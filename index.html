@@ -4937,7 +4937,17 @@ document.head.appendChild(style);document.body.appendChild(layer);
   raf=requestAnimationFrame(frame)
  }
  resize();window.addEventListener('resize',resize,{passive:true});raf=requestAnimationFrame(frame);
- let closed=false;function close(){if(closed)return;closed=true;alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);layer.remove();style.remove()}
+ let closed=false;function close(){
+  if(closed)return;
+  closed=true;alive=false;cancelAnimationFrame(raf);
+  window.removeEventListener('resize',resize);
+  layer.remove();style.remove();
+  /* Sau khi đóng màn hình chào mừng, khôi phục tỷ lệ trang PC 80%.
+     Điện thoại luôn giữ 100%; không thay đổi mức zoom của trình duyệt Chrome. */
+  const isDesktop=window.matchMedia('(min-width: 900px)').matches;
+  document.documentElement.style.setProperty('zoom',isDesktop?'0.8':'1','important');
+  document.body.style.setProperty('zoom','1','important');
+}
  layer.querySelector('.wf-enter').addEventListener('click',close);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
