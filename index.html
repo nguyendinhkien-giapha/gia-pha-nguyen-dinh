@@ -2294,6 +2294,26 @@ video[ autoplay ] { display:none!important; }
 }
 </style>
 
+
+<style id="welcome-fireworks-v176-style">
+/* V176: full-bleed PC welcome screen + portrait mobile artwork */
+#welcomeFireworks{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#180609;opacity:1;transition:opacity .8s ease;isolation:isolate}
+#welcomeFireworks.wf-hide{opacity:0;pointer-events:none}
+#welcomeFireworks .wf-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:0;animation:wfReveal 1.15s ease-out both}
+#welcomeFireworks .wf-desktop{display:block;object-fit:cover}
+#welcomeFireworks .wf-mobile{display:none}
+#welcomeFireworks canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#welcomeFireworks .wf-enter{position:absolute;z-index:2;left:50%;bottom:5.5%;transform:translateX(-50%);width:min(32vw,470px);height:12%;border:0;border-radius:999px;background:transparent;color:transparent;font-size:0;cursor:pointer}
+#welcomeFireworks .wf-enter:focus-visible{outline:3px solid #ffe39b;outline-offset:5px}
+@keyframes wfReveal{from{opacity:.25;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@media(max-width:767px){
+ #welcomeFireworks .wf-desktop{display:none}
+ #welcomeFireworks .wf-mobile{display:block;object-fit:contain}
+ #welcomeFireworks .wf-enter{width:auto;height:auto;bottom:max(22px,env(safe-area-inset-bottom));padding:12px 30px;border:1px solid #f6d58b;border-radius:999px;background:linear-gradient(135deg,#9b5b17,#f5d47b 55%,#b47b2d);color:#351208;font-size:14px;font-weight:800;letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 24px #0009}
+}
+@media(prefers-reduced-motion:reduce){#welcomeFireworks{transition:none}#welcomeFireworks .wf-poster{animation:none}#welcomeFireworks canvas{display:none}}
+</style>
+
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
@@ -3035,7 +3055,8 @@ document.getElementById('printBranchBtn').onclick=()=>{
  const cards=data.map((m,i)=>'<article><b>'+String(i+1)+'. '+cell(m.name)+'</b><div>'+cell(m.relation||'Thành viên')+' · Đời '+cell(m.generation||'')+'</div><div>Ngày sinh: '+cell(m.birthSolar||m.birthLunar||'—')+' · Ngày mất: '+cell(m.deathSolar||m.deathLunar||'—')+'</div></article>').join('');
  const w=window.open('','_blank');
  if(!w)return alert('Trình duyệt đang chặn cửa sổ in.');
- w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình '+cell(branch)+'</h1><p>'+data.length+' thành viên</p>'+cards+'</body></html>');
+ w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style>
+ </head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình ${cell(branch)}</h1><p>${data.length} thành viên</p>${cards}</body></html>`);
  w.document.close();
 };
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -3416,6 +3437,7 @@ document.getElementById('exportBookBtn').addEventListener('click',()=>{
   body > #nav { top: 160px !important; }
 }
 </style>
+
 </head><body>
   <section class="cover"><div class="small">DÒNG HỌ</div><h1>NGUYỄN ĐÌNH</h1><h2>GIA PHẢ</h2><div>❦ LƯU GIỮ CỘI NGUỒN – KẾT NỐI CON CHÁU ❦</div><div class="motto">“Uống nước nhớ nguồn – Tôn kính tổ tiên”</div><div class="year">NĂM 2026</div></section>
   <section class="page"><h1>MỤC LỤC</h1><ol class="toc"><li>Lời nói đầu</li><li>Danh sách các chi họ</li><li>Danh sách thành viên</li><li>Sổ quản lý mộ phần</li></ol><p class="note">Sổ gia phả dòng họ Nguyễn Đình · Xuất ngày ${new Date().toLocaleDateString('vi-VN')}</p></section>
@@ -3431,6 +3453,24 @@ document.getElementById('exportBookBtn').addEventListener('click',()=>{
   w.document.close();
 });
 
+// V192 DATA BOOT FIX: ưu tiên phục hồi danh sách thành viên đóng gói nếu cache trống/hỏng.
+try {
+ const bundledMembers = Array.isArray(EMBEDDED_BACKUP?.members) ? EMBEDDED_BACKUP.members : [];
+ const currentMembers = Array.isArray(members) ? members : [];
+ const hasUsableNames = currentMembers.some(m => m && typeof m === 'object' && String(m.name || '').trim());
+ if (bundledMembers.length && (!currentMembers.length || !hasUsableNames)) {
+   members = bundledMembers.map(m => normalizeMember(m));
+   try { localStorage.setItem(KEY, JSON.stringify(members)); }
+   catch (storageError) { console.warn('Dữ liệu được nạp trong phiên hiện tại; bộ nhớ trình duyệt không cho phép lưu.', storageError); }
+ }
+ // Bắt đầu ở trạng thái xem toàn bộ gia phả, không để bộ lọc cũ làm ẩn danh sách.
+ ['search','branch','status','generationFilter','ageFilter','birthMonth'].forEach(id => {
+   const el = document.getElementById(id);
+   if (el) el.value = '';
+ });
+} catch (bootRecoveryError) {
+ console.error('Không thể phục hồi danh sách gia phả khi khởi động:', bootRecoveryError);
+}
 // V71 DATA SAFETY: nếu danh sách đang rỗng khi khởi tạo, nạp lại bản sao lưu 134 thành viên được đóng gói.
 if((!Array.isArray(members)||members.length===0) && Array.isArray(EMBEDDED_BACKUP?.members) && EMBEDDED_BACKUP.members.length){
  members=EMBEDDED_BACKUP.members.map(m=>normalizeMember(m));
@@ -4345,6 +4385,100 @@ window.addEventListener('pagehide',function(){
   window.addEventListener('resize',relocate);
 })();
 </script>
+
+
+
+
+
+
+
+
+
+
+<script id="welcome-fireworks-v190">
+(()=>{function start(){
+ if(document.getElementById('welcomeFireworks'))return;
+ const layer=document.createElement('dialog');layer.id='welcomeFireworks';
+ layer.setAttribute('aria-label','Chào mừng Dòng họ Nguyễn Đình');
+ layer.innerHTML=`
+ <img class="wf-bg wf-desktop" src="assets/images/welcome-tu-quy-photoreal-v184.webp" alt="Tùng, Cúc, Trúc, Mai vàng">
+ <img class="wf-bg wf-mobile" src="assets/images/welcome-tung-cuc-truc-mai.webp" alt="Tùng, Cúc, Trúc, Mai vàng">
+ <canvas class="wf-fx" aria-hidden="true"></canvas>
+ <div class="wf-copy">
+  <div class="wf-kicker">DÒNG HỌ</div>
+  <div class="wf-name">Nguyễn Đình</div>
+  <div class="wf-rule"></div>
+  <div class="wf-wish">Nhớ ơn nguồn cội – Gìn giữ gia phong</div>
+  <div class="wf-blessing">Kính chúc con cháu nội ngoại, dâu rể<br><span class="wf-blessing-detail">Gia đình an khang – Cuộc sống bình an – Tình thân bền chặt</span></div>
+ </div>
+ <button class="wf-enter" type="button">VÀO GIA PHẢ</button>`;
+ const style=document.createElement('style');style.id='welcome-fireworks-v190-style';style.textContent=`
+ #welcomeFireworks{position:fixed!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;z-index:2147483647!important;background:#42170f!important;color:#f5dfad!important;display:block;box-sizing:border-box!important;zoom:1.25!important;transform:none!important;transform-origin:top left!important}
+ #welcomeFireworks::backdrop{background:#42170f!important}
+ #welcomeFireworks .wf-bg{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;z-index:0!important;display:block!important}
+ #welcomeFireworks .wf-mobile{display:none!important}
+ #welcomeFireworks canvas.wf-fx{position:absolute!important;display:block!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;z-index:3!important;pointer-events:none!important}
+ #welcomeFireworks .wf-copy{position:absolute;z-index:5;left:50%;top:49%;width:min(78vw,1120px);transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+ #welcomeFireworks .wf-copy.wf-show{opacity:1}
+ #welcomeFireworks .wf-kicker{font-family:'Bodoni MT','Didot','Palatino Linotype',Georgia,serif;font-size:clamp(18px,2vw,29px);font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:#f4d99c;text-shadow:0 2px 5px #35140d;margin-bottom:10px}
+ #welcomeFireworks .wf-name{font-family:'Bodoni MT','Didot','Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(64px,9vw,142px);font-weight:600;font-style:normal;letter-spacing:.012em;line-height:1.08;color:#ffe9b8;background:linear-gradient(180deg,#fff9e8 0%,#f6dda0 28%,#d6a64f 68%,#f8df9f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 1px #4a1b0c) drop-shadow(0 5px 5px #2a0b05) drop-shadow(0 0 20px #e6b85f)}
+ #welcomeFireworks .wf-rule{width:min(420px,48vw);height:2px;margin:22px auto 18px;background:linear-gradient(90deg,transparent,#f4d58d 22%,#b7833e 50%,#f4d58d 78%,transparent);box-shadow:0 0 9px #d8a84c66}
+ #welcomeFireworks .wf-wish{font-family:'Baskerville Old Face','Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(20px,2.15vw,32px);font-style:normal;font-weight:600;line-height:1.45;letter-spacing:.015em;color:#f8e3b2;text-shadow:0 1px 2px #35140d,0 0 10px rgba(238,190,105,.22)}
+ #welcomeFireworks .wf-blessing{font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(14px,1.25vw,19px);line-height:1.8;letter-spacing:.025em;margin-top:18px;color:#f3dfba;text-shadow:0 2px 4px #35140d} #welcomeFireworks .wf-blessing-detail{display:block;margin-top:5px;font-size:clamp(13px,1.15vw,18px)}
+ #welcomeFireworks .wf-enter{position:absolute!important;z-index:8!important;left:50%!important;bottom:5%!important;transform:translateX(-50%)!important;border:1px solid #e0bd78!important;border-radius:999px!important;padding:14px 46px!important;background:linear-gradient(135deg,#75401f,#e1bd72 52%,#a16b32)!important;color:#3b1b10!important;font-family:'Palatino Linotype',Georgia,serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:.12em!important;box-shadow:0 5px 22px #16070488!important;opacity:0;pointer-events:none;transition:opacity 1s ease}
+ #welcomeFireworks .wf-enter.wf-show{opacity:1;pointer-events:auto}
+ @media(max-width:767px){#welcomeFireworks .wf-desktop{display:none!important}#welcomeFireworks .wf-mobile{display:block!important}#welcomeFireworks .wf-copy{width:88vw;top:47%}#welcomeFireworks .wf-kicker{font-size:17px;letter-spacing:.28em}#welcomeFireworks .wf-name{font-size:clamp(43px,11.5vw,74px);letter-spacing:0}#welcomeFireworks .wf-rule{margin:13px auto 10px}#welcomeFireworks .wf-wish{font-size:16px}#welcomeFireworks .wf-blessing{font-size:12px;margin-top:12px}#welcomeFireworks .wf-enter{bottom:max(18px,env(safe-area-inset-bottom))!important;font-size:13px!important;padding:11px 28px!important}}
+ `;
+ document.head.appendChild(style);document.body.appendChild(layer);
+ try{layer.showModal()}catch(e){layer.setAttribute('open','')}
+ const canvas=layer.querySelector('.wf-fx'),ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1,raf=0,alive=true,lastBurst=0,lastFrame=0,sparks=[],started=performance.now(),burstCount=0;
+ const colors=['#ffe8a6','#f7c96d','#eaa64b','#fff4d2','#e6a05a'];
+ function resize(){dpr=Math.min(window.devicePixelRatio||1,1.25);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width='100%';canvas.style.height='100%';ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function burst(x,y,color){
+   const count=w<600?48:78;
+   for(let i=0;i<count;i++){
+    const angle=Math.PI*2*i/count+(Math.random()-.5)*.025,ring=i%4;
+    const speed=(ring===0?1.35:ring===1?2.25:ring===2?3.25:4.15)+Math.random()*1.5;
+    sparks.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:58+Math.random()*38,max:96,r:.8+Math.random()*1.5,color:Math.random()>.13?color:colors[Math.floor(Math.random()*colors.length)]});
+   }
+   for(let i=0;i<10;i++){const angle=Math.random()*Math.PI*2,speed=.3+Math.random()*1.5;sparks.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:25+Math.random()*24,max:50,r:1+Math.random()*1.4,color:'#fff8df'})}
+   if(sparks.length>720)sparks.splice(0,sparks.length-720);
+   burstCount++;
+ }
+ function frame(now){if(!alive)return;if(now-lastFrame<24){raf=requestAnimationFrame(frame);return}lastFrame=now;ctx.clearRect(0,0,w,h);
+  // Chùm pháo hoa nở trực tiếp trên bầu trời, không có đoạn bay phụt.
+  if(now-lastBurst>920){
+   const x=w*(.12+Math.random()*.76),y=h*(.10+Math.random()*.48);
+   burst(x,y,colors[Math.floor(Math.random()*colors.length)]);
+   if(Math.random()>.52){const x2=w*(.12+Math.random()*.76),y2=h*(.10+Math.random()*.48);setTimeout(()=>{if(alive)burst(x2,y2,colors[Math.floor(Math.random()*colors.length)])},160+Math.random()*220)}
+   if(Math.random()>.88){const x3=w*(.14+Math.random()*.72),y3=h*(.12+Math.random()*.42);setTimeout(()=>{if(alive)burst(x3,y3,colors[Math.floor(Math.random()*colors.length)])},300+Math.random()*280)}
+   lastBurst=now;
+  }
+  for(let i=sparks.length-1;i>=0;i--){
+   const p=sparks[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.991;p.life--;
+   if(p.life<=0){sparks.splice(i,1);continue}
+   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,p.life/p.max);ctx.strokeStyle=p.color;ctx.fillStyle=p.color;ctx.lineWidth=p.r;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,p.r*.65,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  const elapsed=now-started;if(elapsed>5000){layer.querySelector('.wf-copy').classList.add('wf-show');layer.querySelector('.wf-enter').classList.add('wf-show')}
+  raf=requestAnimationFrame(frame)
+ }
+ resize();window.addEventListener('resize',resize,{passive:true});raf=requestAnimationFrame(frame);
+ let closed=false;function close(){if(closed)return;closed=true;alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',resize);layer.remove();style.remove()}
+ layer.querySelector('.wf-enter').addEventListener('click',close);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
+
+
+
+
+
+
+
 
 </body>
 
