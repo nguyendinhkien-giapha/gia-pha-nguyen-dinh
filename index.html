@@ -4441,6 +4441,16 @@ window.addEventListener('pagehide',function(){
  }
 
  `;
+ /* V200: ép ảnh Tùng-Cúc-Trúc-Mai hiển thị rõ trên cả PC và điện thoại */
+ style.textContent += `
+ #welcomeFireworks img.wf-bg{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;background:#42170f!important;z-index:0!important}
+ #welcomeFireworks img.wf-desktop{display:block!important}
+ #welcomeFireworks img.wf-mobile{display:none!important}
+ @media(max-width:767px){
+  #welcomeFireworks img.wf-desktop{display:none!important}
+  #welcomeFireworks img.wf-mobile{display:block!important}
+ }
+ `;
  document.head.appendChild(style);document.body.appendChild(layer);
  try{layer.showModal()}catch(e){layer.setAttribute('open','')}
  const canvas=layer.querySelector('.wf-fx'),ctx=canvas.getContext('2d');
