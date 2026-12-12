@@ -3056,7 +3056,37 @@ document.getElementById('printBranchBtn').onclick=()=>{
  const w=window.open('','_blank');
  if(!w)return alert('Trình duyệt đang chặn cửa sổ in.');
  w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style>
- </head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình ${cell(branch)}</h1><p>${data.length} thành viên</p>${cards}</body></html>`);
+ </head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình ${cell(branch)}</h1><p>${data.length} thành viên</p>${cards}
+<style id="welcome-fireworks-mobile-hardening-v196">
+html:has(#welcomeFireworks[open]),
+body:has(#welcomeFireworks[open]){overflow:hidden!important}
+dialog#welcomeFireworks[open]{
+ position:fixed!important;
+ inset:0!important;
+ left:0!important;top:0!important;right:0!important;bottom:0!important;
+ width:100vw!important;max-width:none!important;
+ height:100vh!important;height:100dvh!important;max-height:none!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ box-sizing:border-box!important;
+ zoom:1!important;transform:none!important;
+ overflow:hidden!important;
+}
+dialog#welcomeFireworks[open] .wf-bg{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ min-width:100%!important;min-height:100%!important;
+ max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center center!important;
+}
+@media(max-width:767px){
+ dialog#welcomeFireworks[open] .wf-desktop{display:none!important}
+ dialog#welcomeFireworks[open] .wf-mobile{display:block!important}
+ dialog#welcomeFireworks[open] .wf-bg{object-fit:cover!important;object-position:center center!important}
+}
+</style>
+
+</body></html>`);
  w.document.close();
 };
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -4413,7 +4443,7 @@ window.addEventListener('pagehide',function(){
  </div>
  <button class="wf-enter" type="button">VÀO GIA PHẢ</button>`;
  const style=document.createElement('style');style.id='welcome-fireworks-v190-style';style.textContent=`
- #welcomeFireworks{position:fixed!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;z-index:2147483647!important;background:#42170f!important;color:#f5dfad!important;display:block;box-sizing:border-box!important;zoom:1.25!important;transform:none!important;transform-origin:top left!important}
+ #welcomeFireworks{position:fixed!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;z-index:2147483647!important;background:#42170f!important;color:#f5dfad!important;display:block;box-sizing:border-box!important;zoom:1!important;transform:none!important;transform-origin:top left!important}
  #welcomeFireworks::backdrop{background:#42170f!important}
  #welcomeFireworks .wf-bg{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;z-index:0!important;display:block!important}
  #welcomeFireworks .wf-mobile{display:none!important}
