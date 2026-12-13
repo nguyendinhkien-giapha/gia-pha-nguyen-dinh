@@ -2341,6 +2341,35 @@ body:not(.wf-ready)>*:not(#welcomeBootCover):not(#welcomeFireworks){visibility:h
 .tuvi-name-option:hover,.tuvi-name-option:focus{background:#f0e4c9;outline:none}
 .tuvi-name-empty{padding:10px;color:#8a4b2a;font-size:13px}
 </style>
+
+<style id="mobile-member-table-v2381">
+@media (max-width: 767px) {
+  /* Hide only the member-list action column on phones; keep desktop controls intact. */
+  .table-wrap > table thead tr.group-head th:last-child,
+  .table-wrap > table tbody#rows td.actions {
+    display: none !important;
+  }
+  .table-wrap > table {
+    min-width: 900px !important;
+    width: 100% !important;
+    table-layout: auto !important;
+  }
+  .table-wrap > table th,
+  .table-wrap > table td {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+  .table-wrap > table td .birth-zodiac {
+    gap: 3px !important;
+  }
+  .table-wrap > table td .birth-zodiac img {
+    width: 26px !important;
+    height: 26px !important;
+    flex-basis: 26px !important;
+  }
+}
+</style>
+
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
