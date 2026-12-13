@@ -1,39 +1,39 @@
-GIA PHA NGUYEN DINH - HUONG DAN DANG LEN GITHUB PAGES VA DONG BO ANH
+GIA PHA NGUYEN DINH V235 - CAP NHAT DU LIEU QUA GITHUB PAGES
 
-A. CAU TRUC GOI
+MUC TIEU
+- Quan tri vien cap nhat du lieu tren PC.
+- Xuat tep gia-pha.json va cong bo len GitHub.
+- Cac dien thoai/may tinh dang mo website tu dong phat hien ban moi va tai lai an toan.
+- GitHub Pages la nguon du lieu cong bo chinh thuc; khong can Firebase.
+
+A. CAU TRUC TEP QUAN TRONG
 - index.html
-- data/gia-pha.json       (du lieu dung chung, bao gom anh 6 o ban tho sau khi xuat tu phan mem)
-- data/gia-pha.js         (du lieu du phong khi mo index.html truc tiep bang file://)
-- assets/images/          (logo, banner, anh ban tho to tien, anh mau ban tho con chau, anh bia)
-- nhac-phong-tho-ban-full.mp3
+- gia-pha.json          (tep du lieu dung chung, cung cap voi index.html)
+- data/gia-pha.js       (du lieu du phong khi mo offline, neu co)
+- assets/images/       (anh giao dien va anh ban tho)
 - Sao_luu_gia_pha_Nguyen_Dinh.json (ban sao luu rieng)
 
-B. DANG LEN GITHUB
-1. Giai nen file ZIP.
-2. Mo repository GitHub dang dung cho website Gia pha Nguyen Dinh.
-3. Tai len TOAN BO NOI DUNG ben trong goi nay vao THU MUC GOC cua repository (noi co index.html). Khong tai ca thu muc long vao repository.
-4. Chon Commit changes.
-5. Cho GitHub Pages deploy xong, sau do mo website.
+B. QUY TRINH CAP NHAT
+1. Mo website Gia pha Nguyen Dinh tren PC quan tri.
+2. Cap nhat ngay sinh, ngay mat hoac thong tin thanh vien; bam Luu.
+3. Vao Quan ly du lieu, bam nut “Xuat du lieu GitHub”.
+4. Trinh duyet tai tep gia-pha.json.
+5. Mo repository GitHub dang dung cho website. Tai tep gia-pha.json vua xuat len THU MUC GOC cua repository, cung cap voi index.html, thay the tep cu.
+6. Bam Commit changes va cho GitHub Pages hoan tat deploy.
+7. Cac dien thoai/may tinh dang mo website se kiem tra phien ban moi moi 30 giay; khi thay ban moi, trang tu tai lai neu nguoi dung khong dang nhap/sua trong hop thoai. Thiet bi mo website sau nay se tai ban moi ngay khi vao trang.
 
-C. CONG BO DU LIEU VA ANH BAN THO DUNG CHUNG
-1. Tren may quan tri, mo website GitHub Pages va cap nhat thong tin/anh ban tho. Voi 6 o ban tho, chon anh va bam Luu o tung o.
-2. Vao muc Quan ly du lieu, bam nut “Xuat du lieu GitHub”.
-3. Trinh duyet tai xuong tep gia-pha.json. Ban V116 da dong goi ca anh 6 o ban tho (truoc day nam rieng trong IndexedDB cua tung may), danh sach gia dinh tuong niem va du lieu gia pha vao tep nay.
-4. Tren GitHub, mo thu muc data/ va thay the tep gia-pha.json bang tep vua tai xuong.
-5. Bam Commit changes va cho GitHub Pages cap nhat.
-6. Cac dien thoai/may tinh mo cung link se doc ban du lieu/anh da cong bo. Neu dang mo san website, hay tai lai trang hoac dong tab va mo lai. Neu van thay ban cu, doi them vai phut de GitHub Pages deploy xong roi tai lai.
+C. QUAN TRONG VE DONG BO
+- Day la dong bo theo ban cong bo len GitHub, khong phai dong bo truc tiep ngay khi bam Luu tren PC.
+- Sau khi Commit va GitHub Pages deploy xong, thiet bi se tu nhan ban moi; khong can xuat JSON tren tung dien thoai.
+- Khi co ban cong bo moi, danh sach thanh vien tren thiet bi se duoc thay bang danh sach cong bo, de ca them/sua/xoa deu duoc ap dung va khong bi du lieu cu tren dien thoai phuc hoi lai.
+- Khong xoa tep sao luu cu truoc khi kiem tra ban moi.
+- Khong tai ca thu muc long gp vao repository neu repository dang can noi dung ben trong thu muc gp nam o thu muc goc.
 
-D. CAP NHAT ANH / NHAC TINH
-- Anh ban tho to tien chinh: thay tep assets/images/ban-tho-to-tien-nguyen-dinh.webp bang anh moi, giu nguyen ten tep.
-- Anh mau ban tho con chau: assets/images/ban-tho-con-chau-mau.webp.
-- Banner: assets/images/banner-gia-pha.webp.
-- Nhac phong tho mac dinh: nhac-phong-tho-ban-full.mp3.
-- Neu thay tep anh/nhac tinh, tai tep moi len dung thu muc, giu nguyen ten va duong dan, sau do Commit changes.
+D. ANH BAN THO VA DU LIEU PHU
+- Nut “Xuat du lieu GitHub” dong goi du lieu thanh vien, nghia trang, cong viec, gia dinh tuong niem va anh ban tho da luu theo co che cua phan mem.
+- Anh/nhac tinh nam rieng trong assets hoac IndexedDB can duoc xu ly theo chuc nang xuat va huong dan tuong ung; khong tu y xoa.
 
-E. LUU Y QUAN TRONG
-- GitHub Pages la noi phat hanh website tinh. Thay doi trong trinh duyet cua mot nguoi KHONG tu dong ghi nguoc len GitHub.
-- Muon moi thiet bi cung thay thay doi, quan tri vien phai xuat lai gia-pha.json, thay tep data/gia-pha.json tren GitHub va Commit changes.
-- Anh 6 o ban tho da luu trong IndexedDB cua may quan tri chi duoc chia se sau khi bam “Xuat du lieu GitHub” va cong bo tep JSON moi len GitHub.
-- Day la dong bo theo ban da cong bo, khong phai dong bo thoi gian thuc. Cac thiet bi nhan thay doi sau khi GitHub Pages deploy va nguoi xem tai lai trang.
-- Khong xoa cac ban sao luu cu truoc khi kiem tra ban moi.
-- Ban du lieu dong goi ban dau co 134 thanh vien. Hay giu lai cac tep sao luu de co the khoi phuc neu can.
+E. BAO TOAN DU LIEU
+- Ban V234 goc co 134 thanh vien (118 Living va 16 Da mat).
+- V235 giu nguyen du lieu goc va cac tep giao dien/anh/nhac; chi dieu chinh co che nhan ban cong bo GitHub.
+- Neu thiet bi dang mo hop thoai hoac dang nhap lieu, viec tai lai se duoc tri hoan de tranh ngat ngang.

@@ -2819,6 +2819,7 @@ try {
 } catch (loadError) {
   console.warn('Không thể đọc dữ liệu dùng chung; sử dụng dữ liệu dự phòng.', loadError);
 }
+window.__GP_PUBLISHED_REVISION = String(EMBEDDED_BACKUP.publishedRevision || EMBEDDED_BACKUP.exportedAt || 'V112-initial');
 window.__PUBLISHED_ALTAR_PHOTOS = (EMBEDDED_BACKUP && EMBEDDED_BACKUP.altarPhotos && typeof EMBEDDED_BACKUP.altarPhotos === 'object') ? EMBEDDED_BACKUP.altarPhotos : {};
 window.__PUBLISHED_DELETED_ALTAR_SLOTS = Array.isArray(EMBEDDED_BACKUP && EMBEDDED_BACKUP.deletedAltarSlots) ? EMBEDDED_BACKUP.deletedAltarSlots.map(String) : [];
 try {
@@ -2858,11 +2859,13 @@ try {
   const savedFamilies = readArray(fk);
   const releaseChanged = localStorage.getItem(releaseKey) !== release;
   if (releaseChanged) {
-    localStorage.setItem(mk, JSON.stringify(mergePublished(EMBEDDED_BACKUP.members || [], savedMembers)
+    // Ban cong bo tren GitHub la nguon chinh thuc. Thay the dung danh sach
+    // de dong bo ca thao tac sua, them va xoa; khong ghep lai ban cu tren dien thoai.
+    localStorage.setItem(mk, JSON.stringify((EMBEDDED_BACKUP.members || [])
       .map(m => ({ ...m, hometown: String(m?.hometown ?? ''), currentLocation: String(m?.currentLocation ?? '') }))));
-    localStorage.setItem(ck, JSON.stringify(mergePublished(EMBEDDED_BACKUP.cemeteries || [], savedCemeteries)));
-    localStorage.setItem(tk, JSON.stringify(mergePublished(EMBEDDED_BACKUP.tasks || [], savedTasks)));
-    localStorage.setItem(fk, JSON.stringify(mergePublished(EMBEDDED_BACKUP.memorialFamilies || [], savedFamilies)));
+    localStorage.setItem(ck, JSON.stringify(EMBEDDED_BACKUP.cemeteries || []));
+    localStorage.setItem(tk, JSON.stringify(EMBEDDED_BACKUP.tasks || []));
+    localStorage.setItem(fk, JSON.stringify(EMBEDDED_BACKUP.memorialFamilies || []));
     localStorage.setItem(releaseKey, release);
   } else {
     if (!savedMembers.length) {
@@ -2878,10 +2881,78 @@ try {
     if (!localStorage.getItem(tk)) localStorage.setItem(tk, JSON.stringify(EMBEDDED_BACKUP.tasks || []));
     if (!localStorage.getItem(fk)) localStorage.setItem(fk, JSON.stringify(EMBEDDED_BACKUP.memorialFamilies || []));
   }
+  // V2373: bo sung Can Chi sinh tu ban cong bo cho cac ban ghi local cu dang bi trong.
+  // Chi bo sung khi local rong; khong ghi de gia tri ma quan tri vien da sua tren may.
+  try {
+    const publishedById = new Map((EMBEDDED_BACKUP.members || [])
+      .filter(m => m && m.id != null)
+      .map(m => [String(m.id), m]));
+    const currentRows = readArray(mk);
+    let changed = false;
+    const repairedRows = currentRows.map(localMember => {
+      const publishedMember = publishedById.get(String(localMember?.id ?? ''));
+      if (!publishedMember) return localMember;
+      const localCanChi = String(localMember?.birthCanChi ?? '').trim();
+      const publishedCanChi = String(publishedMember?.birthCanChi ?? '').trim();
+      if (!localCanChi && publishedCanChi) {
+        changed = true;
+        return { ...localMember, birthCanChi: publishedCanChi };
+      }
+      return localMember;
+    });
+    if (changed) localStorage.setItem(mk, JSON.stringify(repairedRows));
+  } catch (migrationError) {
+    console.warn('Khong the bo sung Can Chi sinh tu ban cong bo:', migrationError);
+  }
   localStorage.setItem('nguyen_dinh_full_base_v3_loaded', '1');
 } catch (e) {
   console.warn('Không thể nạp dữ liệu gia phả dùng chung:', e);
 }
+</script>
+<script id="github-pages-auto-update-v235">
+/* Tu dong phat hien ban gia pha moi tren GitHub Pages va tai lai an toan. */
+(function () {
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  const initialRevision = String(window.__GP_PUBLISHED_REVISION || '');
+  if (!initialRevision) return;
+  let checking = false;
+  let reloadScheduled = false;
+
+  function isEditing() {
+    if (document.querySelector('dialog[open]')) return true;
+    const el = document.activeElement;
+    if (!el) return false;
+    const tag = String(el.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(el.isContentEditable);
+  }
+
+  async function checkPublishedVersion() {
+    if (checking || reloadScheduled || document.visibilityState !== 'visible') return;
+    checking = true;
+    try {
+      const url = new URL('gia-pha.json', document.baseURI);
+      url.searchParams.set('_gp_version_check', String(Date.now()));
+      const response = await fetch(url.href, { cache: 'no-store', credentials: 'same-origin' });
+      if (!response.ok) return;
+      const data = await response.json();
+      const remoteRevision = String(data.publishedRevision || data.exportedAt || '');
+      if (!remoteRevision || remoteRevision === initialRevision || isEditing()) return;
+      reloadScheduled = true;
+      setTimeout(function () { location.reload(); }, 700);
+    } catch (error) {
+      console.warn('Chua kiem tra duoc phien ban gia pha moi tren GitHub:', error);
+    } finally {
+      checking = false;
+    }
+  }
+
+  // GitHub Pages can them thoi gian deploy; kiem tra dinh ky va khi mo lai tab.
+  window.setInterval(checkPublishedVersion, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkPublishedVersion();
+  });
+  window.addEventListener('focus', checkPublishedVersion);
+})();
 </script>
 <script>
 const KEY='nguyen_dinh_genealogy_v1';
@@ -3005,7 +3076,20 @@ window.moveMember=(id,delta)=>{
  const size=+document.getElementById('pageSize').value||10;
  page=Math.floor(to/size)+1;save();
 };
-function render(){let data=filtered(),size=+document.getElementById('pageSize').value||10,max=Math.max(1,Math.ceil(data.length/size));if(page>max)page=max;let start=(page-1)*size,view=data.slice(start,start+size);document.getElementById('rows').innerHTML=view.map((m,i)=>`<tr><td><input type="checkbox" aria-label="Chọn ${esc(m.name)}" ${selected.has(m.id)?'checked':''} onchange="toggle('${m.id}',this.checked)"></td><td>${start+i+1}</td><td class="name">${esc(m.name)}</td><td>${esc(m.relation)}</td><td>${esc(m.generation ? (/^đời\s*thứ/i.test(String(m.generation).trim()) ? String(m.generation).trim() : `Đời thứ ${String(m.generation).trim()}`) : '')}</td><td>${esc(birthMonth(m.birthSolar))}</td><td>${esc(birthWeekday(m.birthSolar))}</td><td>${esc(formatSolar(m.birthSolar))}</td><td>${esc(m.birthLunar)}</td><td>${esc(m.birthCanChi)}</td><td>${esc(formatSolar(m.deathSolar))}</td><td>${esc(formatSolar(m.deathLunar))}</td><td>${esc(deathCanChi(m))}</td><td>${esc(calcAgeText(m))}</td><td class="status ${calcStatus(m)==='Đã mất'?'dead':'alive'}">${calcStatus(m)==='Đã mất'?'🔴':'🟢'} ${calcStatus(m)}</td><td class="actions"><button title="Sửa" onclick="editMember('${m.id}')">✏️</button><button title="Xóa" onclick="deleteOne('${m.id}')">🗑️</button><span class="member-order-actions"><button title="Chèn thành viên phía trên" aria-label="Chèn phía trên" onclick="insertMemberAt('${m.id}',0)">＋↑</button><button title="Chèn thành viên phía dưới" aria-label="Chèn phía dưới" onclick="insertMemberAt('${m.id}',1)">＋↓</button><button title="Đưa thành viên lên" aria-label="Đưa lên" onclick="moveMember('${m.id}',-1)" ${members.indexOf(m)<=0?'disabled':''}>⬆️</button><button title="Đưa thành viên xuống" aria-label="Đưa xuống" onclick="moveMember('${m.id}',1)" ${members.indexOf(m)>=members.length-1?'disabled':''}>⬇️</button></span></td></tr>`).join('');document.getElementById('empty').hidden=!!view.length;document.getElementById('count').textContent=`${data.length} / ${members.length} thành viên`;document.getElementById('pageInfo').textContent=`Hiển thị ${data.length?start+1:0}–${Math.min(start+size,data.length)} / ${data.length}`;document.getElementById('prev').disabled=page<=1;document.getElementById('next').disabled=page>=max;document.getElementById('total').textContent=members.length;document.getElementById('alive').textContent=members.filter(m=>calcStatus(m)==='Living').length;const elderlyCount=members.filter(m=>calcStatus(m)==='Living'&&memberAge(m)!==null&&memberAge(m)>=60).length;document.getElementById('elderly').textContent=elderlyCount;document.getElementById('dead').textContent=members.filter(m=>calcStatus(m)==='Đã mất').length;document.getElementById('anniv').textContent=members.filter(m=>m.deathLunar).length;document.getElementById('birth').textContent=members.filter(m=>m.birthSolar||m.birthLunar).length;syncSelectAll();let old=document.getElementById('branch').value,branches=[...new Set(members.map(m=>m.branch).filter(Boolean))];document.getElementById('branch').innerHTML='<option value="">Tất cả chi họ</option>'+branches.map(x=>`<option value="${esc(x)}">${esc(x==='Nguyễn Thái Sơn'?'Nguyễn Thị Kim Oanh':x)}</option>${x==='Nguyễn Đình Khê'?'<option value="__LIEM__">Nguyễn Đình Liêm</option>':''}`).join('')+(branches.includes('Nguyễn Đình Khê')?'':'<option value="__LIEM__">Nguyễn Đình Liêm</option>');document.getElementById('branch').value=(old==='__LIEM__'||branches.includes(old))?old:'';let pb=document.getElementById('printBranchBtn');pb.hidden=!document.getElementById('branch').value;pb.textContent=pb.hidden?'🖨 In đại gia đình':`🖨 In đại gia đình ${document.getElementById('branch').value==='__LIEM__'?'Nguyễn Đình Liêm':document.getElementById('branch').value}`;renderUpcoming()}
+function birthCanChiDisplay(value){
+ const text=String(value||'').trim();
+ if(!text)return '';
+ const animals={
+  'Tý':['ty','Tý (Chuột)'],'Sửu':['suu','Sửu (Trâu)'],'Dần':['dan','Dần (Hổ)'],'Mão':['mao','Mão (Mèo)'],
+  'Thìn':['thin','Thìn (Rồng)'],'Tỵ':['tyi','Tỵ (Rắn)'],'Ngọ':['ngo','Ngọ (Ngựa)'],'Mùi':['mui','Mùi (Dê)'],
+  'Thân':['than','Thân (Khỉ)'],'Dậu':['dau','Dậu (Gà)'],'Tuất':['tuat','Tuất (Chó)'],'Hợi':['hoi','Hợi (Lợn)']
+ };
+ const match=text.match(/(?:^|\s)(Tý|Sửu|Dần|Mão|Thìn|Tỵ|Ngọ|Mùi|Thân|Dậu|Tuất|Hợi)$/u);
+ if(!match)return esc(text);
+ const animal=animals[match[1]];
+ return `<span class="birth-zodiac" style="display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;white-space:nowrap;vertical-align:middle"><img src="assets/zodiac/${animal[0]}.webp" alt="${animal[1]}" title="${animal[1]}" loading="lazy" style="display:inline-block;width:28px;height:28px;object-fit:contain;vertical-align:middle;flex:0 0 27px"><span style="display:inline-block;font-weight:600;line-height:1.2">${esc(text)}</span></span>`;
+}
+function render(){let data=filtered(),size=+document.getElementById('pageSize').value||10,max=Math.max(1,Math.ceil(data.length/size));if(page>max)page=max;let start=(page-1)*size,view=data.slice(start,start+size);document.getElementById('rows').innerHTML=view.map((m,i)=>`<tr><td><input type="checkbox" aria-label="Chọn ${esc(m.name)}" ${selected.has(m.id)?'checked':''} onchange="toggle('${m.id}',this.checked)"></td><td>${start+i+1}</td><td class="name">${esc(m.name)}</td><td>${esc(m.relation)}</td><td>${esc(m.generation ? (/^đời\s*thứ/i.test(String(m.generation).trim()) ? String(m.generation).trim() : `Đời thứ ${String(m.generation).trim()}`) : '')}</td><td>${esc(birthMonth(m.birthSolar))}</td><td>${esc(birthWeekday(m.birthSolar))}</td><td>${esc(formatSolar(m.birthSolar))}</td><td>${esc(m.birthLunar)}</td><td>${birthCanChiDisplay(m.birthCanChi)}</td><td>${esc(formatSolar(m.deathSolar))}</td><td>${esc(formatSolar(m.deathLunar))}</td><td>${esc(deathCanChi(m))}</td><td>${esc(calcAgeText(m))}</td><td class="status ${calcStatus(m)==='Đã mất'?'dead':'alive'}">${calcStatus(m)==='Đã mất'?'🔴':'🟢'} ${calcStatus(m)}</td><td class="actions"><button title="Sửa" onclick="editMember('${m.id}')">✏️</button><button title="Xóa" onclick="deleteOne('${m.id}')">🗑️</button><span class="member-order-actions"><button title="Chèn thành viên phía trên" aria-label="Chèn phía trên" onclick="insertMemberAt('${m.id}',0)">＋↑</button><button title="Chèn thành viên phía dưới" aria-label="Chèn phía dưới" onclick="insertMemberAt('${m.id}',1)">＋↓</button><button title="Đưa thành viên lên" aria-label="Đưa lên" onclick="moveMember('${m.id}',-1)" ${members.indexOf(m)<=0?'disabled':''}>⬆️</button><button title="Đưa thành viên xuống" aria-label="Đưa xuống" onclick="moveMember('${m.id}',1)" ${members.indexOf(m)>=members.length-1?'disabled':''}>⬇️</button></span></td></tr>`).join('');document.getElementById('empty').hidden=!!view.length;document.getElementById('count').textContent=`${data.length} / ${members.length} thành viên`;document.getElementById('pageInfo').textContent=`Hiển thị ${data.length?start+1:0}–${Math.min(start+size,data.length)} / ${data.length}`;document.getElementById('prev').disabled=page<=1;document.getElementById('next').disabled=page>=max;document.getElementById('total').textContent=members.length;document.getElementById('alive').textContent=members.filter(m=>calcStatus(m)==='Living').length;const elderlyCount=members.filter(m=>calcStatus(m)==='Living'&&memberAge(m)!==null&&memberAge(m)>=60).length;document.getElementById('elderly').textContent=elderlyCount;document.getElementById('dead').textContent=members.filter(m=>calcStatus(m)==='Đã mất').length;document.getElementById('anniv').textContent=members.filter(m=>m.deathLunar).length;document.getElementById('birth').textContent=members.filter(m=>m.birthSolar||m.birthLunar).length;syncSelectAll();let old=document.getElementById('branch').value,branches=[...new Set(members.map(m=>m.branch).filter(Boolean))];document.getElementById('branch').innerHTML='<option value="">Tất cả chi họ</option>'+branches.map(x=>`<option value="${esc(x)}">${esc(x==='Nguyễn Thái Sơn'?'Nguyễn Thị Kim Oanh':x)}</option>${x==='Nguyễn Đình Khê'?'<option value="__LIEM__">Nguyễn Đình Liêm</option>':''}`).join('')+(branches.includes('Nguyễn Đình Khê')?'':'<option value="__LIEM__">Nguyễn Đình Liêm</option>');document.getElementById('branch').value=(old==='__LIEM__'||branches.includes(old))?old:'';let pb=document.getElementById('printBranchBtn');pb.hidden=!document.getElementById('branch').value;pb.textContent=pb.hidden?'🖨 In đại gia đình':`🖨 In đại gia đình ${document.getElementById('branch').value==='__LIEM__'?'Nguyễn Đình Liêm':document.getElementById('branch').value}`;renderUpcoming()}
 window.toggle=(id,v)=>{v?selected.add(id):selected.delete(id);syncSelectAll()};
 function syncSelectAll(){const data=filtered(),box=document.getElementById('selectAll');if(!box)return;box.checked=data.length>0&&data.every(m=>selected.has(m.id));box.indeterminate=data.some(m=>selected.has(m.id))&&!box.checked}
 document.getElementById('selectAll').addEventListener('change',e=>{filtered().forEach(m=>e.target.checked?selected.add(m.id):selected.delete(m.id));render()});
@@ -3138,7 +3222,7 @@ document.getElementById('githubDataBtn')?.addEventListener('click',async()=>{
   const payload={app:'Gia phả dòng họ Nguyễn Đình',version:4,exportedAt:revision,publishedRevision:revision,members:members.map(normalizeMember),cemeteries,tasks,familyEvents:familyEventsRead(),memorialFamilies:(()=>{try{const a=JSON.parse(localStorage.getItem('nguyenDinhCreatedMemorialFamilies')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})(),altarPhotos,deletedAltarSlots:deletedSlots};
   download('gia-pha.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
   const photoCount=Object.keys(altarPhotos).length;
-  alert('Đã xuất gia-pha.json kèm '+photoCount+'/9 ảnh bàn thờ. Hãy tải file này lên THƯ MỤC GỐC của repository GitHub (cùng cấp với index.html), thay thế gia-pha.json cũ rồi Commit changes. Các điện thoại mở lại website sẽ nhận ảnh đã công bố.');
+  alert('Đã xuất gia-pha.json kèm '+photoCount+'/9 ảnh bàn thờ. Hãy tải file này lên THƯ MỤC GỐC của repository GitHub (cùng cấp với index.html), thay thế gia-pha.json cũ rồi Commit changes. Sau khi GitHub Pages triển khai xong, các điện thoại đang mở website sẽ tự phát hiện bản mới và tải lại an toàn (thường trong tối đa khoảng 30–60 giây sau khi bản mới được phát hành).');
  }catch(err){alert('Không xuất được dữ liệu/ảnh bàn thờ: '+(err.message||err));}
 });
 document.getElementById('restoreBtn').onclick=()=>{document.getElementById('fileInput').dataset.mode='json';document.getElementById('fileInput').click()};document.getElementById('importBtn').onclick=()=>{document.getElementById('fileInput').dataset.mode='csv';document.getElementById('fileInput').click()};
@@ -5059,6 +5143,7 @@ const $=id=>document.getElementById(id);
 const stems=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
 const branches=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
 const animals=['Chuột','Trâu','Hổ','Mèo','Rồng','Rắn','Ngựa','Dê','Khỉ','Gà','Chó','Lợn'];
+const animalIcons=['🐭','🐮','🐯','🐱','🐲','🐍','🐴','🐐','🐵','🐔','🐶','🐷'];
 const elements=['Kim','Thủy','Hỏa','Thổ','Mộc'];
 function jd(d,m,y){const a=Math.floor((14-m)/12), yy=y+4800-a, mm=m+12*a-3;let x=d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;return x}
 function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;let J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3+0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;let C=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*M*dr)-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(2*Mp*dr)-0.0004*Math.sin(3*Mp*dr)+0.0104*Math.sin(2*F*dr)-0.0051*Math.sin((M+Mp)*dr)-0.0074*Math.sin((M-Mp)*dr)+0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mp)*dr)+0.0010*Math.sin((2*F-Mp)*dr)+0.0005*Math.sin((2*Mp+M)*dr);let dT=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return Math.floor(J+C-dT+0.5+7/24)}
@@ -5070,7 +5155,7 @@ function cyc(stemIndex,branchIndex){return stems[((stemIndex%10)+10)%10]+' '+bra
 function elementOfYear(y){const idx=(y+6)%10;return ['Kim','Kim','Thủy','Thủy','Mộc','Mộc','Thổ','Thổ','Hỏa','Hỏa'][idx]}
 function weekday(d,m,y){return ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][new Date(y,m-1,d).getDay()]}
 function getMembers(){try{return JSON.parse(localStorage.getItem('nguyen_dinh_genealogy_v1')||'[]')}catch(e){return []}}
-function memberCanChi(m){const raw=String(m?.birthSolar||'').trim();const a=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!a)return String(m?.birthCanChi||'').replace(/^\S+\s+/,'');const l=lunar(+a[3],+a[2],+a[1]);const idx=((l.year-1984)%60+60)%60;return cyc(idx,idx)}
+function memberCanChi(m){const raw=String(m?.birthSolar||'').trim();const a=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!a)return String(m?.birthCanChi||'');const l=lunar(+a[3],+a[2],+a[1]);const idx=((l.year-1984)%60+60)%60;return cyc(idx,idx)}
 function fillMembers(query=''){const sel=$('tuviMember');if(!sel)return;const list=(Array.isArray(getMembers())?getMembers():[]).filter(x=>x&&x.name);const norm=s=>String(s||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ').trim();const q=norm(query);sel.innerHTML='<option value="">— Chọn thành viên —</option>';list.forEach((m,i)=>{if(q&&!norm(m.name).includes(q))return;const o=document.createElement('option');o.value=String(i);o.textContent=m.name;o.dataset.id=m.id||'';sel.appendChild(o)});if(q&&sel.options.length===1){const o=document.createElement('option');o.value='';o.disabled=true;o.textContent='Không tìm thấy thành viên phù hợp';sel.appendChild(o)}}
 function render(){
 const name=$('tuviName').value.trim(),gender=$('tuviGender')?.value||'',raw=$('tuviDate').value,hour=$('tuviHour').value;
@@ -5085,7 +5170,9 @@ const dayStem=(dayjd+9)%10,dayBranch=(dayjd+1)%12,dayC=cyc(dayStem,dayBranch);
 const lunarMonthStem=((yearIndex%10)%5*2+2+(l.month-1))%10;
 const lunarMonthBranch=(l.month+1)%12;
 const monthC=cyc(lunarMonthStem,lunarMonthBranch);
-const zodiac=animals[(l.year+8)%12];
+const zodiacIndex=(l.year+8)%12;
+const zodiac=animals[zodiacIndex];
+const zodiacIcon=animalIcons[zodiacIndex];
 const napAmList=['Hải Trung Kim','Lư Trung Hỏa','Đại Lâm Mộc','Lộ Bàng Thổ','Kiếm Phong Kim','Sơn Đầu Hỏa','Giản Hạ Thủy','Thành Đầu Thổ','Bạch Lạp Kim','Dương Liễu Mộc','Tuyền Trung Thủy','Ốc Thượng Thổ','Tích Lịch Hỏa','Tùng Bách Mộc','Trường Lưu Thủy','Sa Trung Kim','Sơn Hạ Hỏa','Bình Địa Mộc','Bích Thượng Thổ','Kim Bạch Kim','Phú Đăng Hỏa','Thiên Hà Thủy','Đại Trạch Thổ','Thoa Xuyến Kim','Tang Đố Mộc','Đại Khê Thủy','Sa Trung Thổ','Thiên Thượng Hỏa','Thạch Lựu Mộc','Đại Hải Thủy'];
 const napAm=napAmList[Math.floor(yearIndex/2)];
 const element=napAm.split(' ').slice(-1)[0];
@@ -5169,8 +5256,8 @@ const phaseHtml=phases.map(([a,b])=>`<div class="notice" style="margin:7px 0"><b
 const summary=`${name}${gender?' ('+gender+')':''} sinh ${weekday(sd,sm,sy)}, ngày ${dateSolar} dương lịch, tức ngày ${dateLunar} âm lịch. Năm Can Chi được xác định theo năm âm lịch là ${yearC}.`;
 const cards=[
  ['Giới tính',gender||'Chưa cung cấp'],['Ngày sinh dương lịch',dateSolar],['Thứ sinh',weekday(sd,sm,sy)],['Ngày sinh âm lịch',dateLunar],
- ['Năm Can Chi',yearC],['Nạp âm',napAm],['Tháng Can Chi',monthC],['Ngày Can Chi',dayC],
- ['Con giáp',zodiac],['Ngũ hành nạp âm',element],['Giờ sinh',hourText],['Can Chi giờ',hourC]
+ ['Năm Can Chi',`${zodiacIcon} ${yearC}`],['Nạp âm',napAm],['Tháng Can Chi',monthC],['Ngày Can Chi',dayC],
+ ['Con giáp',`${zodiacIcon} ${zodiac}`],['Ngũ hành nạp âm',element],['Giờ sinh',hourText],['Can Chi giờ',hourC]
 ];
 $('tuviResult').innerHTML=`<h3 style="text-align:center;color:#a77b32">✧ LÁ SỐ & LUẬN GIẢI TỬ VI THAM KHẢO ✧</h3>
 <p style="text-align:center;font-size:20px;font-weight:800;margin:8px 0">${escapeHtml(name)}</p>
