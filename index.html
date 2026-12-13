@@ -2314,11 +2314,21 @@ video[ autoplay ] { display:none!important; }
 @media(prefers-reduced-motion:reduce){#welcomeFireworks{transition:none}#welcomeFireworks .wf-poster{animation:none}#welcomeFireworks canvas{display:none}}
 </style>
 
+
+<style id="welcome-boot-first-paint-v221">
+html,body{min-height:100%;background:#180609!important}
+body:not(.wf-ready)>*:not(#welcomeBootCover):not(#welcomeFireworks){visibility:hidden!important}
+#welcomeBootCover{position:fixed;inset:0;z-index:2147482999;background:#180609;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#welcomeBootCover picture,#welcomeBootCover img{display:block;width:100%;height:100%}
+#welcomeBootCover img{object-fit:cover;object-position:center}
+#welcomeBootCover .boot-mobile{display:none}
+@media(max-width:767px){#welcomeBootCover .boot-desktop{display:none}#welcomeBootCover .boot-mobile{display:block;object-fit:contain}}
+</style>
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
 </style>
-<body>
+<body><div id="welcomeBootCover" aria-label="Màn hình chào mừng Dòng họ Nguyễn Đình"><picture><source media="(max-width: 767px)" srcset="assets/images/welcome-tu-quy-mobile-v210.png"><img class="boot-desktop" src="assets/images/welcome-desktop-tu-quy-v179.webp" alt="Tùng Cúc Trúc Mai vàng"></picture><img class="boot-mobile" src="assets/images/welcome-tu-quy-mobile-v210.png" alt="Tùng Cúc Trúc Mai vàng"></div>
 <header class="hero"></header>
 <nav id="nav"><button class="active" data-view="altar">🪔 Bàn thờ tổ tiên</button>
 
@@ -4903,6 +4913,7 @@ window.addEventListener('pagehide',function(){
 
 document.head.appendChild(style);document.body.appendChild(layer);
  try{layer.showModal()}catch(e){layer.setAttribute('open','')}
+ const bootCover=document.getElementById('welcomeBootCover');if(bootCover)bootCover.remove();
  const canvas=layer.querySelector('.wf-fx'),ctx=canvas.getContext('2d');
  let w=0,h=0,dpr=1,raf=0,alive=true,lastBurst=0,lastFrame=0,sparks=[],started=performance.now(),burstCount=0;
  const colors=['#ffe8a6','#f7c96d','#eaa64b','#fff4d2','#e6a05a'];
@@ -4940,6 +4951,7 @@ document.head.appendChild(style);document.body.appendChild(layer);
  let closed=false;function close(){
   if(closed)return;
   closed=true;alive=false;cancelAnimationFrame(raf);
+  document.body.classList.add('wf-ready');
   window.removeEventListener('resize',resize);
   layer.remove();style.remove();
   /* Sau khi đóng màn hình chào mừng, khôi phục tỷ lệ trang PC 80%.
