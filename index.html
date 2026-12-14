@@ -5948,6 +5948,39 @@ body > main {
 .altar-owner-caption-v90[aria-pressed="true"]{background:#efe0bf!important;box-shadow:inset 0 0 0 2px #b99a61}
 </style>
 
+<style id="v2400-ancestral-swasika-smooth-metal">
+/* V2400: continuous mist-like drift, crisp metallic glyphs and fine gold particles */
+.altar-card-v84 .altar-photo-frame-v84,.altar-photo-wrap,.memorial-person-row{position:relative!important;isolation:isolate}
+.ancestral-golden-aura-v2390{position:absolute;inset:0;z-index:12;overflow:hidden;pointer-events:none;contain:layout paint;background:radial-gradient(ellipse at 50% 24%,rgba(255,218,145,.055),transparent 54%)}
+.ancestral-golden-aura-v2390:before{content:"";position:absolute;left:50%;top:24%;width:32%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,231,177,.16),rgba(255,193,69,.035) 52%,transparent 76%);filter:blur(15px);animation:ancestralMistGlow2400 8s ease-in-out infinite}
+.ancestral-golden-aura-v2390 .golden-word{position:absolute;left:50%;top:24%;white-space:nowrap;color:#fff0bd;font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif;font-weight:700;font-size:clamp(17px,2.6vw,25px);line-height:1;opacity:0;transform:translate3d(-50%,0,0) scale(.2);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;text-shadow:0 0 1px #fff8df,0 0 3px #fff1bf,0 0 8px rgba(255,215,126,.95),0 0 18px rgba(224,164,54,.68);filter:drop-shadow(0 0 2px rgba(255,224,155,.8));animation:ancestralMistDrift2400 12s cubic-bezier(.37,0,.23,1) infinite;will-change:transform,opacity}
+.ancestral-golden-aura-v2390 .sw-1,.ancestral-golden-aura-v2390 .sw-4,.ancestral-golden-aura-v2390 .sw-7{--dx:-112px;--dy:-96px;--curve:-12px}
+.ancestral-golden-aura-v2390 .sw-2,.ancestral-golden-aura-v2390 .sw-5,.ancestral-golden-aura-v2390 .sw-8{--dx:0px;--dy:-145px;--curve:8px}
+.ancestral-golden-aura-v2390 .sw-3,.ancestral-golden-aura-v2390 .sw-6,.ancestral-golden-aura-v2390 .sw-9{--dx:112px;--dy:-96px;--curve:12px}
+.ancestral-golden-aura-v2390 .sw-1{animation-delay:0s}.ancestral-golden-aura-v2390 .sw-2{animation-delay:1.15s}.ancestral-golden-aura-v2390 .sw-3{animation-delay:2.3s}.ancestral-golden-aura-v2390 .sw-4{animation-delay:3.45s}.ancestral-golden-aura-v2390 .sw-5{animation-delay:4.6s}.ancestral-golden-aura-v2390 .sw-6{animation-delay:5.75s}.ancestral-golden-aura-v2390 .sw-7{animation-delay:6.9s}.ancestral-golden-aura-v2390 .sw-8{animation-delay:8.05s}.ancestral-golden-aura-v2390 .sw-9{animation-delay:9.2s}
+.ancestral-golden-aura-v2390 .golden-dust{position:absolute;top:24%;left:50%;width:2.5px;height:2.5px;border-radius:50%;background:radial-gradient(circle,#fffef0 0 18%,#ffe29a 38%,rgba(225,165,54,.15) 75%);box-shadow:0 0 4px 1px rgba(255,245,204,.95),0 0 10px 3px rgba(255,203,93,.72),0 0 20px 5px rgba(255,177,55,.3);opacity:0;animation:ancestralMetalDust2400 12s cubic-bezier(.35,.05,.25,1) infinite;will-change:transform,opacity}
+.ancestral-golden-aura-v2390 .dust-a{--dust-x:-90px;animation-delay:.3s}.ancestral-golden-aura-v2390 .dust-b{--dust-x:0px;animation-delay:1.5s}.ancestral-golden-aura-v2390 .dust-c{--dust-x:90px;animation-delay:2.7s}.ancestral-golden-aura-v2390 .dust-d{--dust-x:-62px;animation-delay:3.9s}.ancestral-golden-aura-v2390 .dust-e{--dust-x:62px;animation-delay:5.1s}.ancestral-golden-aura-v2390 .dust-f{--dust-x:0px;animation-delay:6.3s}
+@keyframes ancestralMistDrift2400{
+0%{transform:translate3d(-50%,0,0) scale(.2);opacity:0}
+9%{opacity:.96}
+28%{transform:translate3d(calc(-50% + var(--dx)*.28 + var(--curve)*.25),calc(var(--dy)*.28),0) scale(.52);opacity:.96}
+52%{transform:translate3d(calc(-50% + var(--dx)*.55 - var(--curve)*.18),calc(var(--dy)*.55),0) scale(.86);opacity:.86}
+76%{transform:translate3d(calc(-50% + var(--dx)*.82 + var(--curve)*.12),calc(var(--dy)*.82),0) scale(1.18);opacity:.48}
+91%{transform:translate3d(calc(-50% + var(--dx)*.96),calc(var(--dy)*.96),0) scale(1.34);opacity:.16}
+100%{transform:translate3d(calc(-50% + var(--dx)),var(--dy),0) scale(1.4);opacity:0}
+}
+@keyframes ancestralMetalDust2400{
+0%,8%{transform:translate3d(0,0,0) scale(.2);opacity:0}
+24%{opacity:.9}
+48%{transform:translate3d(calc(var(--dust-x)*.42),-42px,0) scale(1);opacity:.82}
+72%{transform:translate3d(calc(var(--dust-x)*.82),-88px,0) scale(.82);opacity:.62}
+100%{transform:translate3d(var(--dust-x),-142px,0) scale(.1);opacity:0}
+}
+@keyframes ancestralMistGlow2400{0%,100%{opacity:.16;transform:translate(-50%,-50%) scale(.86)}50%{opacity:.48;transform:translate(-50%,-50%) scale(1.2)}}
+@media(max-width:620px){.ancestral-golden-aura-v2390 .golden-word{font-size:clamp(15px,4.2vw,20px)}.ancestral-golden-aura-v2390 .sw-1,.ancestral-golden-aura-v2390 .sw-4,.ancestral-golden-aura-v2390 .sw-7{--dx:-76px;--dy:-78px}.ancestral-golden-aura-v2390 .sw-3,.ancestral-golden-aura-v2390 .sw-6,.ancestral-golden-aura-v2390 .sw-9{--dx:76px;--dy:-78px}.ancestral-golden-aura-v2390 .sw-2,.ancestral-golden-aura-v2390 .sw-5,.ancestral-golden-aura-v2390 .sw-8{--dy:-112px}}
+@media(prefers-reduced-motion:reduce){.ancestral-golden-aura-v2390 .golden-word,.ancestral-golden-aura-v2390 .golden-dust,.ancestral-golden-aura-v2390:before{animation-duration:12s}}
+</style>
+
 <script id="v135-independent-altar-controller">
 (function(){
  const player=document.getElementById('musicPlayer');
@@ -5972,6 +6005,14 @@ body > main {
  function paint(el,on){
   if(!el)return;
   el.classList.toggle('is-incense-burning',on);el.classList.toggle('burning',on);
+  // V2397: chữ Vạn xuất hiện từ từ, chia ba hướng, lớn dần rồi tan biến; độc lập theo từng bàn thờ.
+  const effectHost=el.matches('.altar-card-v84')?(el.querySelector('.altar-photo-frame-v84')||el):el;
+  let golden=effectHost.querySelector(':scope > .ancestral-golden-aura-v2390');
+  if(on&&!golden){
+   golden=document.createElement('div');golden.className='ancestral-golden-aura-v2390';golden.setAttribute('aria-hidden','true');
+   golden.innerHTML='<span class="golden-word sw-1">卍</span><span class="golden-word sw-2">卍</span><span class="golden-word sw-3">卍</span><span class="golden-word sw-4">卍</span><span class="golden-word sw-5">卍</span><span class="golden-word sw-6">卍</span><span class="golden-word sw-7">卍</span><span class="golden-word sw-8">卍</span><span class="golden-word sw-9">卍</span><i class="golden-dust dust-a"></i><i class="golden-dust dust-b"></i><i class="golden-dust dust-c"></i><i class="golden-dust dust-d"></i><i class="golden-dust dust-e"></i><i class="golden-dust dust-f"></i><i class="golden-dust dust-a"></i><i class="golden-dust dust-c"></i>';
+   effectHost.appendChild(golden);
+  }else if(!on&&golden){golden.remove();}
   if(el.matches('.memorial-person-row')){
    const b=el.querySelector('[data-deceased-incense]');
    const name=el.querySelector('.memorial-person-info strong')?.textContent?.trim()||'tổ tiên';
