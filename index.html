@@ -4226,7 +4226,11 @@ musicReload().catch(console.error);
  }
  function offer(kind,label){const d=read();d[kind]=(d[kind]||0)+1;if(save(d)){render();alert(label+' thành kính. Xin kính dâng tổ tiên.');}}
  const ritualStatus=()=>el('altarMusicStatus');
- const ritualAudio=document.getElementById('musicPlayer');
+ // Audio riêng cho bàn thờ, tách hoàn toàn khỏi Kho âm nhạc.
+ const ritualAudio=new Audio();
+ ritualAudio.id='altarDedicatedAudio';
+ ritualAudio.preload='auto';
+ ritualAudio.loop=true;
  window.__altarRitualAudio=ritualAudio;
  if(ritualAudio){
   ritualAudio.preload='auto';
@@ -6023,10 +6027,13 @@ body > main {
 
 <script id="v135-independent-altar-controller">
 (function(){
- const player=document.getElementById('musicPlayer');
+ // Chỉ phát nhạc phòng thờ bằng Audio riêng, không dùng trình phát Kho âm nhạc.
+ const player=window.__altarRitualAudio;
  const status=document.getElementById('altarMusicStatus');
  if(!player)return;
  const audioSrc=new URL('nhac-phong-tho-ban-full.mp3',document.baseURI).href;
+ player.src=audioSrc;
+ player.loop=true;
  const active=new Map();
  let suppressPause=false, starting=false;
  function keyOf(el){
@@ -6110,7 +6117,7 @@ body > main {
   if(!player.paused)return;starting=true;
   try{
    if(!player.src||!player.src.includes('nhac-phong-tho-ban-full.mp3')){suppressPause=true;player.pause();player.src=audioSrc;player.load();suppressPause=false;}
-   player.loop=false;const p=player.play();if(p&&p.then)await p;
+   player.loop=true;const p=player.play();if(p&&p.then)await p;
   }catch(e){suppressPause=false;stopAll('Không phát được nhạc phòng thờ. Vui lòng kiểm tra tệp nhạc.');}
   finally{starting=false;}
  }
@@ -6136,7 +6143,7 @@ body > main {
   const nav=e.target.closest('#nav [data-view]');
   if(nav&&nav.getAttribute('data-view')!=='altar'&&active.size)stopAll('Đã dừng nhạc và hương khi rời khu vực bàn thờ.');
  },true);
- player.addEventListener('ended',()=>{if(active.size)stopAll('Nhạc đã phát hết; các khu vực đang dâng hương đã tắt.');},true);
+ player.addEventListener('ended',()=>{if(active.size){try{player.currentTime=0;player.play();}catch(e){stopAll('Không thể lặp nhạc phòng thờ.');}}},true);
  player.addEventListener('pause',()=>{if(active.size&&!suppressPause&&!starting)stopAll('Nhạc đã dừng; các khu vực đang dâng hương đã tắt.');},true);
  player.addEventListener('error',()=>{if(active.size)stopAll('Nhạc bị gián đoạn; các khu vực đang dâng hương đã tắt.');},true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active.size)stopAll('Đã dừng nhạc và hương khi rời trang.');});
