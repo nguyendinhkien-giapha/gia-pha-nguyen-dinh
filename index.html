@@ -2583,13 +2583,7 @@ body > #welcomeFireworks { visibility: visible !important; }
  font-size:11px;white-space:normal!important;text-align:left;line-height:1.25!important;
 }
 .member-list-table .muted-dash{color:#c2b49e}
-.status-pill{
- display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;
- font-size:10.5px;font-weight:750;white-space:nowrap;background:#eaf5ed;color:#267244;
-}
-.status-pill i{width:7px;height:7px;border-radius:50%;background:#35a765;display:inline-block}
-.status-pill.dead{background:#f8e9e6;color:#a33126}
-.status-pill.dead i{background:#c94a3d}
+.status-pill{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;padding:0;border-radius:0;font-size:14px;font-weight:750;white-space:nowrap;background:transparent;color:#21804b;text-shadow:0 1px 1px rgba(0,0,0,.12)} .status-pill.dead{background:transparent;color:#b3261e} .status-pill.alive{color:#21804b}
 .member-list-table .cell-actions{white-space:nowrap!important}
 .member-actions-main{display:flex;justify-content:center;gap:4px;margin-bottom:3px}
 .member-actions-main button{
@@ -3499,7 +3493,7 @@ function render(){
    <td class="cell-zodiac">${birthCanChiDisplay(m.birthCanChi)||dash}</td>
    <td class="cell-death">${deathInfo}</td>
    <td class="cell-age">${esc(calcAgeText(m)||'—')}</td>
-   <td class="cell-status"><span class="status-pill ${isDead?'dead':'alive'}"><i></i>${isDead?'Đã mất':'Đang sống'}</span></td>
+   <td class="cell-status"><span class="status-pill ${isDead?'dead':'alive'}">${isDead?'🔴':'🟢'} ${isDead?'Đã mất':'Living'}</span></td>
    <td class="cell-actions"><div class="member-actions-main"><button type="button" title="Sửa thành viên" aria-label="Sửa" onclick="editMember('${m.id}')">✏️</button><button type="button" title="Xóa thành viên" aria-label="Xóa" onclick="deleteOne('${m.id}')">🗑️</button></div><span class="member-order-actions"><button type="button" title="Chèn phía trên" aria-label="Chèn phía trên" onclick="insertMemberAt('${m.id}',0)">＋↑</button><button type="button" title="Chèn phía dưới" aria-label="Chèn phía dưới" onclick="insertMemberAt('${m.id}',1)">＋↓</button><button type="button" title="Đưa lên" aria-label="Đưa lên" onclick="moveMember('${m.id}',-1)" ${members.indexOf(m)<=0?'disabled':''}>⬆️</button><button type="button" title="Đưa xuống" aria-label="Đưa xuống" onclick="moveMember('${m.id}',1)" ${members.indexOf(m)>=members.length-1?'disabled':''}>⬇️</button></span></td>
   </tr>`;
  }).join('');
