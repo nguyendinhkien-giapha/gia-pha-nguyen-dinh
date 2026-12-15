@@ -2521,6 +2521,189 @@ body > #welcomeFireworks { visibility: visible !important; }
   object-fit:contain!important;
 }
 </style>
+
+<style id="v2425-smart-member-list-design">
+/* Danh sách thành viên: ít cột hơn, thông tin liên quan được gom nhóm, dễ quét mắt. */
+.table-wrap{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ overflow-x:auto!important;overflow-y:visible!important;
+ background:transparent!important;
+}
+.member-list-table{
+ width:100%!important;min-width:1120px!important;table-layout:fixed!important;
+ border-collapse:separate!important;border-spacing:0!important;
+ font-size:12px!important;line-height:1.35!important;
+}
+.member-list-table thead th{
+ position:sticky!important;top:0!important;z-index:4!important;
+ padding:12px 8px!important;background:#f3e7cf!important;
+ color:#69401f!important;font-size:11px!important;font-weight:800!important;
+ letter-spacing:.02em!important;border-top:0!important;border-left:0!important;border-right:0!important;
+ border-bottom:2px solid #d7bd8d!important;
+}
+.member-list-table tbody tr{height:72px!important;background:#fffdf8!important;transition:background .15s ease}
+.member-list-table tbody tr:nth-child(even){background:#fbf5e9!important}
+.member-list-table tbody tr:hover{background:#fff0d2!important}
+.member-list-table tbody td{
+ height:72px!important;min-height:72px!important;box-sizing:border-box!important;
+ padding:9px 8px!important;vertical-align:middle!important;
+ border-left:0!important;border-right:0!important;border-bottom:1px solid #eadfc9!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+.member-list-table .col-check{width:38px}
+.member-list-table .col-no{width:48px}
+.member-list-table .col-person{width:190px}
+.member-list-table .col-branch{width:145px}
+.member-list-table .col-birth{width:145px}
+.member-list-table .col-zodiac{width:145px}
+.member-list-table .col-death{width:145px}
+.member-list-table .col-age{width:88px}
+.member-list-table .col-status{width:112px}
+.member-list-table .col-actions{width:125px}
+.member-list-table .cell-no{color:#8b765b;font-weight:700}
+.member-list-table .cell-person{text-align:left!important}
+.member-list-table .cell-person strong,.member-list-table .cell-branch strong{
+ display:block;color:#35291f;font-size:13px;font-weight:750;line-height:1.35;
+}
+.member-list-table .cell-person small,.member-list-table .cell-branch small,
+.member-list-table .cell-birth small,.member-list-table .date-secondary{
+ display:block;margin-top:3px;color:#88745d;font-size:10.5px;line-height:1.3;
+}
+.member-list-table .cell-branch{text-align:left!important}
+.member-list-table .cell-birth strong,.member-list-table .date-primary{
+ display:block;color:#493421;font-size:12px;font-weight:700;
+}
+.member-list-table .cell-zodiac .birth-zodiac{
+ min-height:44px!important;gap:6px!important;white-space:normal!important;
+}
+.member-list-table .cell-zodiac .birth-zodiac img{
+ width:38px!important;height:38px!important;flex:0 0 38px!important;
+}
+.member-list-table .cell-zodiac .birth-zodiac span{
+ font-size:11px;white-space:normal!important;text-align:left;line-height:1.25!important;
+}
+.member-list-table .muted-dash{color:#c2b49e}
+.status-pill{
+ display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;
+ font-size:10.5px;font-weight:750;white-space:nowrap;background:#eaf5ed;color:#267244;
+}
+.status-pill i{width:7px;height:7px;border-radius:50%;background:#35a765;display:inline-block}
+.status-pill.dead{background:#f8e9e6;color:#a33126}
+.status-pill.dead i{background:#c94a3d}
+.member-list-table .cell-actions{white-space:nowrap!important}
+.member-actions-main{display:flex;justify-content:center;gap:4px;margin-bottom:3px}
+.member-actions-main button{
+ width:30px;height:30px;border:1px solid #e6d8bf!important;border-radius:7px!important;
+ background:#fffaf0!important;font-size:14px!important;padding:2px!important;
+}
+.member-list-table .member-order-actions{gap:2px}
+.member-list-table .member-order-actions button{min-width:23px;min-height:23px;font-size:12px!important}
+#tableTitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#count{font-size:11px!important;opacity:.9}
+@media(max-width:900px){
+ .member-list-table{min-width:1040px!important}
+ .member-list-table tbody td{height:68px!important;min-height:68px!important}
+}
+@media(max-width:600px){
+ .member-list-table{min-width:1020px!important;font-size:11px!important}
+ .member-list-table thead th{padding:10px 6px!important}
+ .member-list-table tbody td{padding:8px 6px!important}
+ .member-list-table .cell-person strong{font-size:12px}
+}
+</style>
+
+
+
+
+
+<style id="v2428-footer-bottom-flex-final">
+html{min-height:100%!important;height:100%!important}
+body{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ height:auto!important;
+ min-height:100vh!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+}
+body > header.hero{flex:0 0 auto!important}
+body > nav#nav{flex:0 0 auto!important}
+body > main{
+ flex:1 0 auto!important;
+ min-height:0!important;
+ display:flex!important;
+ flex-direction:column!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+}
+body > main > .footer{
+ margin-top:auto!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+}
+body > .copyright-screen{
+ flex:0 0 auto!important;
+ margin:0!important;
+ padding:8px 0 10px!important;
+ width:100%!important;
+ text-align:center!important;
+ box-sizing:border-box!important;
+}
+@media(max-width:768px){
+ body{min-height:100dvh!important}
+ body > main{flex:1 0 auto!important}
+}
+</style>
+
+<style id="v2429-stats-footer-pin-to-viewport">
+/* Trang Tổng quan ít nội dung: ghim câu đối và bản quyền xuống đáy vùng hiển thị. */
+body.stats-view{
+ padding-bottom:112px!important;
+}
+body.stats-view > main > .footer{
+ position:fixed!important;
+ left:15px!important;
+ right:15px!important;
+ bottom:42px!important;
+ width:calc(100% - 30px)!important;
+ margin:0!important;
+ z-index:30!important;
+}
+body.stats-view > .copyright-screen{
+ position:fixed!important;
+ left:0!important;
+ right:0!important;
+ bottom:5px!important;
+ width:100%!important;
+ margin:0!important;
+ padding:7px 0!important;
+ z-index:31!important;
+ background:#f2ecdc!important;
+}
+@media(max-width:768px){
+ body.stats-view{padding-bottom:108px!important}
+ body.stats-view > main > .footer{left:8px!important;right:8px!important;width:calc(100% - 16px)!important;bottom:42px!important}
+ body.stats-view > .copyright-screen{bottom:4px!important}
+}
+</style>
+
+<style id="v2430-hide-quick-search-box">
+/* Ẩn ô tìm kiếm nhanh phía trên danh sách; giữ nguyên bộ lọc bên trái và các chức năng khác. */
+#search.search,
+input#search {
+  display:none!important;
+  visibility:hidden!important;
+  height:0!important;
+  min-height:0!important;
+  width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
+</style>
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
@@ -2558,8 +2741,13 @@ body > #welcomeFireworks { visibility: visible !important; }
 <button class="btn red" id="resetBtn">↺ Đặt lại bộ lọc</button>
 </div></section>
 
-</aside><section class="panel"><h3 id="tableTitle">♧ DANH SÁCH THÀNH VIÊN DÒNG HỌ NGUYỄN ĐÌNH <span id="count" style="float:right;font-size:12px;font-weight:400"></span></h3>
-<div class="table-wrap"><table><thead><tr class="group-head"><th rowspan="2"><input type="checkbox" id="selectAll" title="Chọn tất cả trên danh sách đang lọc"></th><th rowspan="2">STT</th><th rowspan="2">Họ và tên</th><th rowspan="2">Danh xưng</th><th rowspan="2">Đời thứ</th><th colspan="4" class="birth-group">Thông tin ngày sinh</th><th rowspan="2">Can chi sinh</th><th colspan="2" class="birth-group">Thông tin năm mất</th><th rowspan="2">Can chi mất</th><th rowspan="2">Tuổi</th><th rowspan="2">Trạng thái</th><th rowspan="2">Thao tác</th></tr><tr class="sub-head"><th>Tháng</th><th>Thứ</th><th>Dương lịch</th><th>Âm lịch</th><th>Dương lịch</th><th>Âm lịch</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Chưa có thành viên phù hợp. Bấm “Thêm thành viên” để bắt đầu.</div></div>
+</aside><section class="panel"><h3 id="tableTitle"><span>♧ DANH SÁCH THÀNH VIÊN DÒNG HỌ NGUYỄN ĐÌNH</span><span id="count" style="font-size:12px;font-weight:400"></span></h3>
+<div class="table-wrap"><table class="member-list-table"><thead><tr>
+<th class="col-check"><input type="checkbox" id="selectAll" title="Chọn tất cả thành viên đang lọc"></th>
+<th class="col-no">STT</th><th class="col-person">Thành viên</th><th class="col-branch">Chi họ / Đời</th>
+<th class="col-birth">Ngày sinh</th><th class="col-zodiac">Can chi sinh</th><th class="col-death">Thông tin mất</th>
+<th class="col-age">Tuổi</th><th class="col-status">Trạng thái</th><th class="col-actions">Thao tác</th>
+</tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Chưa có thành viên phù hợp. Bấm “Thêm thành viên” để bắt đầu.</div></div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;flex-wrap:wrap"><small id="pageInfo">0 thành viên</small><div style="display:flex;gap:5px"><button type="button" class="btn gray" id="prev">‹ Trước</button><button type="button" class="btn gray" id="next">Sau ›</button></div></div></section></div>
 
 
@@ -3270,7 +3458,53 @@ function birthCanChiDisplay(value){
  const iconSize=40;
  return `<span class="birth-zodiac" style="display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;white-space:nowrap;vertical-align:middle"><img src="${ZODIAC_IMAGE_DATA[animal[0]]}" alt="${animal[1]}" title="${animal[1]}" loading="eager" decoding="async" style="display:inline-block;width:${iconSize}px;height:${iconSize}px;object-fit:contain;vertical-align:middle;flex:0 0 ${iconSize}px;image-rendering:auto;filter:drop-shadow(0 1px 1px rgba(70,35,10,.18))"><span style="display:inline-block;font-weight:600;line-height:1.2">${esc(text)}</span></span>`;
 }
-function render(){let data=filtered(),size=+document.getElementById('pageSize').value||10,max=Math.max(1,Math.ceil(data.length/size));if(page>max)page=max;let start=(page-1)*size,view=data.slice(start,start+size);document.getElementById('rows').innerHTML=view.map((m,i)=>`<tr><td><input type="checkbox" aria-label="Chọn ${esc(m.name)}" ${selected.has(m.id)?'checked':''} onchange="toggle('${m.id}',this.checked)"></td><td>${start+i+1}</td><td class="name">${esc(m.name)}</td><td>${esc(m.relation)}</td><td>${esc(m.generation ? (/^đời\s*thứ/i.test(String(m.generation).trim()) ? String(m.generation).trim() : `Đời thứ ${String(m.generation).trim()}`) : '')}</td><td>${esc(birthMonth(m.birthSolar))}</td><td>${esc(birthWeekday(m.birthSolar))}</td><td>${esc(formatSolar(m.birthSolar))}</td><td>${esc(birthLunarDisplay(m))}</td><td>${birthCanChiDisplay(m.birthCanChi)}</td><td>${esc(formatSolar(m.deathSolar))}</td><td>${esc(formatSolar(m.deathLunar))}</td><td>${esc(deathCanChi(m))}</td><td>${esc(calcAgeText(m))}</td><td class="status ${calcStatus(m)==='Đã mất'?'dead':'alive'}">${calcStatus(m)==='Đã mất'?'🔴':'🟢'} ${calcStatus(m)}</td><td class="actions"><button title="Sửa" onclick="editMember('${m.id}')">✏️</button><button title="Xóa" onclick="deleteOne('${m.id}')">🗑️</button><span class="member-order-actions"><button title="Chèn thành viên phía trên" aria-label="Chèn phía trên" onclick="insertMemberAt('${m.id}',0)">＋↑</button><button title="Chèn thành viên phía dưới" aria-label="Chèn phía dưới" onclick="insertMemberAt('${m.id}',1)">＋↓</button><button title="Đưa thành viên lên" aria-label="Đưa lên" onclick="moveMember('${m.id}',-1)" ${members.indexOf(m)<=0?'disabled':''}>⬆️</button><button title="Đưa thành viên xuống" aria-label="Đưa xuống" onclick="moveMember('${m.id}',1)" ${members.indexOf(m)>=members.length-1?'disabled':''}>⬇️</button></span></td></tr>`).join('');document.getElementById('empty').hidden=!!view.length;document.getElementById('count').textContent=`${data.length} / ${members.length} thành viên`;document.getElementById('pageInfo').textContent=`Hiển thị ${data.length?start+1:0}–${Math.min(start+size,data.length)} / ${data.length}`;document.getElementById('prev').disabled=page<=1;document.getElementById('next').disabled=page>=max;document.getElementById('total').textContent=members.length;document.getElementById('alive').textContent=members.filter(m=>calcStatus(m)==='Living').length;const elderlyCount=members.filter(m=>calcStatus(m)==='Living'&&memberAge(m)!==null&&memberAge(m)>=60).length;document.getElementById('elderly').textContent=elderlyCount;document.getElementById('dead').textContent=members.filter(m=>calcStatus(m)==='Đã mất').length;document.getElementById('anniv').textContent=members.filter(m=>m.deathLunar).length;document.getElementById('birth').textContent=members.filter(m=>m.birthSolar||m.birthLunar).length;syncSelectAll();let old=document.getElementById('branch').value,branches=[...new Set(members.map(m=>m.branch).filter(Boolean))];document.getElementById('branch').innerHTML='<option value="">Tất cả chi họ</option>'+branches.map(x=>`<option value="${esc(x)}">${esc(x==='Nguyễn Thái Sơn'?'Nguyễn Thị Kim Oanh':x)}</option>${x==='Nguyễn Đình Khê'?'<option value="__LIEM__">Nguyễn Đình Liêm</option>':''}`).join('')+(branches.includes('Nguyễn Đình Khê')?'':'<option value="__LIEM__">Nguyễn Đình Liêm</option>');document.getElementById('branch').value=(old==='__LIEM__'||branches.includes(old))?old:'';let pb=document.getElementById('printBranchBtn');pb.hidden=!document.getElementById('branch').value;pb.textContent=pb.hidden?'🖨 In đại gia đình':`🖨 In đại gia đình ${document.getElementById('branch').value==='__LIEM__'?'Nguyễn Đình Liêm':document.getElementById('branch').value}`;renderUpcoming()}
+function render(){
+ let data=filtered(),size=+document.getElementById('pageSize').value||10,max=Math.max(1,Math.ceil(data.length/size));
+ if(page>max)page=max;
+ let start=(page-1)*size,view=data.slice(start,start+size);
+ const dash='<span class="muted-dash">—</span>';
+ document.getElementById('rows').innerHTML=view.map((m,i)=>{
+  const relation=esc(m.relation||'Thành viên');
+  const generation=m.generation?(/^đời\\s*thứ/i.test(String(m.generation).trim())?String(m.generation).trim():`Đời thứ ${String(m.generation).trim()}`):'Chưa rõ đời';
+  const branch=m.branch?esc(m.branch):'Chưa phân chi họ';
+  const birthSolar=m.birthSolar?esc(formatSolar(m.birthSolar)):dash;
+  const birthLunar=(m.birthLunar||m.birthSolar)?esc(birthLunarDisplay(m)):dash;
+  const weekday=m.birthSolar?esc(birthWeekday(m.birthSolar)):'';
+  const deathSolar=m.deathSolar?esc(formatSolar(m.deathSolar)):'';
+  const deathLunar=m.deathLunar?esc(formatSolar(m.deathLunar)):'';
+  const deathInfo=(deathSolar||deathLunar)?`<div class="date-primary">${deathSolar||dash}</div><div class="date-secondary">${deathLunar?`Âm lịch ${deathLunar}`:''}</div><div class="date-secondary">${esc(deathCanChi(m)||'')}</div>`:dash;
+  const status=calcStatus(m),isDead=status==='Đã mất';
+  return `<tr>
+   <td class="cell-check"><input type="checkbox" aria-label="Chọn ${esc(m.name)}" ${selected.has(m.id)?'checked':''} onchange="toggle('${m.id}',this.checked)"></td>
+   <td class="cell-no">${start+i+1}</td>
+   <td class="cell-person"><strong>${esc(m.name||'Chưa có tên')}</strong><small>${relation}</small></td>
+   <td class="cell-branch"><strong>${branch}</strong><small>${esc(generation)}</small></td>
+   <td class="cell-birth"><strong>${birthSolar}</strong><small>${birthLunar!==dash?`Âm lịch ${birthLunar}`:''}</small><small>${weekday}</small></td>
+   <td class="cell-zodiac">${birthCanChiDisplay(m.birthCanChi)||dash}</td>
+   <td class="cell-death">${deathInfo}</td>
+   <td class="cell-age">${esc(calcAgeText(m)||'—')}</td>
+   <td class="cell-status"><span class="status-pill ${isDead?'dead':'alive'}"><i></i>${isDead?'Đã mất':'Đang sống'}</span></td>
+   <td class="cell-actions"><div class="member-actions-main"><button type="button" title="Sửa thành viên" aria-label="Sửa" onclick="editMember('${m.id}')">✏️</button><button type="button" title="Xóa thành viên" aria-label="Xóa" onclick="deleteOne('${m.id}')">🗑️</button></div><span class="member-order-actions"><button type="button" title="Chèn phía trên" aria-label="Chèn phía trên" onclick="insertMemberAt('${m.id}',0)">＋↑</button><button type="button" title="Chèn phía dưới" aria-label="Chèn phía dưới" onclick="insertMemberAt('${m.id}',1)">＋↓</button><button type="button" title="Đưa lên" aria-label="Đưa lên" onclick="moveMember('${m.id}',-1)" ${members.indexOf(m)<=0?'disabled':''}>⬆️</button><button type="button" title="Đưa xuống" aria-label="Đưa xuống" onclick="moveMember('${m.id}',1)" ${members.indexOf(m)>=members.length-1?'disabled':''}>⬇️</button></span></td>
+  </tr>`;
+ }).join('');
+ document.getElementById('empty').hidden=!!view.length;
+ document.getElementById('count').textContent=`${data.length} / ${members.length} thành viên`;
+ document.getElementById('pageInfo').textContent=`Hiển thị ${data.length?start+1:0}–${Math.min(start+size,data.length)} / ${data.length}`;
+ document.getElementById('prev').disabled=page<=1;document.getElementById('next').disabled=page>=max;
+ document.getElementById('total').textContent=members.length;
+ document.getElementById('alive').textContent=members.filter(m=>calcStatus(m)==='Living').length;
+ const elderlyCount=members.filter(m=>calcStatus(m)==='Living'&&memberAge(m)!==null&&memberAge(m)>=60).length;
+ document.getElementById('elderly').textContent=elderlyCount;
+ document.getElementById('dead').textContent=members.filter(m=>calcStatus(m)==='Đã mất').length;
+ document.getElementById('anniv').textContent=members.filter(m=>m.deathLunar).length;
+ document.getElementById('birth').textContent=members.filter(m=>m.birthSolar||m.birthLunar).length;
+ syncSelectAll();
+ let old=document.getElementById('branch').value,branches=[...new Set(members.map(m=>m.branch).filter(Boolean))];
+ document.getElementById('branch').innerHTML='<option value="">Tất cả chi họ</option>'+branches.map(x=>`<option value="${esc(x)}">${esc(x==='Nguyễn Thái Sơn'?'Nguyễn Thị Kim Oanh':x)}</option>${x==='Nguyễn Đình Khê'?'<option value="__LIEM__">Nguyễn Đình Liêm</option>':''}`).join('')+(branches.includes('Nguyễn Đình Khê')?'':'<option value="__LIEM__">Nguyễn Đình Liêm</option>');
+ document.getElementById('branch').value=(old==='__LIEM__'||branches.includes(old))?old:'';
+ let pb=document.getElementById('printBranchBtn');pb.hidden=!document.getElementById('branch').value;pb.textContent=pb.hidden?'🖨 In đại gia đình':`🖨 In đại gia đình ${document.getElementById('branch').value==='__LIEM__'?'Nguyễn Đình Liêm':document.getElementById('branch').value}`;
+ renderUpcoming();
+}
 window.toggle=(id,v)=>{v?selected.add(id):selected.delete(id);syncSelectAll()};
 function syncSelectAll(){const data=filtered(),box=document.getElementById('selectAll');if(!box)return;box.checked=data.length>0&&data.every(m=>selected.has(m.id));box.indeterminate=data.some(m=>selected.has(m.id))&&!box.checked}
 document.getElementById('selectAll').addEventListener('change',e=>{filtered().forEach(m=>e.target.checked?selected.add(m.id):selected.delete(m.id));render()});
@@ -3683,7 +3917,7 @@ document.getElementById('treeExportPdf')?.addEventListener('click',()=>{document
 document.getElementById('treePrint')?.addEventListener('click',printFamilyTree);
 
 
-function showView(v){if(v!=='altar'){const a=window.__altarRitualAudio;if(a&&!a.paused){a.pause();a.currentTime=0;}const s=document.getElementById('altarMusicStatus');if(s)s.textContent='Nhạc đã dừng khi rời bàn thờ';}const panels={calendar:['upcomingPanel','familyReminderPanel'],map:['mapPanel'],tuvi:['tuviPanel'],music:['musicPanel'],altar:['altarPanel'],memorial:['memorialPanel'],anomalies:['anomaliesPanel'],cemetery:['cemeteryPanel'],portal:['portalPanel'],guide:['guidePanel'],tree:['treePanel']};document.querySelector('.layout').hidden=v!=='members';document.querySelector('.toolbar').hidden=v!=='members';document.getElementById('statsCards').hidden=v!=='stats';Object.values(panels).flat().forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true});(panels[v]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=false});if(v==='memorial')renderOnlineMemorials();if(v==='tree')renderFamilyTree();if(v==='calendar')renderUpcoming();if(v==='map')renderMap();if(v==='music')renderMusic();if(v==='anomalies')runAudit();if(v==='cemetery')renderCemeteries();if(v==='portal')renderTasks();if(v==='backup'){document.getElementById('jsonBtn').click();return}const target=(panels[v]&&document.getElementById(panels[v][0]))||(v==='stats'?document.getElementById('statsCards'):document.querySelector('.layout'));if(window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches){target.scrollIntoView({behavior:'smooth',block:'start'})}}
+function showView(v){document.body.classList.toggle('stats-view',v==='stats');if(v!=='altar'){const a=window.__altarRitualAudio;if(a&&!a.paused){a.pause();a.currentTime=0;}const s=document.getElementById('altarMusicStatus');if(s)s.textContent='Nhạc đã dừng khi rời bàn thờ';}const panels={calendar:['upcomingPanel','familyReminderPanel'],map:['mapPanel'],tuvi:['tuviPanel'],music:['musicPanel'],altar:['altarPanel'],memorial:['memorialPanel'],anomalies:['anomaliesPanel'],cemetery:['cemeteryPanel'],portal:['portalPanel'],guide:['guidePanel'],tree:['treePanel']};document.querySelector('.layout').hidden=v!=='members';document.querySelector('.toolbar').hidden=v!=='members';document.getElementById('statsCards').hidden=v!=='stats';Object.values(panels).flat().forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true});(panels[v]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=false});if(v==='memorial')renderOnlineMemorials();if(v==='tree')renderFamilyTree();if(v==='calendar')renderUpcoming();if(v==='map')renderMap();if(v==='music')renderMusic();if(v==='anomalies')runAudit();if(v==='cemetery')renderCemeteries();if(v==='portal')renderTasks();if(v==='backup'){document.getElementById('jsonBtn').click();return}const target=(panels[v]&&document.getElementById(panels[v][0]))||(v==='stats'?document.getElementById('statsCards'):document.querySelector('.layout'));if(window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches){target.scrollIntoView({behavior:'smooth',block:'start'})}}
 window.__userSelectedView = false;
 document.querySelectorAll('#nav button[data-view]').forEach(b=>{
   b.type='button';
@@ -6356,7 +6590,7 @@ body > main {
 
 
 
-\n\n<!-- V2403: phục hồi đủ dữ liệu gia phả và nút thắp hương trước Mùng 1 / hôm Rằm. -->
+<!-- V2403: phục hồi đủ dữ liệu gia phả và nút thắp hương trước Mùng 1 / hôm Rằm. -->
 <style id="v2403-seasonal-incense-button-style">
 #altarIncenseRoom[data-v2403-seasonal="1"]{
   box-sizing:border-box!important;
