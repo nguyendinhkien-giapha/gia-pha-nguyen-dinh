@@ -1,6 +1,0 @@
-GIA PHA NGUYEN DINH V112 - BAN GITHUB PAGES
-
-Mo offline: mo index.html bang Chrome/Edge. Khi mo offline, phan mem dung data/gia-pha.js lam du lieu du phong.
-Dang GitHub Pages: xem HUONG_DAN_GITHUB_PAGES.txt.
-Du lieu chung: tren website, bam 'Xuat du lieu GitHub', sau do thay tep data/gia-pha.json tren GitHub va commit.
-Goi nay giu lai ban sao luu JSON goc co 134 thanh vien, MP3 phong tho va cac anh can thiet.
