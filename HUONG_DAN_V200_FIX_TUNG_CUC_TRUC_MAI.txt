@@ -1,9 +1,0 @@
-OANH? / GIA PHẢ NGUYỄN ĐÌNH – V200
-
-Đã xử lý phần ảnh Tùng – Cúc – Trúc – Mai trên màn hình chào mừng:
-- Ép ảnh nền hiển thị rõ, không bị CSS khác ẩn hoặc làm trong suốt.
-- Máy tính dùng ảnh ngang; điện thoại dùng ảnh dọc.
-- Dùng object-fit: contain để giữ trọn bộ Tùng – Cúc – Trúc – Mai, tránh cắt mất các nhành cây/hoa ở mép ảnh.
-- Giữ nguyên dữ liệu gia phả, ảnh, nhạc và các chức năng khác trong bản V199.
-
-Cập nhật GitHub Pages: giải nén ZIP, tải toàn bộ nội dung bên trong lên đúng thư mục gốc repository và cho phép ghi đè index.html. Giữ nguyên thư mục assets và các tệp JSON.
