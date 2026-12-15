@@ -2477,6 +2477,50 @@ body > #welcomeFireworks { visibility: visible !important; }
   }
 }
 </style>
+
+<style id="v2423-pagination-no-zoom">
+#prev,#next{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:none!important}
+@media(max-width:767px){
+ #prev,#next{font-size:16px!important;line-height:1.25!important;min-height:42px!important;zoom:1!important}
+}
+</style>
+
+<style id="v2424-member-list-no-inner-scroll-uniform-rows">
+/* Bỏ thanh cuộn dọc bên trong bảng; để trang cuộn tự nhiên. Vẫn giữ vuốt ngang khi bảng rộng. */
+.table-wrap{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:visible!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+/* Mọi hàng thành viên có cùng chiều cao, kể cả khi không có hình Can Chi/con giáp. */
+.table-wrap > table tbody#rows tr{
+  height:56px!important;
+}
+.table-wrap > table tbody#rows td{
+  height:56px!important;
+  min-height:56px!important;
+  box-sizing:border-box!important;
+  vertical-align:middle!important;
+}
+.table-wrap > table tbody#rows td:nth-child(10){
+  vertical-align:middle!important;
+}
+.table-wrap > table tbody#rows td .birth-zodiac{
+  min-height:40px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  vertical-align:middle!important;
+}
+.table-wrap > table tbody#rows td .birth-zodiac img{
+  width:36px!important;
+  height:36px!important;
+  object-fit:contain!important;
+}
+</style>
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
@@ -2510,13 +2554,13 @@ body > #welcomeFireworks { visibility: visible !important; }
 <label>Đời thứ<select id="generationFilter"><option value="">Tất cả các đời</option><option value="1">Đời thứ 1</option><option value="2">Đời thứ 2</option><option value="3">Đời thứ 3</option><option value="4">Đời thứ 4</option><option value="5">Đời thứ 5</option><option value="6">Đời thứ 6</option><option value="7">Đời thứ 7</option><option value="8">Đời thứ 8</option></select></label>
 <label>Độ tuổi<select id="ageFilter"><option value="">Tất cả độ tuổi</option><option value="60">Từ 60 tuổi trở lên</option><option value="70">Từ 70 tuổi trở lên</option><option value="80">Từ 80 tuổi trở lên</option></select></label>
 <label>Lọc theo tháng sinh<select id="birthMonth"><option value="">Tất cả các tháng</option><option value="1">Tháng 1</option><option value="2">Tháng 2</option><option value="3">Tháng 3</option><option value="4">Tháng 4</option><option value="5">Tháng 5</option><option value="6">Tháng 6</option><option value="7">Tháng 7</option><option value="8">Tháng 8</option><option value="9">Tháng 9</option><option value="10">Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng 12</option></select></label>
-<label>Hiển thị<select id="pageSize"><option selected>12</option><option>20</option><option>50</option><option>100</option></select></label>
+<label>Hiển thị<select id="pageSize"><option selected>10</option><option>20</option><option>50</option><option>100</option></select></label>
 <button class="btn red" id="resetBtn">↺ Đặt lại bộ lọc</button>
 </div></section>
 
 </aside><section class="panel"><h3 id="tableTitle">♧ DANH SÁCH THÀNH VIÊN DÒNG HỌ NGUYỄN ĐÌNH <span id="count" style="float:right;font-size:12px;font-weight:400"></span></h3>
 <div class="table-wrap"><table><thead><tr class="group-head"><th rowspan="2"><input type="checkbox" id="selectAll" title="Chọn tất cả trên danh sách đang lọc"></th><th rowspan="2">STT</th><th rowspan="2">Họ và tên</th><th rowspan="2">Danh xưng</th><th rowspan="2">Đời thứ</th><th colspan="4" class="birth-group">Thông tin ngày sinh</th><th rowspan="2">Can chi sinh</th><th colspan="2" class="birth-group">Thông tin năm mất</th><th rowspan="2">Can chi mất</th><th rowspan="2">Tuổi</th><th rowspan="2">Trạng thái</th><th rowspan="2">Thao tác</th></tr><tr class="sub-head"><th>Tháng</th><th>Thứ</th><th>Dương lịch</th><th>Âm lịch</th><th>Dương lịch</th><th>Âm lịch</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Chưa có thành viên phù hợp. Bấm “Thêm thành viên” để bắt đầu.</div></div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;flex-wrap:wrap"><small id="pageInfo">0 thành viên</small><div style="display:flex;gap:5px"><button class="btn gray" id="prev">‹ Trước</button><button class="btn gray" id="next">Sau ›</button></div></div></section></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;flex-wrap:wrap"><small id="pageInfo">0 thành viên</small><div style="display:flex;gap:5px"><button type="button" class="btn gray" id="prev">‹ Trước</button><button type="button" class="btn gray" id="next">Sau ›</button></div></div></section></div>
 
 
 <section id="treePanel" class="feature-panel" hidden>
@@ -3335,7 +3379,18 @@ function openForm(m){editId=m?.id||null;if(m)pendingInsertIndex=null;buildFields
 window.editMember=id=>openForm(members.find(m=>m.id===id));window.deleteOne=id=>{let m=members.find(x=>x.id===id);if(m&&confirm(`Xóa hồ sơ ${m.name}?`)){members=members.filter(x=>x.id!==id);selected.delete(id);save()}};
 document.getElementById('toggleMemberActions').onclick=()=>setMemberActionsVisible(document.body.classList.contains('member-actions-hidden'));try{setMemberActionsVisible(localStorage.getItem('nguyen_dinh_member_actions_visible')==='1')}catch(e){setMemberActionsVisible(false)}document.getElementById('addBtn').onclick=()=>{pendingInsertIndex=null;openForm(null)};document.getElementById('editBtn').onclick=()=>{if(selected.size!==1)return alert('Hãy chọn đúng một thành viên để sửa.');openForm(members.find(m=>m.id===[...selected][0]))};document.getElementById('deleteBtn').onclick=()=>{if(!selected.size)return alert('Hãy chọn thành viên cần xóa.');if(confirm(`Bạn chắc chắn muốn xóa hàng loạt ${selected.size} hồ sơ đã chọn? Thao tác này không thể hoàn tác.`)){members=members.filter(m=>!selected.has(m.id));selected.clear();save()}};document.getElementById('cancelModal').onclick=()=>{pendingInsertIndex=null;document.getElementById('memberDialog').close()};
 document.getElementById('memberForm').onsubmit=e=>{e.preventDefault();let m={};fields.forEach(([k])=>m[k]=document.getElementById('f_'+k).value.trim());syncDeathCanChi(m);m.age=calcAgeText(m);m.id=editId||('nd_'+Date.now()+'_'+Math.random().toString(36).slice(2,7));if(editId)members=members.map(x=>x.id===editId?m:x);else if(pendingInsertIndex!==null){members.splice(Math.max(0,Math.min(pendingInsertIndex,members.length)),0,m);pendingInsertIndex=null;}else members.push(m);document.getElementById('memberDialog').close();save()};
-['search','branch','status','generationFilter','ageFilter','birthMonth','pageSize'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',()=>{page=1;render()}));document.getElementById('resetBtn').onclick=()=>{['search','branch','status','generationFilter','ageFilter','birthMonth'].forEach(id=>document.getElementById(id).value='');page=1;render()};document.getElementById('prev').onclick=()=>{page--;render()};document.getElementById('next').onclick=()=>{page++;render()};
+['search','branch','status','generationFilter','ageFilter','birthMonth','pageSize'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',()=>{page=1;render()}));document.getElementById('resetBtn').onclick=()=>{['search','branch','status','generationFilter','ageFilter','birthMonth'].forEach(id=>document.getElementById(id).value='');page=1;render()};const prevPageBtn=document.getElementById('prev'),nextPageBtn=document.getElementById('next');
+function changeMemberPage(delta,e){
+ if(e){e.preventDefault();e.stopPropagation();}
+ const data=filtered(),size=+document.getElementById('pageSize').value||10;
+ const max=Math.max(1,Math.ceil(data.length/size));
+ page=Math.max(1,Math.min(max,page+delta));
+ render();
+ /* Bỏ focus khỏi nút phân trang, không thay đổi zoom hay tỷ lệ hiển thị trang. */
+ try{(e&&e.currentTarget||document.activeElement)?.blur()}catch(_){}
+}
+prevPageBtn.addEventListener('click',e=>changeMemberPage(-1,e),{passive:false});
+nextPageBtn.addEventListener('click',e=>changeMemberPage(1,e),{passive:false});
 document.getElementById('printBranchBtn').onclick=()=>{
  const branch=document.getElementById('branch').value;
  if(!branch)return alert('Hãy chọn Gia đình trước khi in đại gia đình.');
