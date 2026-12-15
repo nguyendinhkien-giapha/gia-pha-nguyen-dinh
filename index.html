@@ -2715,27 +2715,40 @@ input#search {
 }
 </style>
 
-<style id="v2435-mobile-show-birth-canchi-text">
-/* V2435: Điện thoại hiển thị đầy đủ chữ Can Chi sinh như PC, không ẩn/thu nhỏ phần chữ. */
+<style id="v2436-mobile-canchi-single-line">
+/* V2436: Can Chi sinh trên điện thoại luôn hiển thị nguyên cụm trên một dòng,
+   ví dụ "Bính Thân", không tự ngắt thành "Bính" / "Thân". */
 @media screen and (max-width: 767px) {
-  .table-wrap > table tbody#rows td:nth-child(10) .birth-zodiac {
-    display: inline-flex !important; flex-direction: row !important; align-items: center !important;
-    justify-content: center !important; flex-wrap: nowrap !important; gap: 5px !important;
-    width: auto !important; max-width: none !important; white-space: nowrap !important;
-    overflow: visible !important; visibility: visible !important; opacity: 1 !important;
+  .member-list-table .cell-zodiac,
+  .member-list-table .cell-zodiac .birth-zodiac,
+  .member-list-table .cell-zodiac .birth-zodiac > span,
+  .table-wrap > table tbody#rows td .birth-zodiac,
+  .table-wrap > table tbody#rows td .birth-zodiac > span {
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    flex-wrap: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    vertical-align: middle !important;
   }
-  .table-wrap > table tbody#rows td:nth-child(10) .birth-zodiac > span {
-    display: inline-block !important; visibility: visible !important; opacity: 1 !important;
-    font-size: 14px !important; font-weight: 600 !important; line-height: 1.35 !important;
-    color: inherit !important; white-space: nowrap !important; min-width: max-content !important;
-  }
-  .table-wrap > table tbody#rows td:nth-child(10) {
-    min-width: 150px !important; width: 150px !important; white-space: nowrap !important;
-    overflow: visible !important; text-align: center !important;
+  .member-list-table .cell-zodiac .birth-zodiac > span,
+  .table-wrap > table tbody#rows td .birth-zodiac > span {
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    min-width: max-content !important;
   }
 }
 </style>
 
+
+<style id="v2437-age-bold-all-devices">
+/* Tuổi thành viên in đậm đồng nhất trên PC và điện thoại */
+.member-list-table tbody td.cell-age { font-weight: 800 !important; color: #35291f !important; }
+.member-list-table tbody td.cell-age strong,
+.member-list-table tbody td.cell-age b { font-weight: 800 !important; }
+</style>
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
