@@ -3571,13 +3571,16 @@ function renderUpcoming(){
   branchEl.value=branches.includes(old)?old:'';
   const days=+rangeEl.value||30;
   const today=new Date();today.setHours(0,0,0,0);
-  const filteredMembers=members.filter(m=>{const branchOK=!branchEl.value||m.branch===branchEl.value;const deceased=!!(m.deathSolar||m.deathLunar);const statusOK=statusEl.value==='all'||(statusEl.value==='living'&&!deceased)||(statusEl.value==='deceased'&&deceased);return branchOK&&statusOK;});
+  // Xac dinh nguoi da mat bang ca ngay mat va trang thai; ap dung dong nhat cho moi loai su kien.
+  const isDeceased=m=>!!(String(m?.deathSolar||'').trim()||String(m?.deathLunar||'').trim()||['đã mất','đã qua đời','mất'].includes(String(m?.status||'').trim().toLocaleLowerCase('vi')));
+  const filteredMembers=members.filter(m=>{const branchOK=!branchEl.value||m.branch===branchEl.value;const deceased=isDeceased(m);const statusOK=statusEl.value==='all'||(statusEl.value==='living'&&!deceased)||(statusEl.value==='deceased'&&deceased);return branchOK&&statusOK;});
   const events=[];
   filteredMembers.filter(m=>m.deathLunar).forEach(m=>{
     const next=nextLunarOccurrence(m,today,days);
     if(next)events.push({member:m,next,type:'death'});
   });
-  filteredMembers.filter(m=>m.birthSolar).forEach(m=>{
+  // Tuyet doi khong dua nguoi da mat vao danh sach sinh nhat, ke ca khi van con birthSolar.
+  filteredMembers.filter(m=>m.birthSolar&&!isDeceased(m)).forEach(m=>{
     const b=parseSolarDate(m.birthSolar);
     if(!b)return;
     for(let i=0;i<=days;i++){
@@ -4131,14 +4134,30 @@ function nextSolarOccurrence(value,today,maxDays=366){
 }
 function familyEvents(maxDays=366){
  const today=new Date();today.setHours(0,0,0,0);const events=[];
+ // Doi chieu voi du lieu dong goi de tranh localStorage cu van coi nguoi da mat la dang song.
+ const bundledMembers=Array.isArray(EMBEDDED_BACKUP?.members)?EMBEDDED_BACKUP.members:[];
+ const backupById=new Map(bundledMembers.filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
+ const backupByName=new Map(bundledMembers.filter(x=>x&&x.name).map(x=>[String(x.name).trim().toLocaleLowerCase('vi')+'|'+String(x.branch||'').trim().toLocaleLowerCase('vi'),x]));
  members.forEach(m=>{
-  if(m.birthSolar&&!m.deathSolar&&calcStatus(m)!=='Đã mất'){
-   const n=nextSolarOccurrence(m.birthSolar,today,maxDays);if(n)events.push({type:'Sinh nhật',member:m,next:n,detail:'Dương lịch'});
+  const backup=(m&&m.id!=null?backupById.get(String(m.id)):null)||backupByName.get(String(m.name||'').trim().toLocaleLowerCase('vi')+'|'+String(m.branch||'').trim().toLocaleLowerCase('vi'))||{};
+  const deathSolar=String(m.deathSolar||backup.deathSolar||'').trim();
+  const deathLunar=String(m.deathLunar||backup.deathLunar||'').trim();
+  const statusLocal=String(m.status||'').trim().toLocaleLowerCase('vi');
+  const statusBackup=String(backup.status||'').trim().toLocaleLowerCase('vi');
+  const deceased=Boolean(deathSolar||deathLunar||['đã mất','đã qua đời','mất'].includes(statusLocal)||['đã mất','đã qua đời','mất'].includes(statusBackup)||calcStatus({...m,deathSolar,deathLunar,status:m.status||backup.status})==='Đã mất');
+  const eventMember=deceased?{...m,deathSolar,deathLunar,status:'Đã mất'}:m;
+  // Nguoi da mat tuyet doi khong tao su kien sinh nhat.
+  if(!deceased&&String(m.birthSolar||'').trim()){
+   const n=nextSolarOccurrence(m.birthSolar,today,maxDays);
+   if(n)events.push({type:'Sinh nhật',member:eventMember,next:n,detail:'Dương lịch'});
   }
-  if(m.deathLunar){
-   const n=nextLunarOccurrence(m,today,maxDays);if(n)events.push({type:'Ngày giỗ',member:m,next:n,detail:'Âm lịch'});
-  } else if(m.deathSolar){
-   const n=nextSolarOccurrence(m.deathSolar,today,maxDays);if(n)events.push({type:'Ngày giỗ',member:m,next:n,detail:'Dương lịch'});
+  // Nguoi da mat chi hien ngay gio, uu tien ngay gio am lich.
+  if(deceased&&deathLunar){
+   const n=nextLunarOccurrence(eventMember,today,maxDays);
+   if(n)events.push({type:'Ngày giỗ',member:eventMember,next:n,detail:'Âm lịch'});
+  } else if(deceased&&deathSolar){
+   const n=nextSolarOccurrence(deathSolar,today,maxDays);
+   if(n)events.push({type:'Ngày giỗ',member:eventMember,next:n,detail:'Dương lịch'});
   }
  });
  return events.sort((a,b)=>a.next.date-b.next.date||a.type.localeCompare(b.type,'vi'));
