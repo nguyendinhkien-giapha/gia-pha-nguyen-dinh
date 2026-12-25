@@ -2714,6 +2714,122 @@ input#search {
   }
 }
 </style>
+
+<style id="cemetery-gallery-style">
+#cemeteryPanel{background:#fffdf6;border:1px solid #d8c69b;border-radius:18px;padding:22px}
+#cemeteryPanel .cem-gallery-heading{display:flex;align-items:center;justify-content:center;gap:15px;text-align:center;color:#68442c;margin:20px 0 24px;font-family:Georgia,'Times New Roman',serif}
+#cemeteryPanel .cem-gallery-heading>span{font-size:25px}
+#cemeteryPanel .cem-gallery-heading strong{display:block;font-size:clamp(19px,2vw,27px);letter-spacing:.3px}
+#cemeteryPanel .cem-gallery-heading small{display:block;margin-top:6px;color:#8b7251;font-family:inherit;font-size:13px}
+#cemeteryPanel .cem-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#cemeteryPanel .cem-gallery-card{min-width:0;background:#fffefa;border:2px dashed #c4b17c;border-radius:17px;padding:13px 14px 15px;text-align:center;box-shadow:0 2px 8px rgba(91,62,30,.06);display:flex;flex-direction:column}
+#cemeteryPanel .cem-photo-frame{width:100%;height:clamp(280px,32vw,420px);aspect-ratio:3/4;border:1px solid #dfd2b3;border-radius:12px;overflow:hidden;background:#faf8f0;display:flex;align-items:center;justify-content:center}
+#cemeteryPanel .cem-main-photo{width:100%;height:100%;object-fit:contain;object-position:center center;display:block;cursor:zoom-in;background:#faf8f0}
+#cemeteryPanel .cem-no-photo{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#9a896b;background:linear-gradient(145deg,#fffefa,#f5f0e3)}
+#cemeteryPanel .cem-no-photo span{font-size:45px;opacity:.65}
+#cemeteryPanel .cem-thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 1px 2px}
+#cemeteryPanel .cem-thumbs img{width:48px;height:48px;flex:0 0 48px;object-fit:cover;border-radius:6px;border:1px solid #d9c99f;cursor:zoom-in}
+#cemeteryPanel .cem-gallery-card h3{font-family:Georgia,'Times New Roman',serif;color:#67452d;font-size:clamp(17px,1.5vw,21px);line-height:1.3;margin:12px 0 5px}
+#cemeteryPanel .cem-branch{color:#8b7658;font-weight:600;font-size:13px;margin-bottom:10px}
+#cemeteryPanel .cem-details{text-align:left;border-top:1px solid #eee5d1;padding-top:8px;margin-top:2px;flex:1}
+#cemeteryPanel .cem-details p{font-size:13px;line-height:1.55;margin:6px 0;color:#514638;overflow-wrap:anywhere}
+#cemeteryPanel .cem-details a{color:#75512e;white-space:nowrap}
+#cemeteryPanel .cem-status{display:inline-block;padding:2px 9px;border-radius:20px;background:#f2ead8;color:#795b2f;font-weight:600}
+#cemeteryPanel .cem-status.is-good{background:#e9f1e4;color:#46653c}
+#cemeteryPanel .cem-status.is-attention{background:#fff0d8;color:#94521f}
+#cemeteryPanel .cem-notes{color:#75664f!important}
+#cemeteryPanel .cem-photo-count{font-size:12px;color:#8d795b;margin:9px 0}
+#cemeteryPanel .cem-card-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+#cemeteryPanel .cem-card-actions .btn{padding:8px 15px}
+@media(max-width:900px){#cemeteryPanel .cem-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#cemeteryPanel .cem-photo-frame{height:230px}}
+@media(max-width:600px){#cemeteryPanel{padding:12px 9px;border-radius:12px}#cemeteryPanel .cem-gallery-grid{grid-template-columns:1fr;gap:14px}#cemeteryPanel .cem-gallery-card{padding:10px}#cemeteryPanel .cem-photo-frame{height: min(78vw,360px)}#cemeteryPanel .cem-gallery-heading{gap:7px;margin:14px 0 18px}#cemeteryPanel .cem-gallery-heading>span{font-size:18px}#cemeteryPanel .cem-gallery-card h3{font-size:19px}}
+</style>
+
+
+<style id="cemetery-first-page-hero-v2457">
+#cemeteryPanel .cemetery-main-hero-v2457{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;max-width:none!important;margin:0 auto 26px!important;overflow:hidden!important;border:5px solid #9a6a2b!important;border-radius:16px!important;background:#2b130d!important;box-shadow:0 8px 26px #4b2b1740!important;box-sizing:border-box!important}
+#cemeteryPanel .cemetery-main-hero-v2457 img{display:block!important;visibility:visible!important;width:100%!important;height:auto!important;max-height:680px!important;object-fit:cover!important;object-position:center 55%!important}
+#cemeteryPanel .cemetery-main-hero-v2457 .cemetery-main-hero-caption-v2457{position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:30px 16px 20px!important;text-align:center!important;color:#ffe7a4!important;background:linear-gradient(transparent,rgba(35,10,5,.94))!important;text-shadow:0 2px 5px #210900!important;display:flex!important;flex-direction:column!important;gap:6px!important}
+#cemeteryPanel .cemetery-main-hero-v2457 .cemetery-main-hero-caption-v2457 span{font-size:clamp(12px,2vw,18px)!important;letter-spacing:2px!important}
+#cemeteryPanel .cemetery-main-hero-v2457 .cemetery-main-hero-caption-v2457 strong{font-size:clamp(22px,3.4vw,36px)!important;letter-spacing:2px!important}
+#cemeteryPanel .cemetery-main-hero-v2457 .cemetery-main-hero-caption-v2457 small{font-size:clamp(11px,1.7vw,15px)!important}
+@media(max-width:650px){#cemeteryPanel .cemetery-main-hero-v2457{border-width:3px!important;border-radius:10px!important;margin-bottom:18px!important}#cemeteryPanel .cemetery-main-hero-v2457 img{max-height:440px!important;min-height:230px!important;object-fit:cover!important}}
+</style>
+
+<style id="cemetery-main-hero-v2459">
+#cemeteryPanel .cemetery-main-hero-v2459{
+ display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+ margin:18px auto 28px!important;overflow:hidden!important;border:5px solid #9a6a2b!important;
+ border-radius:16px!important;background:#2b130d!important;box-shadow:0 8px 26px #4b2b1740!important;
+ box-sizing:border-box!important;visibility:visible!important
+}
+#cemeteryPanel .cemetery-main-hero-v2459 img{
+ display:block!important;visibility:visible!important;width:100%!important;height:auto!important;
+ max-height:720px!important;object-fit:cover!important;object-position:center 55%!important
+}
+#cemeteryPanel .cemetery-main-hero-caption-v2459{
+ position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+ padding:34px 16px 22px!important;text-align:center!important;color:#ffe7a4!important;
+ background:linear-gradient(transparent,rgba(35,10,5,.94))!important;text-shadow:0 2px 5px #210900!important;
+ display:flex!important;flex-direction:column!important;gap:7px!important
+}
+#cemeteryPanel .cemetery-main-hero-caption-v2459 span{font-size:clamp(12px,2vw,18px)!important;letter-spacing:2px!important}
+#cemeteryPanel .cemetery-main-hero-caption-v2459 strong{font-size:clamp(22px,3.4vw,38px)!important;letter-spacing:2px!important}
+#cemeteryPanel .cemetery-main-hero-caption-v2459 small{font-size:clamp(11px,1.7vw,16px)!important}
+@media(max-width:650px){
+ #cemeteryPanel .cemetery-main-hero-v2459{border-width:3px!important;border-radius:10px!important;margin:10px auto 20px!important}
+ #cemeteryPanel .cemetery-main-hero-v2459 img{max-height:440px!important;min-height:230px!important}
+}
+</style>
+
+<style id="v2471-fix-vietnamese-font-spacing">
+/* V2471: normalize Vietnamese glyph spacing in the cemetery and tomb cards. */
+#cemeteryPanel .tomb-caption-v2454,
+#cemeteryPanel .tomb-toggle-v2454,
+#cemeteryPanel .cem-gallery-card h3,
+#cemeteryPanel .cem-gallery-card .cem-branch,
+#cemeteryPanel .cem-gallery-heading,
+#cemeteryPanel .cem-gallery-heading strong,
+#cemeteryPanel .cem-gallery-heading small {
+  font-family: Arial, "Segoe UI", Tahoma, sans-serif !important;
+  letter-spacing: 0 !important;
+  word-spacing: normal !important;
+  font-kerning: normal !important;
+  font-variant-ligatures: normal !important;
+  text-rendering: auto !important;
+}
+#cemeteryPanel .tomb-caption-v2454,
+#cemeteryPanel .cem-gallery-card h3 {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.35 !important;
+}
+</style>
+
+
+<style id="v2471-fix-vietnamese-font-spacing-global">
+.tomb-caption-v2454,
+.tomb-toggle-v2454,
+.cem-gallery-card h3,
+.cem-gallery-card .cem-branch,
+.cem-gallery-heading,
+.cem-gallery-heading strong,
+.cem-gallery-heading small {
+  font-family: Arial, "Segoe UI", Tahoma, sans-serif !important;
+  letter-spacing: 0 !important;
+  word-spacing: normal !important;
+  font-kerning: normal !important;
+  font-variant-ligatures: normal !important;
+  text-rendering: auto !important;
+}
+.tomb-caption-v2454,
+.cem-gallery-card h3 {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.35 !important;
+}
+</style>
+
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
@@ -3126,9 +3242,268 @@ input#search {
   <p class="notice">Vì dữ liệu hiện tại chưa có mã cha/mẹ riêng cho từng thành viên, kiểm tra quan hệ cha mẹ và thứ tự đời ở mức gợi ý theo trường “Mối quan hệ”, “Đời thứ” và ghi chú; cần người quản lý xác nhận.</p>
 </section>
 <section id="cemeteryPanel" class="feature-panel" hidden>
-  <h2>🪦 SỔ QUẢN LÝ MỘ PHẦN</h2><p class="feature-intro">Lưu thông tin phần mộ tổ tiên, địa chỉ, tình trạng, người phụ trách và liên kết bản đồ. Dữ liệu lưu trong trình duyệt hiện tại; hãy sao lưu JSON định kỳ.</p>
-  <button class="btn mobile-cemetery-toggle" id="mobileCemeteryManageBtn" type="button" aria-expanded="false">⚙️ Quản lý mộ phần</button><form id="cemeteryForm"><input type="hidden" id="cemeteryId"><div class="feature-grid">
-  <label>Người đã mất / tên mộ<input id="cemName" required placeholder="Họ tên hoặc tên phần mộ"></label><label>Chi họ<input id="cemBranch" placeholder="Tên chi họ"></label><label>Địa chỉ / vị trí<input id="cemLocation" required placeholder="Thôn, xã, nghĩa trang..."></label><label>Tình trạng<select id="cemCondition"><option>Tốt</option><option>Cần vệ sinh</option><option>Cần tu sửa</option><option>Chưa xác định</option></select></label><label>Người phụ trách<input id="cemOwner" placeholder="Người theo dõi"></label><label>Link ảnh trực tuyến (nếu có)<input id="cemPhoto" type="url" placeholder="https://..."></label><label class="full">Chèn ảnh phần mộ (chọn nhiều ảnh cùng lúc)<input id="cemPhotoFiles" type="file" accept="image/*" multiple><small>Cho phép thêm nhiều ảnh cho mỗi phần mộ. Ảnh được nén để tiết kiệm dung lượng và lưu cùng bản sao lưu JSON.</small></label><div id="cemPhotoPreview" class="full feature-grid"></div><label class="full">Ghi chú<textarea id="cemNotes" rows="2" placeholder="Mốc nhận diện, lần tu sửa gần nhất..."></textarea></label></div><div class="feature-toolbar"><button class="btn green" type="submit">＋ Lưu phần mộ</button><button class="btn gray" type="button" id="cemCancel">Hủy / làm mới</button></div></form><div id="cemeteryList"></div>
+
+<section class="ancestor-altar-panel tomb-replacement-v2454">
+  <h2>🪦 SỔ MỘ PHẦN – KHÔNG GIAN TƯỞNG NHỚ TỔ TIÊN</h2>
+  <p class="feature-intro">Không gian tưởng niệm mộ phần dòng họ Nguyễn Đình. Chọn “Hiện thông tin chỉnh sửa” trên từng thẻ để thay ảnh, căn chỉnh và lưu riêng từng ngôi mộ.</p>
+  <div class="cemetery-main-hero-v2459">
+    <img src="assets/images/mo-to-nguyen-dinh-hoang-hon.webp" alt="Mộ tổ họ Nguyễn Đình lúc hoàng hôn" loading="eager" fetchpriority="high">
+    <div class="cemetery-main-hero-caption-v2459">
+      <span>飲水思源 · UỐNG NƯỚC NHỚ NGUỒN</span>
+      <strong>MỘ TỔ HỌ NGUYỄN ĐÌNH</strong>
+      <small>Thành kính tưởng nhớ tổ tiên – đời đời gìn giữ gia phong</small>
+    </div>
+  </div>
+  <section class="descendant-altar-section altar-section-v84 tomb-gallery-v2454">
+    <h3 class="v143-descendant-altar-heading">🪦 DANH SÁCH MỘ PHẦN DÒNG HỌ</h3>
+    <div class="altar-grid-v84 tomb-grid-v2454">
+      <article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="1">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto1" alt="Ảnh mộ phần – Đặng Thị Trinh" hidden>
+        <span class="altar-empty-v84" id="tombEmpty1">Ảnh mộ phần – Đặng Thị Trinh</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption1" hidden>Đặng Thị Trinh</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="1" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit1" hidden>
+        <label for="tombName1">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName1" value="Đặng Thị Trinh" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile1">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile1" accept="image/*">
+        <label for="tombZoom1">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom1" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="1" class="altar-save-v84">Lưu ô 1</button>
+          <button type="button" data-tomb-reset="1" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="1" class="altar-delete-v91">Xóa ảnh ô 1</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="2">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto2" alt="Ảnh mộ phần – Nguyễn Đình Liêm" hidden>
+        <span class="altar-empty-v84" id="tombEmpty2">Ảnh mộ phần – Nguyễn Đình Liêm</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption2" hidden>Nguyễn Đình Liêm</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="2" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit2" hidden>
+        <label for="tombName2">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName2" value="Nguyễn Đình Liêm" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile2">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile2" accept="image/*">
+        <label for="tombZoom2">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom2" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="2" class="altar-save-v84">Lưu ô 2</button>
+          <button type="button" data-tomb-reset="2" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="2" class="altar-delete-v91">Xóa ảnh ô 2</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="3">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto3" alt="Ảnh mộ phần – Đặng Thị Phúc" hidden>
+        <span class="altar-empty-v84" id="tombEmpty3">Ảnh mộ phần – Đặng Thị Phúc</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption3" hidden>Đặng Thị Phúc</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="3" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit3" hidden>
+        <label for="tombName3">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName3" value="Đặng Thị Phúc" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile3">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile3" accept="image/*">
+        <label for="tombZoom3">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom3" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="3" class="altar-save-v84">Lưu ô 3</button>
+          <button type="button" data-tomb-reset="3" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="3" class="altar-delete-v91">Xóa ảnh ô 3</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="4">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto4" alt="Ảnh mộ phần – Nguyễn Đình Chính" hidden>
+        <span class="altar-empty-v84" id="tombEmpty4">Ảnh mộ phần – Nguyễn Đình Chính</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption4" hidden>Nguyễn Đình Chính</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="4" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit4" hidden>
+        <label for="tombName4">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName4" value="Nguyễn Đình Chính" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile4">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile4" accept="image/*">
+        <label for="tombZoom4">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom4" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="4" class="altar-save-v84">Lưu ô 4</button>
+          <button type="button" data-tomb-reset="4" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="4" class="altar-delete-v91">Xóa ảnh ô 4</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="5">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto5" alt="Ảnh mộ phần – Nguyễn Thái Sơn" hidden>
+        <span class="altar-empty-v84" id="tombEmpty5">Ảnh mộ phần – Nguyễn Thái Sơn</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption5" hidden>Nguyễn Thái Sơn</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="5" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit5" hidden>
+        <label for="tombName5">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName5" value="Nguyễn Thái Sơn" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile5">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile5" accept="image/*">
+        <label for="tombZoom5">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom5" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="5" class="altar-save-v84">Lưu ô 5</button>
+          <button type="button" data-tomb-reset="5" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="5" class="altar-delete-v91">Xóa ảnh ô 5</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="6">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto6" alt="Ảnh mộ phần – Nguyễn Đình Long" hidden>
+        <span class="altar-empty-v84" id="tombEmpty6">Ảnh mộ phần – Nguyễn Đình Long</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption6" hidden>Nguyễn Đình Long</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="6" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit6" hidden>
+        <label for="tombName6">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName6" value="Nguyễn Đình Long" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile6">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile6" accept="image/*">
+        <label for="tombZoom6">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom6" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="6" class="altar-save-v84">Lưu ô 6</button>
+          <button type="button" data-tomb-reset="6" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="6" class="altar-delete-v91">Xóa ảnh ô 6</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="7">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto7" alt="Ảnh mộ phần – Nguyễn Đình Hợp" hidden>
+        <span class="altar-empty-v84" id="tombEmpty7">Ảnh mộ phần – Nguyễn Đình Hợp</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption7" hidden>Nguyễn Đình Hợp</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="7" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit7" hidden>
+        <label for="tombName7">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName7" value="Nguyễn Đình Hợp" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile7">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile7" accept="image/*">
+        <label for="tombZoom7">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom7" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="7" class="altar-save-v84">Lưu ô 7</button>
+          <button type="button" data-tomb-reset="7" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="7" class="altar-delete-v91">Xóa ảnh ô 7</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="8">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto8" alt="Ảnh mộ phần – Nguyễn Đình Cường" hidden>
+        <span class="altar-empty-v84" id="tombEmpty8">Ảnh mộ phần – Nguyễn Đình Cường</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption8" hidden>Nguyễn Đình Cường</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="8" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit8" hidden>
+        <label for="tombName8">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName8" value="Nguyễn Đình Cường" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile8">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile8" accept="image/*">
+        <label for="tombZoom8">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom8" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="8" class="altar-save-v84">Lưu ô 8</button>
+          <button type="button" data-tomb-reset="8" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="8" class="altar-delete-v91">Xóa ảnh ô 8</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="9">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto9" alt="Ảnh mộ phần – Nguyễn Đình Hảo" hidden>
+        <span class="altar-empty-v84" id="tombEmpty9">Ảnh mộ phần – Nguyễn Đình Hảo</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption9" hidden>Nguyễn Đình Hảo</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="9" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit9" hidden>
+        <label for="tombName9">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName9" value="Nguyễn Đình Hảo" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile9">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile9" accept="image/*">
+        <label for="tombZoom9">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom9" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="9" class="altar-save-v84">Lưu ô 9</button>
+          <button type="button" data-tomb-reset="9" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="9" class="altar-delete-v91">Xóa ảnh ô 9</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="10">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto10" alt="Ảnh mộ phần – Nguyễn Ngọc Thạch" hidden>
+        <span class="altar-empty-v84" id="tombEmpty10">Ảnh mộ phần – Nguyễn Ngọc Thạch</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption10" hidden>Nguyễn Ngọc Thạch</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="10" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit10" hidden>
+        <label for="tombName10">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName10" value="Nguyễn Ngọc Thạch" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile10">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile10" accept="image/*">
+        <label for="tombZoom10">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom10" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="10" class="altar-save-v84">Lưu ô 10</button>
+          <button type="button" data-tomb-reset="10" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="10" class="altar-delete-v91">Xóa ảnh ô 10</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+<article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="11">
+      <div class="altar-photo-frame-v84 tomb-photo-frame-v2454">
+        <img class="altar-photo-v84" id="tombPhoto11" alt="Ảnh mộ phần – Nguyễn Thị Bình" hidden>
+        <span class="altar-empty-v84" id="tombEmpty11">Ảnh mộ phần – Nguyễn Thị Bình</span>
+      </div>
+      <div class="altar-owner-caption-v90 tomb-caption-v2454" id="tombCaption11" hidden>Nguyễn Thị Bình</div>
+      <button type="button" class="altar-toggle-controls-v89 tomb-toggle-v2454" data-tomb-toggle="11" aria-expanded="false">Hiện thông tin chỉnh sửa</button>
+      <div class="tomb-edit-panel-v2454" id="tombEdit11" hidden>
+        <label for="tombName11">Tên người đã mất / tên mộ</label>
+        <input type="text" id="tombName11" value="Nguyễn Thị Bình" maxlength="100" placeholder="Nhập tên người đã mất hoặc tên mộ">
+        <label for="tombFile11">Chọn ảnh ngôi mộ</label>
+        <input type="file" id="tombFile11" accept="image/*">
+        <label for="tombZoom11">Phóng to / thu nhỏ ảnh</label>
+        <input type="range" id="tombZoom11" min="1" max="3" step="0.05" value="1">
+        <div class="tomb-edit-actions-v2454">
+          <button type="button" data-tomb-save="11" class="altar-save-v84">Lưu ô 11</button>
+          <button type="button" data-tomb-reset="11" class="altar-reset-position-v85">Căn giữa ảnh</button>
+          <button type="button" data-tomb-delete="11" class="altar-delete-v91">Xóa ảnh ô 11</button>
+        </div>
+        <small>Kéo trực tiếp ảnh để căn chỉnh vị trí; thay ảnh từng ô độc lập.</small>
+      </div>
+    </article>
+    </div>  </section>
+</section>
+
+<div class="tomb-legacy-hidden-v2454" hidden><form id="cemeteryForm" hidden aria-hidden="true" style="display:none!important"><input type="hidden" id="cemeteryId">
+  <input id="cemName"><input id="cemBranch"><input id="cemLocation"><select id="cemCondition"><option>Tốt</option><option>Cần vệ sinh</option><option>Cần tu sửa</option><option>Chưa xác định</option></select><input id="cemOwner"><input id="cemPhoto" type="url"><input id="cemPhotoFiles" type="file" accept="image/*" multiple><div id="cemPhotoPreview"></div><textarea id="cemNotes"></textarea><button type="submit">Lưu</button><button type="button" id="cemCancel">Hủy</button></form><div id="cemeteryList"></div></div>
 </section>
 <section id="portalPanel" class="feature-panel" hidden>
   <h2>✓ CỔNG THÔNG TIN & CÔNG VIỆC DÒNG HỌ</h2><p class="feature-intro">Ghi lại việc còn dang dở, kế hoạch sắp tới, người phụ trách, hạn hoàn thành và trạng thái để ban quản lý dòng họ dễ theo dõi.</p>
@@ -3331,6 +3706,7 @@ try {
 })();
 </script>
 <script>
+
 const KEY='nguyen_dinh_genealogy_v1';
 const fields=[['name','Họ và tên','text',true],['gender','Giới tính','select',true],['generation','Đời thứ','text'],['relation','Danh xưng','text'],['branch','Thuộc về / Chi nhánh','text'],['birthSolar','Ngày sinh dương lịch','date'],['birthLunar','Ngày sinh âm lịch','text'],['birthCanChi','Can chi năm sinh','text'],['deathSolar','Ngày mất dương lịch','date'],['deathLunar','Ngày mất âm lịch','text'],['deathCanChi','Can chi năm mất','text'],['age','Tuổi / Hưởng thọ','text'],['status','Trạng thái','select'],['hometown','Quê quán','text'],['currentLocation','Nơi sinh sống','text'],['burialPlace','Nơi an táng / địa chỉ mộ','text'],['notes','Ghi chú','textarea']];
 let members=[],selected=new Set(),page=1,editId=null,pendingInsertIndex=null;
@@ -3651,7 +4027,120 @@ document.getElementById('printBranchBtn').onclick=()=>{
  const w=window.open('','_blank');
  if(!w)return alert('Trình duyệt đang chặn cửa sổ in.');
  w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đại gia đình</title><style>body{font-family:Arial,sans-serif;color:#38291d;padding:20px}h1{text-align:center;color:#702414}article{border-bottom:1px solid #d8c69e;padding:9px 4px;break-inside:avoid}article div{font-size:12px;margin-top:4px}@media print{button{display:none}}</style>
- </head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình ${cell(branch)}</h1><p>${data.length} thành viên</p>${cards}</body></html>`);
+ </head><body><button onclick="window.print()">In / Lưu PDF</button><h1>Đại gia đình ${cell(branch)}</h1><p>${data.length} thành viên</p>${cards}
+<style id="tomb-gallery-v2454">
+.tomb-replacement-v2454{width:100%;max-width:none}
+.tomb-hero-v2454{margin:14px 0 24px}
+.tomb-hero-v2454 img{width:100%;height:auto;max-height:650px;object-fit:cover;object-position:center 52%}
+.tomb-gallery-v2454{margin-top:24px}
+.tomb-gallery-v2454 h3{margin:10px 0 18px}
+.tomb-grid-v2454{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tomb-card-v2454{gap:10px}
+.tomb-photo-frame-v2454{height:390px;min-height:390px;background:#fffaf0}
+.tomb-photo-frame-v2454 img{object-fit:contain;touch-action:none;cursor:grab}
+.tomb-caption-v2454{font-weight:700}
+.tomb-toggle-v2454{border:1px solid #c7ad79;background:#fffaf0;color:#684326;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}
+.tomb-edit-panel-v2454{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #ddc99f;border-radius:10px;background:#fffaf0}
+.tomb-edit-panel-v2454 label{font-weight:700;color:#684326}
+.tomb-edit-panel-v2454 input[type="text"],.tomb-edit-panel-v2454 input[type="file"]{width:100%;box-sizing:border-box;padding:9px;border:1px solid #d7c5a4;border-radius:8px;background:white}
+.tomb-edit-panel-v2454 input[type="range"]{width:100%}
+.tomb-edit-actions-v2454{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tomb-edit-actions-v2454 button{font-size:14px}
+.tomb-legacy-hidden-v2454{display:none!important}
+@media(max-width:1000px){.tomb-grid-v2454{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tomb-photo-frame-v2454{height:320px;min-height:320px}}
+@media(max-width:650px){.tomb-grid-v2454{grid-template-columns:1fr!important}.tomb-photo-frame-v2454{height: min(112vw,520px);min-height:280px}.tomb-hero-v2454 img{max-height:420px}.tomb-edit-actions-v2454{flex-direction:column}.tomb-edit-actions-v2454 button{width:100%}}
+</style>
+<script id="tomb-gallery-controller-v2454">
+(function(){
+ const KEY='nguyenDinhTombGallery_v2454';
+ let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ const state={};
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));return true}catch(e){alert('Không lưu được ảnh do bộ nhớ trình duyệt đã đầy. Hãy giảm dung lượng ảnh hoặc sao lưu dữ liệu.');return false}}
+ function render(slot){
+  const rec=saved[slot]||{};
+  const img=document.getElementById('tombPhoto'+slot), empty=document.getElementById('tombEmpty'+slot);
+  const cap=document.getElementById('tombCaption'+slot), name=document.getElementById('tombName'+slot);
+  const zoom=document.getElementById('tombZoom'+slot);
+  if(!img||!empty||!cap)return;
+  if(rec.data){img.src=rec.data;img.hidden=false;empty.hidden=true;img.style.transform='translate('+ (rec.x||0)+'px,'+(rec.y||0)+'px) scale('+(rec.zoom||1)+')';}
+  else{img.removeAttribute('src');img.hidden=true;empty.hidden=false;img.style.transform='';}
+  const title=(rec.name||('Mộ phần '+slot)).trim();
+  cap.textContent=title;cap.hidden=!title;
+  if(name)name.value=title;
+  if(zoom)zoom.value=rec.zoom||1;
+ }
+ function openEditor(slot,open){
+  const panel=document.getElementById('tombEdit'+slot),btn=document.querySelector('[data-tomb-toggle="'+slot+'"]');
+  if(!panel||!btn)return;
+  panel.hidden=!open;btn.textContent=open?'Ẩn thông tin chỉnh sửa':'Hiện thông tin chỉnh sửa';btn.setAttribute('aria-expanded',String(open));
+ }
+ function compress(file){return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onerror=()=>reject(new Error('Không đọc được ảnh'));
+  reader.onload=()=>{const im=new Image();im.onerror=()=>reject(new Error('Ảnh không hợp lệ'));
+   im.onload=()=>{const scale=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.84));};
+   im.src=reader.result;
+  };reader.readAsDataURL(file);
+ })}
+ for(let slot=1;slot<=9;slot++){
+  render(slot);openEditor(slot,false);
+  const img=document.getElementById('tombPhoto'+slot),file=document.getElementById('tombFile'+slot),zoom=document.getElementById('tombZoom'+slot);
+  if(file)file.addEventListener('change',async()=>{
+   const f=file.files&&file.files[0];if(!f)return;
+   try{state[slot]={data:await compress(f),x:0,y:0,zoom:1};img.src=state[slot].data;img.hidden=false;document.getElementById('tombEmpty'+slot).hidden=true;img.style.transform='';if(zoom)zoom.value=1;}
+   catch(e){alert('Không thể thêm ảnh: '+e.message)}finally{file.value=''}
+  });
+  if(zoom)zoom.addEventListener('input',()=>{const rec=state[slot]||saved[slot]||{};rec.zoom=Number(zoom.value);state[slot]=rec;img.style.transform='translate('+(rec.x||0)+'px,'+(rec.y||0)+'px) scale('+rec.zoom+')'});
+  if(img){
+   let drag=null;
+   img.addEventListener('pointerdown',e=>{if(img.hidden)return;drag={x:e.clientX,y:e.clientY,ox:(state[slot]||saved[slot]||{}).x||0,oy:(state[slot]||saved[slot]||{}).y||0};img.setPointerCapture(e.pointerId);});
+   img.addEventListener('pointermove',e=>{if(!drag)return;const rec=state[slot]||saved[slot]||{};rec.x=drag.ox+e.clientX-drag.x;rec.y=drag.oy+e.clientY-drag.y;state[slot]=rec;img.style.transform='translate('+rec.x+'px,'+rec.y+'px) scale('+(rec.zoom||1)+')'});
+   img.addEventListener('pointerup',()=>drag=null);img.addEventListener('pointercancel',()=>drag=null);
+  }
+ }
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tomb-toggle],[data-tomb-save],[data-tomb-reset],[data-tomb-delete]');
+  if(!t)return;
+  if(t.dataset.tombToggle){const s=t.dataset.tombToggle;openEditor(s,document.getElementById('tombEdit'+s).hidden);return}
+  if(t.dataset.tombSave){
+   const s=t.dataset.tombSave,rec=state[s]||saved[s]||{};
+   rec.name=(document.getElementById('tombName'+s).value||('Mộ phần '+s)).trim();
+   rec.data=rec.data||document.getElementById('tombPhoto'+s).src||'';
+   if(rec.data.startsWith('http'))rec.data='';
+   if(!rec.data && saved[s]&&saved[s].data)rec.data=saved[s].data;
+   if(!rec.data){alert('Vui lòng chọn ảnh ngôi mộ trước khi lưu.');return}
+   saved[s]=rec;if(persist()){render(s);openEditor(s,false)}
+   return;
+  }
+  if(t.dataset.tombReset){const s=t.dataset.tombReset,rec=state[s]||saved[s]||{};rec.x=0;rec.y=0;state[s]=rec;const im=document.getElementById('tombPhoto'+s);im.style.transform='translate(0px,0px) scale('+(rec.zoom||1)+')';return}
+  if(t.dataset.tombDelete){const s=t.dataset.tombDelete;if(!confirm('Xóa ảnh mộ phần ô '+s+'?'))return;delete saved[s];delete state[s];persist();render(s);openEditor(s,false)}
+ });
+})();
+<\/script>
+
+
+<script id="cemetery-first-page-hero-init-v2457">
+(function(){
+  function installCemeteryHero(){
+    const panel=document.getElementById('cemeteryPanel');
+    if(!panel || panel.dataset.heroV2457==='1') return;
+    const content=panel.querySelector('.tomb-replacement-v2454') || panel;
+    const oldHero=content.querySelector('.tomb-hero-v2454');
+    if(oldHero) oldHero.remove();
+    const oldTitle=content.querySelector(':scope > h2');
+    if(oldTitle) oldTitle.remove();
+    const oldIntro=content.querySelector(':scope > .feature-intro');
+    if(oldIntro) oldIntro.remove();
+    const hero=document.createElement('div');
+    hero.className='cemetery-main-hero-v2457';
+    hero.innerHTML='<img src="assets/images/mo-to-nguyen-dinh-hoang-hon.webp" alt="Mộ tổ họ Nguyễn Đình lúc hoàng hôn" loading="eager"><div class="cemetery-main-hero-caption-v2457"><span>飲水思源 · UỐNG NƯỚC NHỚ NGUỒN</span><strong>MỘ TỔ HỌ NGUYỄN ĐÌNH</strong><small>Thành kính tưởng nhớ tổ tiên – đời đời gìn giữ gia phong</small></div>';
+    content.insertBefore(hero,content.firstChild);
+    panel.dataset.heroV2457='1';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',installCemeteryHero,{once:true});
+  else installCemeteryHero();
+})();
+<\/script>
+</body></html>`);
  w.document.close();
 };
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -3959,7 +4448,32 @@ const byName=new Map(members.filter(m=>m.name).map(m=>[String(m.name).trim().toL
 lastAudit=issues;document.getElementById('auditSummary').textContent=`${members.length} hồ sơ · ${issues.length} cảnh báo`;const list=document.getElementById('auditList');if(!issues.length){list.innerHTML='<div class="feature-card"><span class="severity good">Không phát hiện cảnh báo theo các quy tắc hiện có</span><p>Điều này không bảo đảm mọi quan hệ đều chính xác; vẫn nên kiểm tra dữ liệu nguồn.</p></div>';return}list.innerHTML='<table class="feature-table"><thead><tr><th>Mức</th><th>Thành viên</th><th>Loại cảnh báo</th><th>Chi tiết</th></tr></thead><tbody>'+issues.map(x=>`<tr><td><span class="severity ${x.level==='bad'?'bad':''}">${x.level==='bad'?'Cần xử lý':'Kiểm tra'}</span></td><td>${esc(x.m.name||'(Chưa có tên)')}<br><small>${esc(x.m.branch||'Chưa rõ chi họ')}</small></td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td></tr>`).join('')+'</tbody></table>'}
 document.getElementById('runAudit').addEventListener('click',runAudit);document.getElementById('exportAudit').addEventListener('click',()=>{if(!lastAudit.length)return alert('Chưa có cảnh báo để xuất. Hãy chạy kiểm tra dữ liệu trước.');const rows=[['Họ và tên','Chi họ','Loại cảnh báo','Chi tiết'],...lastAudit.map(x=>[x.m.name||'',x.m.branch||'',x.type,x.detail])];download('Bao_cao_kiem_tra_du_lieu_gia_pha.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')});
 // Sổ mộ phần: hỗ trợ nhiều ảnh cho mỗi hồ sơ (giới hạn thực tế phụ thuộc dung lượng trình duyệt).
+
 let pendingCemeteryImages=[];
+// V2453: Ảnh tư liệu được ghép tự động vào đúng hồ sơ mộ theo tên người đã mất.
+// Ảnh dùng đường dẫn tương đối để GitHub Pages và bản chạy trên máy đều đọc được.
+(function attachBundledGravePhotos(){
+ const bundled=[
+  {person:'nguyen dinh chinh',name:'Nguyễn Đình Chính',src:'assets/graves/nguyen-dinh-chinh.webp'},
+  {person:'nguyen dinh hao',name:'Nguyễn Đình Hảo',src:'assets/graves/nguyen-dinh-hao.webp'},
+  {person:'nguyen dinh hop',name:'Nguyễn Đình Hợp',src:'assets/graves/nguyen-dinh-hop.webp'},
+  {person:'nguyen dinh long',name:'Nguyễn Đình Long',src:'assets/graves/nguyen-dinh-long.webp'},
+  {person:'nguyen thai son',name:'Nguyễn Thái Sơn',src:'assets/graves/nguyen-thai-son.webp'}
+ ];
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+ let changed=false;
+ if(Array.isArray(cemeteries))cemeteries.forEach(record=>{
+  const name=norm(record.name);if(!name)return;
+  const match=bundled.find(item=>name===item.person||name.includes(item.person)||item.person.includes(name));
+  if(!match)return;
+  record.photos=Array.isArray(record.photos)?record.photos:[];
+  if(record.photos.some(photo=>photo&&photo.data===match.src))return;
+  record.photos.unshift({name:match.name+'.webp',data:match.src});
+  changed=true;
+ });
+ if(changed){try{localStorage.setItem(CEM_KEY,JSON.stringify(cemeteries))}catch(err){console.warn('Không thể lưu ảnh mộ phần tự động:',err)}}
+})();
+
 function renderCemeteryPhotoPreview(){const box=document.getElementById('cemPhotoPreview');if(!box)return;if(!pendingCemeteryImages.length){box.innerHTML='<small>Chưa thêm ảnh trực tiếp.</small>';return}box.innerHTML=pendingCemeteryImages.map((im,i)=>`<div class="feature-card" style="min-width:130px"><img src="${im.data}" alt="Ảnh phần mộ" style="width:100%;height:110px;object-fit:cover;border-radius:8px"><small>${esc(im.name||('Ảnh '+(i+1)))}</small><button type="button" class="btn red" onclick="removeCemeteryImage(${i})">Bỏ ảnh này</button></div>`).join('')}
 window.removeCemeteryImage=i=>{pendingCemeteryImages.splice(i,1);renderCemeteryPhotoPreview()};
 function compressCemeteryImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('Không đọc được ảnh '+file.name));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('File ảnh không hợp lệ: '+file.name));img.onload=()=>{const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve({name:file.name,data:canvas.toDataURL('image/jpeg',0.78)})};img.src=reader.result};reader.readAsDataURL(file)})}
@@ -3967,8 +4481,49 @@ document.getElementById('cemPhotoFiles').addEventListener('change',async e=>{con
 function resetCemeteryForm(){document.getElementById('cemeteryForm').reset();document.getElementById('cemeteryId').value='';pendingCemeteryImages=[];renderCemeteryPhotoPreview()}
 function saveCemeteries(){try{localStorage.setItem(CEM_KEY,JSON.stringify(cemeteries));renderCemeteries();return true}catch(e){alert('Không lưu được vì dung lượng lưu trữ của trình duyệt đã gần đầy. Hãy tải bản sao lưu JSON, giảm số lượng/kích thước ảnh hoặc chuyển sang lưu trữ trực tuyến trước khi thêm tiếp ảnh.');return false}}
 function showCemeteryPhoto(cemeteryId,photoIndex){const record=cemeteries.find(x=>String(x.id)===String(cemeteryId));const photo=record&&Array.isArray(record.photos)?record.photos[photoIndex]:null;if(!photo||!photo.data)return;let viewer=document.getElementById('cemeteryPhotoViewer');if(!viewer){viewer=document.createElement('div');viewer.id='cemeteryPhotoViewer';viewer.className='cem-photo-viewer';viewer.innerHTML='<button type="button" class="cem-photo-close" aria-label="Đóng ảnh">×</button><img alt="Ảnh mộ phần"><div class="cem-photo-caption"></div>';document.body.appendChild(viewer);viewer.addEventListener('click',e=>{if(e.target===viewer||e.target.closest('.cem-photo-close'))viewer.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer&&!viewer.hidden)viewer.hidden=true})}viewer.querySelector('img').src=photo.data;viewer.querySelector('.cem-photo-caption').textContent=(photo.name||'Ảnh mộ phần')+' · '+record.name;viewer.hidden=false}
-function renderCemeteries(){const list=document.getElementById('cemeteryList');if(!list)return;if(!list.dataset.photoHandler){list.addEventListener('click',e=>{const img=e.target.closest('[data-cem-photo]');if(img){e.preventDefault();showCemeteryPhoto(img.dataset.cemPhoto,Number(img.dataset.photoIndex))}});list.dataset.photoHandler='1'}if(!cemeteries.length){list.innerHTML='<div class="empty">Chưa có hồ sơ mộ phần. Thêm thông tin vào biểu mẫu phía trên.</div>';return}const orderedCemeteries=cemeteries.map((c,i)=>({c,i,memberIndex:members.findIndex(m=>String(m.name||'').trim().toLocaleLowerCase('vi')===String(c.name||'').trim().toLocaleLowerCase('vi'))})).sort((a,b)=>{const ai=a.memberIndex<0?Number.MAX_SAFE_INTEGER:a.memberIndex,bi=b.memberIndex<0?Number.MAX_SAFE_INTEGER:b.memberIndex;return ai-bi||a.i-b.i}).map(x=>x.c);list.innerHTML='<table class="feature-table"><thead><tr><th>Người / phần mộ</th><th>Chi họ</th><th>Vị trí</th><th>Tình trạng</th><th>Phụ trách</th><th>Thao tác</th></tr></thead><tbody>'+orderedCemeteries.map(c=>`<tr><td><strong>${esc(c.name)}</strong>${(c.photos||[]).length?`<div class="feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:5px;margin:6px 0">${c.photos.map((im,i)=>`<img data-cem-photo="${esc(c.id)}" data-photo-index="${i}" src="${im.data}" alt="Ảnh mộ phần – nhấn để xem lớn" title="${esc(im.name||('Ảnh '+(i+1)))}" style="width:64px;height:64px;object-fit:cover;border-radius:6px;cursor:zoom-in">`).join('')}</div><small>${c.photos.length} ảnh đã lưu</small>`:''}${/^https?:\/\//i.test(c.photo||'')?`<br><a href="${esc(c.photo)}" target="_blank" rel="noopener">Xem ảnh trực tuyến ↗</a>`:''}<br><small>${esc(c.notes||'')}</small></td><td>${esc(c.branch||'')}</td><td>${esc(c.location)}<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.location||'')}">Mở bản đồ ↗</a></div></td><td>${esc(c.condition||'')}</td><td>${esc(c.owner||'')}</td><td><button class="btn gray" onclick="editCemetery('${c.id}')">Sửa</button><button class="btn red" onclick="deleteCemetery('${c.id}')">Xóa</button></td></tr>`).join('')+'</tbody></table>'}
-window.editCemetery=id=>{const c=cemeteries.find(x=>x.id===id);if(!c)return;document.getElementById('cemeteryId').value=c.id;[['cemName','name'],['cemBranch','branch'],['cemLocation','location'],['cemCondition','condition'],['cemOwner','owner'],['cemPhoto','photo'],['cemNotes','notes']].forEach(([a,b])=>document.getElementById(a).value=c[b]||'');pendingCemeteryImages=Array.isArray(c.photos)?c.photos.slice():[];renderCemeteryPhotoPreview();document.getElementById('cemName').focus()};window.deleteCemetery=id=>{if(confirm('Xóa hồ sơ mộ phần này?')){cemeteries=cemeteries.filter(c=>c.id!==id);saveCemeteries()}};
+function renderCemeteries(){
+ const list=document.getElementById('cemeteryList');if(!list)return;
+ if(!list.dataset.photoHandler){list.addEventListener('click',e=>{const img=e.target.closest('[data-cem-photo]');if(img){e.preventDefault();showCemeteryPhoto(img.dataset.cemPhoto,Number(img.dataset.photoIndex))}});list.dataset.photoHandler='1'}
+ if(!list.dataset.editorHandler){
+  list.addEventListener('click',async e=>{
+   const toggle=e.target.closest('[data-cem-toggle]');if(toggle){const id=toggle.getAttribute('data-cem-toggle'),panel=list.querySelector('[data-cem-editor="'+CSS.escape(id)+'"]');if(!panel)return;const opening=panel.hidden;if(opening){const rec=cemeteries.find(x=>String(x.id)===String(id));panel._editPhotos=(rec&&Array.isArray(rec.photos)?rec.photos:[]).map(x=>({...x}));renderCemEditorPhotos(panel)}panel.hidden=!opening;toggle.textContent=opening?'Ẩn thông tin chỉnh sửa':'Hiện thông tin chỉnh sửa';toggle.setAttribute('aria-expanded',opening?'true':'false');return}
+   const cancel=e.target.closest('[data-cem-cancel]');if(cancel){const card=cancel.closest('.cem-gallery-card');const panel=card&&card.querySelector('[data-cem-editor]');if(panel){panel.hidden=true;panel._editPhotos=null}const btn=card&&card.querySelector('[data-cem-toggle]');if(btn){btn.textContent='Hiện thông tin chỉnh sửa';btn.setAttribute('aria-expanded','false')}return}
+   const remove=e.target.closest('[data-cem-remove-photo]');if(remove){const panel=remove.closest('[data-cem-editor]'),index=Number(remove.getAttribute('data-cem-remove-photo'));if(!panel)return;panel._editPhotos=Array.isArray(panel._editPhotos)?panel._editPhotos:[];panel._editPhotos.splice(index,1);renderCemEditorPhotos(panel);return}
+   const save=e.target.closest('[data-cem-save]');if(save){await saveCemeteryCard(save);return}
+  });
+  list.addEventListener('change',async e=>{
+   const input=e.target.closest('[data-cem-files]');if(!input)return;
+   const panel=input.closest('[data-cem-editor]'),id=panel?.getAttribute('data-cem-editor'),record=cemeteries.find(x=>String(x.id)===String(id));if(!record)return;
+   input.disabled=true;try{panel._editPhotos=Array.isArray(panel._editPhotos)?panel._editPhotos:[];for(const file of Array.from(input.files||[])){if(file.type.startsWith('image/'))panel._editPhotos.push(await compressCemeteryImage(file))}renderCemEditorPhotos(panel)}catch(err){alert('Không thêm được ảnh: '+err.message)}finally{input.disabled=false;input.value=''}
+  });
+  list.dataset.editorHandler='1';
+ }
+ if(!cemeteries.length){list.innerHTML='<div class="empty">Chưa có hồ sơ mộ phần.</div>';return}
+ const orderedCemeteries=cemeteries.map((c,i)=>({c,i,memberIndex:members.findIndex(m=>String(m.name||'').trim().toLocaleLowerCase('vi')===String(c.name||'').trim().toLocaleLowerCase('vi'))})).sort((a,b)=>{const ai=a.memberIndex<0?Number.MAX_SAFE_INTEGER:a.memberIndex,bi=b.memberIndex<0?Number.MAX_SAFE_INTEGER:b.memberIndex;return ai-bi||a.i-b.i}).map(x=>x.c);
+ list.innerHTML='<div class="cem-gallery-heading"><span>🌼</span><div><strong>KHÔNG GIAN TƯỞNG NIỆM MỘ PHẦN</strong><small>Tri ân tiên tổ · Gìn giữ nơi an nghỉ của người thân</small></div><span>🌼</span></div><div class="cem-gallery-grid">'+orderedCemeteries.map(c=>{
+ const photos=Array.isArray(c.photos)?c.photos:[],first=photos.find(x=>x&&x.data),remote=/^https?:\/\//i.test(c.photo||'')?c.photo:'';
+ const photoMarkup=first?`<img class="cem-main-photo" data-cem-photo="${esc(c.id)}" data-photo-index="${photos.indexOf(first)}" src="${first.data}" alt="Ảnh phần mộ ${esc(c.name)}" title="Nhấn để xem ảnh lớn">`:(remote?`<a href="${esc(remote)}" target="_blank" rel="noopener"><img class="cem-main-photo" src="${esc(remote)}" alt="Ảnh phần mộ ${esc(c.name)}"></a>`:'<div class="cem-no-photo"><span>🪦</span><small>Chưa có ảnh phần mộ</small></div>');
+ const thumbs=photos.length>1?`<div class="cem-thumbs">${photos.map((im,i)=>`<img data-cem-photo="${esc(c.id)}" data-photo-index="${i}" src="${im.data}" alt="Ảnh ${i+1}" title="${esc(im.name||('Ảnh '+(i+1)))}">`).join('')}</div>`:'';
+ const condition=String(c.condition||'Chưa xác định'),statusClass=/tốt/i.test(condition)?'is-good':(/tu sửa|vệ sinh/i.test(condition)?'is-attention':'');
+ const val=x=>esc(x||'');
+ const editorPhotos=photos.map((im,i)=>`<div class="cem-edit-photo"><img src="${im.data}" alt="Ảnh mộ ${i+1}"><button type="button" class="btn red" data-cem-remove-photo="${i}">Xóa ảnh</button></div>`).join('');
+ return `<article class="cem-gallery-card" data-cem-card="${esc(c.id)}"><div class="cem-photo-frame">${photoMarkup}</div>${thumbs}<h3>${val(c.name)||'Chưa rõ tên'}</h3><div class="cem-branch">${val(c.branch)||'Chưa cập nhật chi họ'}</div><div class="cem-details"><p><b>Vị trí:</b> ${val(c.location)||'Chưa cập nhật'} <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.location||'')}">Mở bản đồ ↗</a></p><p><b>Tình trạng:</b> <span class="cem-status ${statusClass}">${esc(condition)}</span></p><p><b>Phụ trách:</b> ${val(c.owner)||'Chưa phân công'}</p>${c.notes?`<p class="cem-notes"><b>Ghi chú:</b> ${val(c.notes)}</p>`:''}</div><div class="cem-photo-count">${photos.length?`📷 ${photos.length} ảnh đã lưu`:'Ảnh tư liệu mộ phần'}</div><button class="altar-toggle-controls-v89 cem-edit-toggle" type="button" data-cem-toggle="${esc(c.id)}" aria-expanded="false">Hiện thông tin chỉnh sửa</button><div class="cem-inline-editor" data-cem-editor="${esc(c.id)}" hidden><label>Người đã mất / tên mộ<input data-cem-field="name" value="${val(c.name)}" maxlength="120"></label><label>Chi họ<input data-cem-field="branch" value="${val(c.branch)}"></label><label>Địa chỉ / vị trí<input data-cem-field="location" value="${val(c.location)}"></label><label>Tình trạng<select data-cem-field="condition"><option ${condition==='Tốt'?'selected':''}>Tốt</option><option ${condition==='Cần vệ sinh'?'selected':''}>Cần vệ sinh</option><option ${condition==='Cần tu sửa'?'selected':''}>Cần tu sửa</option><option ${condition==='Chưa xác định'?'selected':''}>Chưa xác định</option></select></label><label>Người phụ trách<input data-cem-field="owner" value="${val(c.owner)}"></label><label>Link ảnh trực tuyến<input data-cem-field="photo" type="url" value="${val(c.photo)}" placeholder="https://..."></label><label>Ghi chú<textarea data-cem-field="notes" rows="2">${val(c.notes)}</textarea></label><div class="cem-edit-upload"><b>Chọn ảnh phần mộ (có thể chọn nhiều ảnh)</b><input type="file" accept="image/*" multiple data-cem-files><div class="cem-edit-photos">${editorPhotos||'<small>Chưa có ảnh trực tiếp.</small>'}</div></div><div class="cem-edit-actions"><button type="button" class="btn green" data-cem-save>Lưu thay đổi</button><button type="button" class="btn gray" data-cem-cancel>Đóng</button></div></div><div class="cem-card-actions"><button class="btn red" type="button" onclick="deleteCemetery('${c.id}')">Xóa hồ sơ</button></div></article>`
+ }).join('')+'</div>';
+}
+function renderCemEditorPhotos(panel,record){
+ const box=panel&&panel.querySelector('.cem-edit-photos');if(!box)return;
+ const photos=Array.isArray(panel._editPhotos)?panel._editPhotos:(Array.isArray(record?.photos)?record.photos:[]);
+ box.innerHTML=photos.length?photos.map((im,i)=>`<div class="cem-edit-photo"><img src="${im.data}" alt="Ảnh mộ ${i+1}"><button type="button" class="btn red" data-cem-remove-photo="${i}">Xóa ảnh</button></div>`).join(''):'<small>Chưa có ảnh trực tiếp.</small>';
+}
+async function saveCemeteryCard(button){
+ const panel=button.closest('[data-cem-editor]'),id=panel&&panel.getAttribute('data-cem-editor'),record=cemeteries.find(x=>String(x.id)===String(id));if(!record||!panel)return;
+ const updated={...record};panel.querySelectorAll('[data-cem-field]').forEach(el=>updated[el.getAttribute('data-cem-field')]=el.value.trim());
+ if(!updated.name){alert('Vui lòng nhập tên người đã mất / tên mộ.');return}
+ if(!updated.location){alert('Vui lòng nhập địa chỉ / vị trí phần mộ.');return}
+ updated.photos=Array.isArray(panel._editPhotos)?panel._editPhotos.slice():(Array.isArray(record.photos)?record.photos.slice():[]);updated.updatedAt=new Date().toISOString();const index=cemeteries.findIndex(x=>String(x.id)===String(id)),previous=cemeteries[index];cemeteries[index]=updated;
+ if(saveCemeteries()){const fresh=document.querySelector('[data-cem-card="'+CSS.escape(String(id))+'"]');if(fresh){const toggle=fresh.querySelector('[data-cem-toggle]');const editor=fresh.querySelector('[data-cem-editor]');if(toggle){toggle.textContent='Hiện thông tin chỉnh sửa';toggle.setAttribute('aria-expanded','false')}if(editor)editor.hidden=true}}else cemeteries[index]=previous;
+}
+window.deleteCemetery=id=>{if(confirm('Xóa hồ sơ mộ phần này?')){cemeteries=cemeteries.filter(c=>c.id!==id);saveCemeteries()}};
 document.getElementById('cemeteryForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('cemeteryId').value,old=cemeteries.find(x=>x.id===id);const c={id:id||'cem_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name:document.getElementById('cemName').value.trim(),branch:document.getElementById('cemBranch').value.trim(),location:document.getElementById('cemLocation').value.trim(),condition:document.getElementById('cemCondition').value,owner:document.getElementById('cemOwner').value.trim(),photo:document.getElementById('cemPhoto').value.trim(),photos:pendingCemeteryImages.slice(),notes:document.getElementById('cemNotes').value.trim(),updatedAt:new Date().toISOString()};const previous=cemeteries.slice();if(id)cemeteries=cemeteries.map(x=>x.id===id?c:x);else cemeteries.push(c);if(saveCemeteries())resetCemeteryForm();else cemeteries=previous});document.getElementById('cemCancel').addEventListener('click',resetCemeteryForm);renderCemeteryPhotoPreview();
 // Bảng công việc/cổng thông tin dòng họ
 function resetTaskForm(){document.getElementById('taskForm').reset();document.getElementById('taskId').value=''}
@@ -4085,6 +4640,21 @@ body > main {
   background: #f4eddf !important;
 }
 </style>
+
+<style id="tomb-hero-first-page-v2456">
+/* V2456: Trình bày Sổ mộ phần theo bố cục trang Bàn thờ tổ tiên */
+#cemeteryPanel{width:100%;max-width:none;box-sizing:border-box}
+#cemeteryPanel .tomb-replacement-v2454{width:100%;max-width:none;margin:0 auto;padding:clamp(12px,1.8vw,28px);box-sizing:border-box}
+#cemeteryPanel .tomb-hero-v2454{display:block!important;visibility:visible!important;width:100%;margin:16px auto 28px;overflow:hidden;border:5px solid #9a6a2b;border-radius:14px;background:#2b130d;box-shadow:0 8px 26px #4b2b1740}
+#cemeteryPanel .tomb-hero-v2454 img{display:block!important;visibility:visible!important;width:100%;height:auto;max-height:700px;object-fit:cover;object-position:center 52%}
+#cemeteryPanel .tomb-hero-v2454 .ancestor-altar-caption{display:flex!important}
+#cemeteryPanel .tomb-gallery-v2454{margin-top:26px}
+@media(max-width:650px){
+ #cemeteryPanel .tomb-replacement-v2454{padding:10px}
+ #cemeteryPanel .tomb-hero-v2454{margin:10px auto 20px;border-width:3px}
+ #cemeteryPanel .tomb-hero-v2454 img{max-height:440px;object-fit:cover}
+}
+</style>
 </head><body>
   <section class="cover"><div class="small">DÒNG HỌ</div><h1>NGUYỄN ĐÌNH</h1><h2>GIA PHẢ</h2><div>❦ LƯU GIỮ CỘI NGUỒN – KẾT NỐI CON CHÁU ❦</div><div class="motto">“Uống nước nhớ nguồn – Tôn kính tổ tiên”</div><div class="year">NĂM 2026</div></section>
   <section class="page"><h1>MỤC LỤC</h1><ol class="toc"><li>Lời nói đầu</li><li>Danh sách các chi họ</li><li>Danh sách thành viên</li><li>Sổ quản lý mộ phần</li></ol><p class="note">Sổ gia phả dòng họ Nguyễn Đình · Xuất ngày ${new Date().toLocaleDateString('vi-VN')}</p></section>
@@ -4093,6 +4663,96 @@ body > main {
   <section class="section"><h1>DANH SÁCH THÀNH VIÊN</h1><p class="note">Sắp xếp theo thứ tự thành viên trong phần mềm</p><table><thead><tr><th>STT</th><th>Họ và tên</th><th>Quan hệ</th><th>Chi họ</th><th>Ngày sinh DL</th><th>Ngày sinh AL</th><th>Can chi sinh</th><th>Ngày mất DL</th><th>Ngày mất AL</th><th>Can chi mất</th><th>Tuổi</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></section>
   ${cemeteryRows?`<section class="section"><h1>SỔ QUẢN LÝ MỘ PHẦN</h1><table><thead><tr><th>STT</th><th>Họ tên</th><th>Năm mất</th><th>Vị trí mộ</th><th>Ghi chú</th></tr></thead><tbody>${cemeteryRows}</tbody></table></section>`:''}
   <p class="footer">Bản lưu truyền nội bộ dòng họ Nguyễn Đình</p><script>window.onload=()=>setTimeout(()=>window.print(),500);<\/script>
+
+
+<style id="tomb-gallery-v2454">
+.tomb-replacement-v2454{width:100%;max-width:none}
+.tomb-hero-v2454{margin:14px 0 24px}
+.tomb-hero-v2454 img{width:100%;height:auto;max-height:650px;object-fit:cover;object-position:center 52%}
+.tomb-gallery-v2454{margin-top:24px}
+.tomb-gallery-v2454 h3{margin:10px 0 18px}
+.tomb-grid-v2454{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tomb-card-v2454{gap:10px}
+.tomb-photo-frame-v2454{height:390px;min-height:390px;background:#fffaf0}
+.tomb-photo-frame-v2454 img{object-fit:contain;touch-action:none;cursor:grab}
+.tomb-caption-v2454{font-weight:700}
+.tomb-toggle-v2454{border:1px solid #c7ad79;background:#fffaf0;color:#684326;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}
+.tomb-edit-panel-v2454{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #ddc99f;border-radius:10px;background:#fffaf0}
+.tomb-edit-panel-v2454 label{font-weight:700;color:#684326}
+.tomb-edit-panel-v2454 input[type="text"],.tomb-edit-panel-v2454 input[type="file"]{width:100%;box-sizing:border-box;padding:9px;border:1px solid #d7c5a4;border-radius:8px;background:white}
+.tomb-edit-panel-v2454 input[type="range"]{width:100%}
+.tomb-edit-actions-v2454{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tomb-edit-actions-v2454 button{font-size:14px}
+.tomb-legacy-hidden-v2454{display:none!important}
+@media(max-width:1000px){.tomb-grid-v2454{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tomb-photo-frame-v2454{height:320px;min-height:320px}}
+@media(max-width:650px){.tomb-grid-v2454{grid-template-columns:1fr!important}.tomb-photo-frame-v2454{height: min(112vw,520px);min-height:280px}.tomb-hero-v2454 img{max-height:420px}.tomb-edit-actions-v2454{flex-direction:column}.tomb-edit-actions-v2454 button{width:100%}}
+</style>
+<script id="tomb-gallery-controller-v2454">
+(function(){
+ const KEY='nguyenDinhTombGallery_v2454';
+ let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ const state={};
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));return true}catch(e){alert('Không lưu được ảnh do bộ nhớ trình duyệt đã đầy. Hãy giảm dung lượng ảnh hoặc sao lưu dữ liệu.');return false}}
+ function render(slot){
+  const rec=saved[slot]||{};
+  const img=document.getElementById('tombPhoto'+slot), empty=document.getElementById('tombEmpty'+slot);
+  const cap=document.getElementById('tombCaption'+slot), name=document.getElementById('tombName'+slot);
+  const zoom=document.getElementById('tombZoom'+slot);
+  if(!img||!empty||!cap)return;
+  if(rec.data){img.src=rec.data;img.hidden=false;empty.hidden=true;img.style.transform='translate('+ (rec.x||0)+'px,'+(rec.y||0)+'px) scale('+(rec.zoom||1)+')';}
+  else{img.removeAttribute('src');img.hidden=true;empty.hidden=false;img.style.transform='';}
+  const title=(rec.name||('Mộ phần '+slot)).trim();
+  cap.textContent=title;cap.hidden=!title;
+  if(name)name.value=title;
+  if(zoom)zoom.value=rec.zoom||1;
+ }
+ function openEditor(slot,open){
+  const panel=document.getElementById('tombEdit'+slot),btn=document.querySelector('[data-tomb-toggle="'+slot+'"]');
+  if(!panel||!btn)return;
+  panel.hidden=!open;btn.textContent=open?'Ẩn thông tin chỉnh sửa':'Hiện thông tin chỉnh sửa';btn.setAttribute('aria-expanded',String(open));
+ }
+ function compress(file){return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onerror=()=>reject(new Error('Không đọc được ảnh'));
+  reader.onload=()=>{const im=new Image();im.onerror=()=>reject(new Error('Ảnh không hợp lệ'));
+   im.onload=()=>{const scale=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.84));};
+   im.src=reader.result;
+  };reader.readAsDataURL(file);
+ })}
+ for(let slot=1;slot<=9;slot++){
+  render(slot);openEditor(slot,false);
+  const img=document.getElementById('tombPhoto'+slot),file=document.getElementById('tombFile'+slot),zoom=document.getElementById('tombZoom'+slot);
+  if(file)file.addEventListener('change',async()=>{
+   const f=file.files&&file.files[0];if(!f)return;
+   try{state[slot]={data:await compress(f),x:0,y:0,zoom:1};img.src=state[slot].data;img.hidden=false;document.getElementById('tombEmpty'+slot).hidden=true;img.style.transform='';if(zoom)zoom.value=1;}
+   catch(e){alert('Không thể thêm ảnh: '+e.message)}finally{file.value=''}
+  });
+  if(zoom)zoom.addEventListener('input',()=>{const rec=state[slot]||saved[slot]||{};rec.zoom=Number(zoom.value);state[slot]=rec;img.style.transform='translate('+(rec.x||0)+'px,'+(rec.y||0)+'px) scale('+rec.zoom+')'});
+  if(img){
+   let drag=null;
+   img.addEventListener('pointerdown',e=>{if(img.hidden)return;drag={x:e.clientX,y:e.clientY,ox:(state[slot]||saved[slot]||{}).x||0,oy:(state[slot]||saved[slot]||{}).y||0};img.setPointerCapture(e.pointerId);});
+   img.addEventListener('pointermove',e=>{if(!drag)return;const rec=state[slot]||saved[slot]||{};rec.x=drag.ox+e.clientX-drag.x;rec.y=drag.oy+e.clientY-drag.y;state[slot]=rec;img.style.transform='translate('+rec.x+'px,'+rec.y+'px) scale('+(rec.zoom||1)+')'});
+   img.addEventListener('pointerup',()=>drag=null);img.addEventListener('pointercancel',()=>drag=null);
+  }
+ }
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tomb-toggle],[data-tomb-save],[data-tomb-reset],[data-tomb-delete]');
+  if(!t)return;
+  if(t.dataset.tombToggle){const s=t.dataset.tombToggle;openEditor(s,document.getElementById('tombEdit'+s).hidden);return}
+  if(t.dataset.tombSave){
+   const s=t.dataset.tombSave,rec=state[s]||saved[s]||{};
+   rec.name=(document.getElementById('tombName'+s).value||('Mộ phần '+s)).trim();
+   rec.data=rec.data||document.getElementById('tombPhoto'+s).src||'';
+   if(rec.data.startsWith('http'))rec.data='';
+   if(!rec.data && saved[s]&&saved[s].data)rec.data=saved[s].data;
+   if(!rec.data){alert('Vui lòng chọn ảnh ngôi mộ trước khi lưu.');return}
+   saved[s]=rec;if(persist()){render(s);openEditor(s,false)}
+   return;
+  }
+  if(t.dataset.tombReset){const s=t.dataset.tombReset,rec=state[s]||saved[s]||{};rec.x=0;rec.y=0;state[s]=rec;const im=document.getElementById('tombPhoto'+s);im.style.transform='translate(0px,0px) scale('+(rec.zoom||1)+')';return}
+  if(t.dataset.tombDelete){const s=t.dataset.tombDelete;if(!confirm('Xóa ảnh mộ phần ô '+s+'?'))return;delete saved[s];delete state[s];persist();render(s);openEditor(s,false)}
+ });
+})();
+<\/script>
 
 </body>
 
@@ -4395,6 +5055,7 @@ document.getElementById('musicPlayer')?.addEventListener('ended',()=>{
 });
 window.addEventListener('beforeunload',()=>musicUrls.forEach(u=>URL.revokeObjectURL(u)));
 musicReload().catch(console.error);
+
 
 </script>
 <style id="v147-ritual-controls-hard-hide">
@@ -5790,7 +6451,132 @@ html, body {
 body > main {
   background: #f4eddf !important;
 }
-</style></body>
+</style>
+<style id="cemetery-inline-edit-v2452">
+.cem-edit-toggle{margin:14px auto 8px!important;display:block!important;width:min(100%,280px)}
+.cem-inline-editor{margin:10px 0 4px;padding:14px;border:1px solid #c7ad79;border-radius:12px;background:#fffaf0;text-align:left;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cem-inline-editor[hidden]{display:none!important}
+.cem-inline-editor label{display:flex;flex-direction:column;gap:5px;color:#684326;font-weight:700;font-size:13px}
+.cem-inline-editor input,.cem-inline-editor select,.cem-inline-editor textarea{box-sizing:border-box;width:100%;min-width:0;padding:9px 10px;border:1px solid #d8c9a7;border-radius:8px;background:#fff;color:#34291f;font:inherit;font-weight:400}
+.cem-edit-upload{grid-column:1/-1;display:grid;gap:9px;color:#684326}
+.cem-edit-photos{display:flex;flex-wrap:wrap;gap:9px}
+.cem-edit-photo{width:112px;padding:6px;border:1px solid #dfd2b4;border-radius:8px;background:#fff;display:grid;gap:6px}
+.cem-edit-photo img{width:100%;height:82px;object-fit:cover;border-radius:5px}
+.cem-edit-photo .btn{padding:6px 8px;font-size:12px}
+.cem-edit-actions{grid-column:1/-1;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+@media(max-width:650px){.cem-inline-editor{grid-template-columns:1fr;padding:11px}.cem-edit-upload,.cem-edit-actions{grid-column:1}}
+</style>
+
+<style id="tomb-gallery-v2454">
+.tomb-replacement-v2454{width:100%;max-width:none}
+.tomb-hero-v2454{margin:14px 0 24px}
+.tomb-hero-v2454 img{width:100%;height:auto;max-height:650px;object-fit:cover;object-position:center 52%}
+.tomb-gallery-v2454{margin-top:24px}
+.tomb-gallery-v2454 h3{margin:10px 0 18px}
+.tomb-grid-v2454{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tomb-card-v2454{gap:10px}
+.tomb-photo-frame-v2454{height:390px;min-height:390px;background:#fffaf0}
+.tomb-photo-frame-v2454 img{object-fit:contain;touch-action:none;cursor:grab}
+.tomb-caption-v2454{font-weight:700}
+.tomb-toggle-v2454{border:1px solid #c7ad79;background:#fffaf0;color:#684326;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}
+.tomb-edit-panel-v2454{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #ddc99f;border-radius:10px;background:#fffaf0}
+.tomb-edit-panel-v2454 label{font-weight:700;color:#684326}
+.tomb-edit-panel-v2454 input[type="text"],.tomb-edit-panel-v2454 input[type="file"]{width:100%;box-sizing:border-box;padding:9px;border:1px solid #d7c5a4;border-radius:8px;background:white}
+.tomb-edit-panel-v2454 input[type="range"]{width:100%}
+.tomb-edit-actions-v2454{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tomb-edit-actions-v2454 button{font-size:14px}
+.tomb-legacy-hidden-v2454{display:none!important}
+@media(max-width:1000px){.tomb-grid-v2454{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tomb-photo-frame-v2454{height:320px;min-height:320px}}
+@media(max-width:650px){.tomb-grid-v2454{grid-template-columns:1fr!important}.tomb-photo-frame-v2454{height: min(112vw,520px);min-height:280px}.tomb-hero-v2454 img{max-height:420px}.tomb-edit-actions-v2454{flex-direction:column}.tomb-edit-actions-v2454 button{width:100%}}
+</style>
+<script id="tomb-gallery-controller-v2454">
+(function(){
+ const KEY='nguyenDinhTombGallery_v2454';
+ let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ // V2471: nap anh mo phan dong goi san vao dung o; khong ghi de anh nguoi dung da tu tai len.
+ const bundledGravePhotos={
+  4:'assets/graves/nguyen-dinh-chinh.webp',
+  5:'assets/graves/nguyen-thai-son.webp',
+  6:'assets/graves/nguyen-dinh-long.webp',
+  7:'assets/graves/nguyen-dinh-hop.webp',
+  9:'assets/graves/nguyen-dinh-hao.webp'
+ };
+ let seededBundledPhotos=false;
+ Object.entries(bundledGravePhotos).forEach(([slot,src])=>{
+  const current=saved[slot];
+  if(!current||!current.data){
+   saved[slot]={...(current||{}),data:src,x:0,y:0,zoom:1};
+   seededBundledPhotos=true;
+  }
+ });
+ if(seededBundledPhotos){
+  try{localStorage.setItem(KEY,JSON.stringify(saved));}
+  catch(e){console.warn('Khong the nap anh mo phan dong goi:',e);}
+ }
+ const state={};
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));return true}catch(e){alert('Không lưu được ảnh do bộ nhớ trình duyệt đã đầy. Hãy giảm dung lượng ảnh hoặc sao lưu dữ liệu.');return false}}
+ function render(slot){
+  const rec=saved[slot]||{};
+  const img=document.getElementById('tombPhoto'+slot), empty=document.getElementById('tombEmpty'+slot);
+  const cap=document.getElementById('tombCaption'+slot), name=document.getElementById('tombName'+slot);
+  const zoom=document.getElementById('tombZoom'+slot);
+  if(!img||!empty||!cap)return;
+  if(rec.data){img.src=rec.data;img.hidden=false;empty.hidden=true;img.style.transform='translate('+ (rec.x||0)+'px,'+(rec.y||0)+'px) scale('+(rec.zoom||1)+')';}
+  else{img.removeAttribute('src');img.hidden=true;empty.hidden=false;img.style.transform='';}
+  const title=(rec.name||('Mộ phần '+slot)).trim();
+  cap.textContent=title;cap.hidden=!title;
+  if(name)name.value=title;
+  if(zoom)zoom.value=rec.zoom||1;
+ }
+ function openEditor(slot,open){
+  const panel=document.getElementById('tombEdit'+slot),btn=document.querySelector('[data-tomb-toggle="'+slot+'"]');
+  if(!panel||!btn)return;
+  panel.hidden=!open;btn.textContent=open?'Ẩn thông tin chỉnh sửa':'Hiện thông tin chỉnh sửa';btn.setAttribute('aria-expanded',String(open));
+ }
+ function compress(file){return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onerror=()=>reject(new Error('Không đọc được ảnh'));
+  reader.onload=()=>{const im=new Image();im.onerror=()=>reject(new Error('Ảnh không hợp lệ'));
+   im.onload=()=>{const scale=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.84));};
+   im.src=reader.result;
+  };reader.readAsDataURL(file);
+ })}
+ for(let slot=1;slot<=11;slot++){
+  render(slot);openEditor(slot,false);
+  const img=document.getElementById('tombPhoto'+slot),file=document.getElementById('tombFile'+slot),zoom=document.getElementById('tombZoom'+slot);
+  if(file)file.addEventListener('change',async()=>{
+   const f=file.files&&file.files[0];if(!f)return;
+   try{state[slot]={data:await compress(f),x:0,y:0,zoom:1};img.src=state[slot].data;img.hidden=false;document.getElementById('tombEmpty'+slot).hidden=true;img.style.transform='';if(zoom)zoom.value=1;}
+   catch(e){alert('Không thể thêm ảnh: '+e.message)}finally{file.value=''}
+  });
+  if(zoom)zoom.addEventListener('input',()=>{const rec=state[slot]||saved[slot]||{};rec.zoom=Number(zoom.value);state[slot]=rec;img.style.transform='translate('+(rec.x||0)+'px,'+(rec.y||0)+'px) scale('+rec.zoom+')'});
+  if(img){
+   let drag=null;
+   img.addEventListener('pointerdown',e=>{if(img.hidden)return;drag={x:e.clientX,y:e.clientY,ox:(state[slot]||saved[slot]||{}).x||0,oy:(state[slot]||saved[slot]||{}).y||0};img.setPointerCapture(e.pointerId);});
+   img.addEventListener('pointermove',e=>{if(!drag)return;const rec=state[slot]||saved[slot]||{};rec.x=drag.ox+e.clientX-drag.x;rec.y=drag.oy+e.clientY-drag.y;state[slot]=rec;img.style.transform='translate('+rec.x+'px,'+rec.y+'px) scale('+(rec.zoom||1)+')'});
+   img.addEventListener('pointerup',()=>drag=null);img.addEventListener('pointercancel',()=>drag=null);
+  }
+ }
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tomb-toggle],[data-tomb-save],[data-tomb-reset],[data-tomb-delete]');
+  if(!t)return;
+  if(t.dataset.tombToggle){const s=t.dataset.tombToggle;openEditor(s,document.getElementById('tombEdit'+s).hidden);return}
+  if(t.dataset.tombSave){
+   const s=t.dataset.tombSave,rec=state[s]||saved[s]||{};
+   rec.name=(document.getElementById('tombName'+s).value||('Mộ phần '+s)).trim();
+   rec.data=rec.data||document.getElementById('tombPhoto'+s).src||'';
+   if(rec.data.startsWith('http'))rec.data='';
+   if(!rec.data && saved[s]&&saved[s].data)rec.data=saved[s].data;
+   if(!rec.data){alert('Vui lòng chọn ảnh ngôi mộ trước khi lưu.');return}
+   saved[s]=rec;if(persist()){render(s);openEditor(s,false)}
+   return;
+  }
+  if(t.dataset.tombReset){const s=t.dataset.tombReset,rec=state[s]||saved[s]||{};rec.x=0;rec.y=0;state[s]=rec;const im=document.getElementById('tombPhoto'+s);im.style.transform='translate(0px,0px) scale('+(rec.zoom||1)+')';return}
+  if(t.dataset.tombDelete){const s=t.dataset.tombDelete;if(!confirm('Xóa ảnh mộ phần ô '+s+'?'))return;delete saved[s];delete state[s];persist();render(s);openEditor(s,false)}
+ });
+})();
+</script>
+
+</body>
 
 </html>
 <style id="memorial-v67-wide-photo-no-heading">
@@ -5949,7 +6735,7 @@ body > main {
    tx.onabort=()=>reject(tx.error||new Error('Đã hủy xóa ảnh.'));
   });
  }
- for(let slot=1;slot<=9;slot++){
+ for(let slot=1;slot<=11;slot++){
   const input=document.getElementById('altarUpload'+slot);
   const card=input&&input.closest('.altar-card-v84');
   if(!input||!card)continue;
@@ -6159,7 +6945,7 @@ body > main {
  const KEY='nguyenDinhAltarControlsHidden_v89';
  let hiddenState={};
  try{hiddenState=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
- for(let slot=1;slot<=9;slot++){
+ for(let slot=1;slot<=11;slot++){
   const button=document.getElementById('altarToggleControls'+slot);
   const zoom=document.getElementById('altarPositionControls'+slot);
   const upload=document.getElementById('altarUpload'+slot)?.closest('.altar-upload-v84');
@@ -6199,7 +6985,7 @@ body > main {
 (function(){
  const navButton=document.querySelector('#nav [data-view="altar"]');
  function resetAltar(){
-  for(let slot=1;slot<=9;slot++){
+  for(let slot=1;slot<=11;slot++){
    const button=document.getElementById('altarToggleControls'+slot);
    const photo=document.getElementById('altarPhoto'+slot);
    const zoom=document.getElementById('altarPositionControls'+slot);
@@ -6269,7 +7055,7 @@ body > main {
  const KEY='nguyenDinhAltarOwnerNames_v90';
  let names={};
  try{names=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
- for(let slot=1;slot<=9;slot++){
+ for(let slot=1;slot<=11;slot++){
   const input=document.getElementById('altarOwnerName'+slot);
   const caption=document.getElementById('altarOwnerCaption'+slot);
   const toggle=document.getElementById('altarToggleControls'+slot);
