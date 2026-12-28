@@ -8101,4 +8101,59 @@ body > main {
     }
   }
 })();
+</script>\n
+<script id="v2529-mobile-tomb-dom-order">
+(function(){
+  'use strict';
+  var mobileQuery = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+  function reorderTombCards(){
+    var panel = document.getElementById('cemeteryPanel');
+    if(!panel) return;
+    var grids = panel.querySelectorAll('.tomb-grid-v2454');
+    grids.forEach(function(grid){
+      var cards = Array.prototype.filter.call(grid.children, function(node){
+        return node && node.matches && node.matches('article.tomb-card-v2454[data-tomb-slot]');
+      });
+      if(cards.length < 3) return;
+      var bySlot = {};
+      cards.forEach(function(card){ bySlot[String(card.getAttribute('data-tomb-slot'))] = card; });
+      var ordered;
+      if(mobileQuery && mobileQuery.matches){
+        ordered = ['2','1','3'];
+        cards.forEach(function(card){
+          var slot = String(card.getAttribute('data-tomb-slot'));
+          if(ordered.indexOf(slot) === -1) ordered.push(slot);
+        });
+      }else{
+        ordered = cards.map(function(card){ return String(card.getAttribute('data-tomb-slot')); });
+        ordered.sort(function(a,b){ return Number(a)-Number(b); });
+      }
+      var current = cards.map(function(card){ return String(card.getAttribute('data-tomb-slot')); });
+      if(current.length === ordered.length && current.every(function(slot, index){ return slot === ordered[index]; })) return;
+      ordered.forEach(function(slot){
+        if(bySlot[slot]) grid.appendChild(bySlot[slot]);
+      });
+    });
+  }
+  function run(){
+    reorderTombCards();
+    // Observe late card rendering so the requested order survives app refreshes.
+    var panel = document.getElementById('cemeteryPanel');
+    if(panel && window.MutationObserver && !panel.__v2529OrderObserver){
+      var observer = new MutationObserver(function(){ reorderTombCards(); });
+      observer.observe(panel, {childList:true, subtree:true});
+      panel.__v2529OrderObserver = observer;
+    }
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', run, {once:true});
+  }else{
+    run();
+  }
+  if(mobileQuery){
+    if(mobileQuery.addEventListener) mobileQuery.addEventListener('change', reorderTombCards);
+    else if(mobileQuery.addListener) mobileQuery.addListener(reorderTombCards);
+  }
+})();
 </script>
+\n
