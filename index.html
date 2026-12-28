@@ -2939,6 +2939,38 @@ input#search {
  .tomb-card-v2454 .tomb-epitaph-v2500 .epitaph-line{font-size:13px!important}
 }
 </style>
+
+<style id="v2532-auto-show-tribute-details">
+/* Khi mở Sổ mộ phần: tự hiện thông tin cùng hoa cúc và ba ngọn nến tưởng niệm. */
+.tomb-card-v2454 .tomb-epitaph-v2500 .tomb-tribute-art-v2532{
+  display:block!important;width:min(100%,420px)!important;height:auto!important;
+  max-height:132px!important;object-fit:contain!important;object-position:center!important;
+  margin:0 auto 10px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.tomb-card-v2454 .tomb-epitaph-v2500{
+  margin:10px 0 0!important;padding:14px 15px!important;
+  border:1px solid #c8a66a!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#fffdf6 0%,#f3e8d0 100%)!important;
+  color:#51351f!important;line-height:1.55!important;
+}
+.tomb-card-v2454 .tomb-epitaph-v2500 .epitaph-details-title{
+  margin:0 0 10px!important;padding:0 0 8px!important;text-align:center!important;
+  color:#89502d!important;font-family:Georgia,'Times New Roman',serif!important;
+  font-size:14px!important;font-weight:700!important;letter-spacing:.5px!important;
+  border-bottom:1px solid #dfc99e!important;
+}
+.tomb-card-v2454 .tomb-epitaph-v2500 .epitaph-line{
+  margin:5px 0!important;padding:5px 8px!important;
+  border-left:3px solid #c49a55!important;border-radius:3px!important;
+  background:#fffaf0!important;font-size:14px!important;
+}
+@media(max-width:767px){
+ .tomb-card-v2454 .tomb-epitaph-v2500 .tomb-tribute-art-v2532{max-height:112px!important;margin-bottom:8px!important}
+ .tomb-card-v2454 .tomb-epitaph-v2500{padding:12px!important}
+ .tomb-card-v2454 .tomb-epitaph-v2500 .epitaph-line{font-size:13px!important}
+}
+</style>
 </head>
 <style id="cemetery-photo-lightbox">
 .cem-photo-viewer{position:fixed;inset:0;z-index:99999;background:rgba(20,12,8,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:58px 18px 24px;box-sizing:border-box}.cem-photo-viewer[hidden]{display:none!important}.cem-photo-viewer img{display:block;max-width:min(96vw,1400px);max-height:calc(100vh - 115px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 36px #0008}.cem-photo-close{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#8b3020;color:#fff;font-size:32px;line-height:1;cursor:pointer}.cem-photo-caption{color:#fff;text-align:center;margin-top:12px;font:14px Arial,sans-serif}
@@ -4764,7 +4796,15 @@ document.getElementById('treeExportPdf')?.addEventListener('click',()=>{document
 document.getElementById('treePrint')?.addEventListener('click',printFamilyTree);
 
 
-function showView(v){document.body.classList.toggle('stats-view',v==='stats');if(v!=='altar'){const a=window.__altarRitualAudio;if(a&&!a.paused){a.pause();a.currentTime=0;}const s=document.getElementById('altarMusicStatus');if(s)s.textContent='Nhạc đã dừng khi rời bàn thờ';}const panels={calendar:['upcomingPanel','familyReminderPanel'],map:['mapPanel'],tuvi:['tuviPanel'],music:['musicPanel'],altar:['altarPanel'],memorial:['memorialPanel'],anomalies:['anomaliesPanel'],cemetery:['cemeteryPanel'],portal:['portalPanel'],guide:['guidePanel'],tree:['treePanel']};document.querySelector('.layout').hidden=v!=='members';document.querySelector('.toolbar').hidden=v!=='members';document.getElementById('statsCards').hidden=v!=='stats';Object.values(panels).flat().forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true});(panels[v]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=false});if(v==='memorial')renderOnlineMemorials();if(v==='tree')renderFamilyTree();if(v==='calendar')renderUpcoming();if(v==='map')renderMap();if(v==='music')renderMusic();if(v==='anomalies')runAudit();if(v==='cemetery')renderCemeteries();if(v==='portal')renderTasks();if(v==='backup'){document.getElementById('jsonBtn').click();return}const target=(panels[v]&&document.getElementById(panels[v][0]))||(v==='stats'?document.getElementById('statsCards'):document.querySelector('.layout'));if(window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches){target.scrollIntoView({behavior:'smooth',block:'start'})}}
+function showView(v){document.body.classList.toggle('stats-view',v==='stats');if(v!=='altar'){const a=window.__altarRitualAudio;if(a&&!a.paused){a.pause();a.currentTime=0;}const s=document.getElementById('altarMusicStatus');if(s)s.textContent='Nhạc đã dừng khi rời bàn thờ';}const panels={calendar:['upcomingPanel','familyReminderPanel'],map:['mapPanel'],tuvi:['tuviPanel'],music:['musicPanel'],altar:['altarPanel'],memorial:['memorialPanel'],anomalies:['anomaliesPanel'],cemetery:['cemeteryPanel'],portal:['portalPanel'],guide:['guidePanel'],tree:['treePanel']};document.querySelector('.layout').hidden=v!=='members';document.querySelector('.toolbar').hidden=v!=='members';document.getElementById('statsCards').hidden=v!=='stats';Object.values(panels).flat().forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true});(panels[v]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=false});if(v==='memorial')renderOnlineMemorials();if(v==='tree')renderFamilyTree();if(v==='calendar')renderUpcoming();if(v==='map')renderMap();if(v==='music')renderMusic();if(v==='anomalies')runAudit();if(v==='cemetery'){
+  renderCemeteries();
+  // Chờ trình duyệt hoàn tất cập nhật giao diện rồi mới mở toàn bộ thẻ tưởng niệm.
+  // Gửi lại một lần dự phòng để các thẻ vừa dựng xong đều nhận trạng thái mở.
+  requestAnimationFrame(()=>{
+    document.dispatchEvent(new Event('cemetery-view-opened-v2533'));
+    setTimeout(()=>document.dispatchEvent(new Event('cemetery-view-opened-v2533')),180);
+  });
+}if(v==='portal')renderTasks();if(v==='backup'){document.getElementById('jsonBtn').click();return}const target=(panels[v]&&document.getElementById(panels[v][0]))||(v==='stats'?document.getElementById('statsCards'):document.querySelector('.layout'));if(window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches){target.scrollIntoView({behavior:'smooth',block:'start'})}}
 window.__userSelectedView = false;
 document.querySelectorAll('#nav button[data-view]').forEach(b=>{
   b.type='button';
@@ -7099,7 +7139,8 @@ body > main {
     const deathYear=(cc||year)?'Năm '+[cc,year?'('+year+')':''].filter(Boolean).join(' '):'';
     const ageLine=age?(String(age).toLocaleLowerCase('vi').includes('hưởng thọ')?age:'Hưởng thọ: '+age):'Hưởng thọ: Chưa cập nhật';
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    box.innerHTML='<div class="epitaph-details-title">THÔNG TIN NGƯỜI ĐÃ KHUẤT</div>'+
+    box.innerHTML='<img class="tomb-tribute-art-v2532" src="./dang-huong-hoa-cuc-nen.webp" alt="Ba ngọn nến vàng và hoa cúc vàng tưởng niệm">'+
+      '<div class="epitaph-details-title">THÔNG TIN NGƯỜI ĐÃ KHUẤT</div>'+
       '<div class="epitaph-line">'+esc(birthLine)+'</div>'+
       '<div class="epitaph-line">'+esc(deathLine||'Ngày mất: Chưa cập nhật')+'</div>'+
       '<div class="epitaph-line">'+esc(deathYear||'Năm mất: Chưa cập nhật')+'</div>'+
@@ -7109,8 +7150,21 @@ body > main {
   panel.querySelectorAll('[data-tomb-slot]').forEach(card=>{
     const slot=card.getAttribute('data-tomb-slot');
     makeDetails(slot);
+    const detailBox=card.querySelector('.tomb-epitaph-v2500');
+    if(detailBox) detailBox.hidden=true;
     const btn=card.querySelector('[data-tomb-toggle]');
     if(btn){btn.textContent='Hiện thông tin';btn.setAttribute('aria-expanded','false');}
+  });
+  // Chỉ mở đồng loạt thông tin khi người dùng chủ động bấm menu Sổ mộ phần.
+  document.addEventListener('cemetery-view-opened-v2533',function(){
+    panel.querySelectorAll('[data-tomb-slot]').forEach(card=>{
+      const slot=card.getAttribute('data-tomb-slot');
+      makeDetails(slot);
+      const box=card.querySelector('.tomb-epitaph-v2500');
+      const btn=card.querySelector('[data-tomb-toggle]');
+      if(box){box.hidden=false;box.style.display='block';}
+      if(btn){btn.textContent='Ẩn thông tin';btn.setAttribute('aria-expanded','true');}
+    });
   });
   panel.addEventListener('click',function(e){
     const toggle=e.target.closest('[data-tomb-toggle]');
