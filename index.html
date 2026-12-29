@@ -3370,6 +3370,7 @@ input#search {
              alt="Ảnh chung phần mộ cụ bà Đặng Thị Trinh, cụ ông Nguyễn Đình Liêm và cụ bà Đặng Thị Phúc"
              loading="eager" decoding="async">
         <div class="tomb-shared-caption-v2544">KHU MỘ CỤ ÔNG NGUYỄN ĐÌNH LIÊM & HAI CỤ BÀ ĐẶNG THỊ TRINH – ĐẶNG THỊ PHÚC</div>
+        <button type="button" class="tomb-shared-info-v2552" id="tombSharedInfo2552" aria-expanded="false">HIỆN THÔNG TIN BA CỤ</button>
       </div>
 
       <article class="altar-card-v84 tomb-card-v2454" data-tomb-slot="1">
@@ -7427,6 +7428,74 @@ body > main {
  }
 }
 </style>
+
+<style id="v2552-mobile-shared-grave-and-single-info">
+/* V2552: luôn hiện ảnh chung trên điện thoại, không cắt mất mộ cụ ông Nguyễn Đình Liêm. */
+#cemeteryPanel .tomb-grid-v2454 .tomb-shared-photo-v2544{
+  display:block!important; visibility:visible!important; opacity:1!important;
+}
+#cemeteryPanel .tomb-grid-v2454 .tomb-shared-photo-v2544 img{
+  display:block!important; visibility:visible!important; opacity:1!important;
+}
+#cemeteryPanel .tomb-shared-info-v2552{
+  display:block!important; width:min(100%,340px)!important; min-height:46px!important;
+  margin:14px auto 2px!important; padding:12px 18px!important;
+  border:0!important; border-radius:28px!important; cursor:pointer!important;
+  background:#71331f!important; color:#fff8e8!important; font-weight:800!important;
+  font-size:15px!important; letter-spacing:.2px!important;
+  box-shadow:0 3px 10px rgba(75,35,18,.18)!important;
+}
+#cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="1"] .tomb-toggle-v2454,
+#cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="2"] .tomb-toggle-v2454,
+#cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="3"] .tomb-toggle-v2454{
+  display:none!important;
+}
+@media(max-width:700px){
+  #cemeteryPanel .tomb-grid-v2454 .tomb-shared-photo-v2544{
+    display:block!important; width:100%!important; max-width:100%!important;
+    height:auto!important; overflow:hidden!important;
+  }
+  #cemeteryPanel .tomb-grid-v2454 .tomb-shared-photo-v2544 img{
+    display:block!important; width:100%!important; height:auto!important;
+    max-height:none!important; object-fit:contain!important;
+    object-position:center!important;
+  }
+  #cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="1"] .tomb-photo-frame-v2454,
+  #cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="2"] .tomb-photo-frame-v2454,
+  #cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="3"] .tomb-photo-frame-v2454,
+  #cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="1"] .tomb-caption-v2454,
+  #cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="2"] .tomb-caption-v2454,
+  #cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454[data-tomb-slot="3"] .tomb-caption-v2454{
+    display:none!important;
+  }
+}
+</style>
+<script id="v2552-single-shared-info-handler">
+(function(){
+ function init(){
+  var panel=document.getElementById('cemeteryPanel');
+  var master=document.getElementById('tombSharedInfo2552');
+  if(!panel||!master||master.dataset.bound==='1')return;
+  master.dataset.bound='1';
+  master.addEventListener('click',function(){
+   var boxes=[1,2,3].map(function(slot){
+    var card=panel.querySelector('[data-tomb-slot="'+slot+'"]');
+    return card&&card.querySelector('.tomb-epitaph-v2500');
+   }).filter(Boolean);
+   var opening=boxes.some(function(box){return box.hidden;});
+   [1,2,3].forEach(function(slot){
+    var btn=panel.querySelector('[data-tomb-toggle="'+slot+'"]');
+    var box=panel.querySelector('[data-tomb-slot="'+slot+'"] .tomb-epitaph-v2500');
+    if(btn&&box&&box.hidden===opening)btn.click();
+   });
+   master.textContent=opening?'ẨN THÔNG TIN BA CỤ':'HIỆN THÔNG TIN BA CỤ';
+   master.setAttribute('aria-expanded',String(opening));
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+})();
+</script>
 </html>
 <style id="memorial-v67-wide-photo-no-heading">
 /* V67: bỏ tiêu đề/mô tả; ảnh bàn thờ trải hết chiều ngang và đặt thấp xuống một chút. */
