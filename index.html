@@ -11295,3 +11295,82 @@ body > main {
  }
 }
 </style>
+
+
+<style id="v2617-mobile-refinement-liem-grave">
+/* V2617: chỉ tinh chỉnh trên điện thoại; desktop giữ nguyên. */
+@media (max-width:650px){
+  /* Nút dâng hương trên bàn thờ chính: gọn hơn, không lấn ảnh thờ. */
+  #altarPanel #altarDeceasedList .altar-incense-overlay#altarIncenseRoom:not(.v162-artwork-active){
+    padding:6px 12px!important;
+    font-size:12px!important;
+    line-height:1.15!important;
+    min-height:0!important;
+    width:auto!important;
+    max-width:calc(100% - 44px)!important;
+  }
+  #altarPanel #altarDeceasedList .altar-incense-overlay#altarIncenseRoom.v162-artwork-active{
+    width:min(62%,245px)!important;
+    max-width:245px!important;
+    padding:0!important;
+  }
+  #altarPanel #altarDeceasedList .altar-incense-overlay#altarIncenseRoom .v162-incense-overlay-art{
+    display:block!important;width:100%!important;max-width:100%!important;
+    max-height:88px!important;object-fit:contain!important;
+  }
+
+  /* Nút dâng hương khu mộ Liêm - Trinh - Phúc. */
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>#tombSharedInfo2552{
+    width:min(43%,165px)!important;
+    min-height:32px!important;
+    padding:6px 9px!important;
+    font-size:12px!important;
+    line-height:1.15!important;
+    border-radius:8px!important;
+    bottom:8%!important;
+  }
+
+  /* Thu nhỏ rõ rệt cụm hoa và ba nến để không che bia mộ. */
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.tomb-shared-caption-v2544 .v142-incense-artwork{
+    width:min(49%,190px)!important;
+    max-width:190px!important;
+    max-height:68px!important;
+    height:auto!important;
+    object-fit:contain!important;
+    margin:0 auto!important;
+  }
+
+  /* Ẩn các thẻ mộ chưa có ảnh trên điện thoại, tránh các khung/dòng kẻ rỗng. */
+  #cemeteryPanel .tomb-grid-v2454>article.tomb-card-v2454:has(.tomb-photo-frame-v2454 img[hidden]){
+    display:none!important;
+  }
+  #cemeteryPanel .tomb-grid-v2454>article.tomb-card-v2454:has(.tomb-photo-frame-v2454 img:not([hidden])){
+    margin-top:8px!important;
+    margin-bottom:8px!important;
+  }
+
+  /* Chữ Vạn tại khu mộ chung bay lên từ ba bia theo hiệu ứng nhẹ, đều như các mộ mẫu; không tỏa quạt quá rộng. */
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .golden-word{
+    top:48%!important;
+    font-size:clamp(14px,3.5vw,18px)!important;
+    animation-name:v2598-word-rise-from-three-steles!important;
+    animation-duration:7.5s!important;
+    animation-timing-function:ease-out!important;
+  }
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-1,
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-4,
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-7{
+    left:39%!important;--dx:-42px!important;--dy:-105px!important;
+  }
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-2,
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-5,
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-8{
+    left:52%!important;--dx:0px!important;--dy:-120px!important;
+  }
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-3,
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-6,
+  #cemeteryPanel .tomb-shared-photo-v2544 .v2597-shared-photo-frame>.ancestral-golden-aura-v2390 .sw-9{
+    left:66%!important;--dx:42px!important;--dy:-105px!important;
+  }
+}
+</style>
