@@ -11374,3 +11374,74 @@ body > main {
   }
 }
 </style>
+
+<style id="v2618-mobile-final-gap-and-offering-balance">
+/* V2618: mobile-only correction. Target the real shared caption node (a sibling of the photo frame). */
+@media (max-width:650px){
+  /* The Liêm–Trinh–Phúc offering artwork is rendered inside the direct caption child. */
+  #cemeteryPanel .tomb-shared-photo-v2544 > .tomb-shared-caption-v2544.incense-icons-visible{
+    display:flex!important;
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:2px auto 4px!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  #cemeteryPanel .tomb-shared-photo-v2544 > .tomb-shared-caption-v2544 .v142-incense-artwork{
+    display:block!important;
+    width: min(32%, 124px)!important;
+    max-width:124px!important;
+    height:auto!important;
+    max-height:46px!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    margin:0 auto!important;
+    transform:none!important;
+  }
+  /* Hide genuinely empty grave cards so their dashed borders cannot leave blank rows. */
+  #cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454.v2618-empty-tomb-mobile{
+    display:none!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    min-height:0!important;
+    height:0!important;
+    gap:0!important;
+  }
+  #cemeteryPanel .tomb-grid-v2454{
+    row-gap:10px!important;
+    gap:10px!important;
+  }
+}
+</style>
+<script id="v2618-hide-only-empty-tomb-cards-on-mobile">
+(function(){
+  function refresh(){
+    if(!window.matchMedia || !window.matchMedia('(max-width:650px)').matches) return;
+    document.querySelectorAll('#cemeteryPanel .tomb-grid-v2454 > article.tomb-card-v2454').forEach(function(card){
+      var img=card.querySelector('.tomb-photo-frame-v2454 img');
+      if(!img) return;
+      var src=(img.getAttribute('src')||'').trim();
+      var empty=img.hidden || !src || src==='about:blank';
+      card.classList.toggle('v2618-empty-tomb-mobile',empty);
+    });
+  }
+  function start(){
+    refresh();
+    if(window.MutationObserver && document.body){
+      var observer=new MutationObserver(function(){refresh();});
+      observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+    }
+    window.addEventListener('resize',refresh,{passive:true});
+    window.addEventListener('orientationchange',refresh,{passive:true});
+    window.setTimeout(refresh,500);
+    window.setTimeout(refresh,1600);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
